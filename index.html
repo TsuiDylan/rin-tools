@@ -2179,7 +2179,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
           <h3>关于</h3>
           <div class="about-head">
             <div>
-              <div class="about-name">Rin Tools <b class="ver-link" id="verLink">4.4.0</b></div>
+              <div class="about-name">Rin Tools <b class="ver-link" id="verLink">4.4.1</b></div>
               <div class="about-desc">一个本地的番剧观看记录与统计工具</div>
             </div>
             <button class="btn sm" id="updBtn">检查更新</button>
@@ -4618,14 +4618,26 @@ const CHANGELOG = [
 
   
 
+  { v:"4.4.1", title:"发现页推荐与停播", items:[
+    "发现页新增「猜你想看」：可选年份、最低分、屏蔽标签与同标签上限",
+    "周期表的已播按 Bangumi 实际播出日计算，停播会在卡片上标注",
+    "「随机一部」并入周期表设置，可按范围、标签与评分抽取",
+    "修复冷启动时窗口按钮偶尔不出现",
+    "其他优化"
+  ], mobile:{ title:"发现页推荐与停播", items:[
+    "发现页新增「猜你想看」，可按年份、评分与标签筛选",
+    "周期表按真实播出日计算已播，停播会在卡片上标注",
+    "「随机一部」并入周期表设置",
+    "修复冷启动时窗口按钮偶尔不出现",
+    "其他优化"
+  ]}},
   { v:"4.4.0", title:"番剧库合集与书架", items:[
     "番剧库改为「按单部」与「按系列」两种视图",
     "合集自动归并，跨季、剧场版与关联作品归到一组",
     "书籍页新增按系列视图，分卷默认堆叠",
     "标签统一为固定分类，补全信息后展示更一致",
     "窗口每次启动自动居中，修复偶发不可见",
-    "从 Bangumi 同步进度时不再覆盖较新记录",
-    "其他细节优化"
+    "从 Bangumi 同步进度时不再覆盖较新记录；其他细节优化"
   ], mobile:{ title:"番剧库合集与书架", items:[
     "番剧库改为「按单部」与「按系列」两种视图",
     "合集自动归并，单季作品同样收录",
@@ -4732,19 +4744,8 @@ const CHANGELOG = [
     "三档优先级只作为时间相同时的兜底，说明随之更新",
     "差异面板新增「本地较新」提示，本地改动不会被旧数据覆盖",
     "其他优化"
-  ]},
-  { v:"3.3.0", title:"备注与同步", items:[
-    "Bangumi 短评可回填为备注；备注也能写入短评，默认关闭",
-    "同步优先级新增「按字段」：进度用本地，评分与短评用 Bangumi",
-    "已看集数可回传至 Bangumi 的观看进度",
-    "其他优化"
-  ]},
-  { v:"3.2.0", title:"追番进度", items:[
-    "周期表点击条目进入进度面板，可逐集点亮已看集数",
-    "进度面板保留封面、播出信息与备注，可记录评论与吐槽",
-    "修正弹窗末尾多余的空白与备注区域的显示问题",
-    "其他优化"
   ]}
+
 
 ];
 function renderChangelog(){
@@ -4816,17 +4817,25 @@ function rinShellLocalOrigin(o){
 const RinShell = { mode: "web", info: null, ready: null, request: null };
 
 
-function rinShellProbeNeutralino(done){
+function rinShellProbeNeutralino(done, attempt, early){
+  const tryNo = Number(attempt) || 1;
   const s = document.createElement("script");
-  s.src = "/__neutralino_globals.js";
+  s.src = "/__neutralino_globals.js?t=" + Date.now();
   const t = setTimeout(fail, RIN_SHELL_TIMEOUT);
-  function fail(){ clearTimeout(t); s.remove(); done(false); }
+  function retry(){
+    
+
+    if(tryNo === 1 && typeof early === "function"){ try{ early(); }catch(e){} }
+    if(tryNo < 3) setTimeout(function(){ rinShellProbeNeutralino(done, tryNo + 1); }, 120);
+    else done(false);
+  }
+  function fail(){ clearTimeout(t); s.remove(); retry(); }
   s.onload = () => {
     clearTimeout(t);
     if(window.NL_VERSION){
       RinShell.info = { app:"neutralino", shell:true, version:String(window.NL_VERSION), caps:[] };
       done(true);
-    } else fail();
+    } else retry();
   };
   s.onerror = fail;
   document.head.appendChild(s);
@@ -4835,6 +4844,19 @@ function rinShellProbeNeutralino(done){
   let settled = false, done = null;
   RinShell.ready = new Promise(r => { done = r; });
   const finish = (m, info) => { if(!settled){ settled = true; RinShell.mode = m; if(info) RinShell.info = info; done(m); } };
+  
+  const upgrade = info => {
+    RinShell.mode = "shell";
+    if(info) RinShell.info = info;
+    try{ window.dispatchEvent(new CustomEvent("rin-shell-up")); }catch(e){}
+  };
+  
+
+  if(location.port === "45723" && rinShellLocalOrigin(location.origin) &&
+     window.chrome && window.chrome.webview){
+    finish("shell", { app:"neutralino", shell:true, version:"webview2", caps:[] });
+    return;
+  }
   if(!rinShellLocalOrigin(location.origin)){ finish("web"); return; }
   const ctl = ("AbortController" in window) ? new AbortController() : null;
   const timer = setTimeout(() => { if(ctl) ctl.abort(); finish("web"); }, RIN_SHELL_TIMEOUT);
@@ -4846,10 +4868,12 @@ function rinShellProbeNeutralino(done){
         finish("shell", j);
         try{ console.info("[Rin] 外壳已就绪（v" + (j.version || 1) + "）"); }catch(e){}
       } else {
-        rinShellProbeNeutralino(ok => {
-          if(ok){ try{ console.info("[Rin] 轻壳已就绪（Neutralino " + RinShell.info.version + "）"); }catch(e){} }
-          finish(ok ? "shell" : "web");
-        });
+        rinShellProbeNeutralino(function(ok){
+          if(ok){
+            try{ console.info("[Rin] 轻壳已就绪（Neutralino " + RinShell.info.version + "）"); }catch(e){}
+            if(settled) upgrade(RinShell.info); else finish("shell", RinShell.info);
+          }else if(!settled){ finish("web"); }
+        }, 1, function(){ finish("web"); });
       }
     })
     .catch(() => { clearTimeout(timer); finish("web"); });
@@ -7884,7 +7908,12 @@ let WIN_BUSY_UNTIL = 0;
 function winIsShell(){
   
 
-  return !!(typeof RinShell !== "undefined" && RinShell.mode === "shell" && RinShell.info && RinShell.info.app === "neutralino");
+  
+
+
+  if(typeof RinShell === "undefined" || RinShell.mode !== "shell" || !RinShell.info) return false;
+  const app = String(RinShell.info.app || "");
+  return app === "neutralino" || app === "rin-tools";
 }
 function winApi(fn){
   if(typeof RinShell.nativeReady !== "function") return Promise.reject(new Error("no-native"));
@@ -8426,13 +8455,18 @@ window.rinFrameCalc = rinFrameCalc;
       ? RinShell.ready.then(function(){ return winIsShell(); }).catch(function(){ return false; })
       : Promise.resolve(false);
   }
-  ready().then(function(ok){
-    if(!ok) return;
+  let framedBound = false;
+  function applyShell(){
+    if(framedBound || !winIsShell()) return;
+    framedBound = true;
     document.body.classList.add("rin-framed");
     bindButtons();
     bindBarDrag();
     bindGrips();
-  });
+  }
+  ready().then(function(ok){ if(ok) applyShell(); });
+  
+  window.addEventListener("rin-shell-up", applyShell);
 
   
   function syncMaxIcon(m){
@@ -9856,7 +9890,7 @@ function rinMemBlock(){
   function probe(){
     if(typeof bgmApi !== "function") return Promise.resolve(false);
     var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
-    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 7000);
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 4000);
     return fetch(bgmApi() + "/v0/subjects/1", ctrl ? { signal: ctrl.signal } : {})
       .then(function(r){ return !!(r && r.ok); })
       .catch(function(){ return false; })
@@ -9912,6 +9946,14 @@ function rinMemBlock(){
     NET_WAIT_AT = now;
     var gen = ++NET_GEN;
     paintNet("wait", "正在检测 Bangumi 连接…");
+    
+
+    if(!window.__rinNetAuto){
+      window.__rinNetAuto = 1;
+      setTimeout(function(){
+        if(window.rinBgmNetState === "wait"){ try{ window.rinBgmPing(true); }catch(e){} }
+      }, 5000);
+    }
     NET_WAIT = probe().then(function(ok){
       if(gen !== NET_GEN) return NET_OK;
       if(!ok){
@@ -14507,6 +14549,12 @@ function rinDiscShortBad(x){
   const eps = Number(x.eps) || 0;
   return eps <= 3;
 }
+
+function rinDiscLiveWest(x){
+  const all = (x.metaTags || []).concat(x.userTags || []);
+  if(all.indexOf("真人") >= 0 || String(x.platform || "") === "真人剧") return true;
+  return all.indexOf("美国") >= 0 || all.indexOf("英国") >= 0 || all.indexOf("欧美") >= 0;
+}
 function rinDiscEcchi(x){ return !!x.nsfw || rinDiscHasTag(x, RIN_DISC_ECCHI); }
 function rinDiscCnWeb(x){
   
@@ -14536,6 +14584,9 @@ function rinDiscClean(x){
   if(rinDiscForm(x)) return true;
   if(mode === "lite") return false;
   if(rinDiscShortBad(x)) return true;
+  if(!rinDiscPref.allowLive && rinDiscLiveWest(x)) return true;
+  
+  if(!rinDiscYoung(x) && (Number(x.votes) || 0) < 50) return true;
   const heat = rinDiscHeat(x);
   const score = Number(x.score) || 0;
   if(rinDiscEcchi(x) && heat < 120) return true;
@@ -14557,7 +14608,7 @@ function rinDiscHiddenLabel(n){
 
 
 
-let rinDiscPref = { sort: "def", hideOwn: false, genres: [], clean: "off", never: [], always: [] };
+let rinDiscPref = { sort: "def", hideOwn: false, genres: [], clean: "off", never: [], always: [], allowLive: false };
 function rinDiscPrefLoad(){
   try{
     const o = JSON.parse(localStorage.getItem(RIN_DISC_PREF_KEY) || "{}");
@@ -14569,6 +14620,7 @@ function rinDiscPrefLoad(){
     }
     rinDiscPref.never = Array.isArray(o.never) ? o.never.map(Number).filter(n => n > 0) : [];
     rinDiscPref.always = Array.isArray(o.always) ? o.always.map(Number).filter(n => n > 0) : [];
+    rinDiscPref.allowLive = !!o.allowLive;
   }catch(e){}
 }
 function rinDiscPrefSave(){
@@ -14868,6 +14920,9 @@ function rinDiscFind(id){
   if(!n) return null;
   if(rinDiscSearch){
     for(const x of rinDiscSearch) if(x.id === n) return x;
+  }
+  if(window.rinRecoFind){
+    try{ const r = window.rinRecoFind(n); if(r) return r; }catch(e){}
   }
   if(!rinDiscData) return null;
   for(const d of rinDiscData) for(const x of d.items) if(x.id === n) return x;
@@ -18230,14 +18285,24 @@ function rinMetaNeed(e){
 
 
 let RIN_AIR_BUSY = {};
-async function rinAirLoad(e){
+async function rinAirLoad(e, force){
   if(!e || !Number(e.bgmId)) return;
   if(typeof bgmFetch !== "function" || typeof bgmApi !== "function") return;
   const total = Number(e.episodes) || 0;
-  if(total && Array.isArray(e.epAirdates) && e.epAirdates.length >= total) return;
+  
+
+
+  const arr0 = Array.isArray(e.epAirdates) ? e.epAirdates : null;
+  const fresh = e.epAirdatesAt && (Date.now() - Number(e.epAirdatesAt) < 24 * 3600000);
+  if(!force && total && arr0 && arr0.length >= total && fresh) return;
   if(RIN_AIR_BUSY[e.id]) return;
   const last = Number(e.airDatesTried) || 0;
-  if(last && Date.now() - last < 6 * 3600000) return;
+  
+
+
+  if(force === "manual"){  }
+  else if(force && last && Date.now() - last < 60000) return;
+  else if(!force && last && Date.now() - last < 6 * 3600000) return;
   RIN_AIR_BUSY[e.id] = 1;
   try{
     const sid = Number(e.bgmId), out = [];
@@ -18251,6 +18316,7 @@ async function rinAirLoad(e){
       if(arr.length < 100) break;
     }
     e.airDatesTried = Date.now();
+    e.airDatesErr = "";
     if(out.length){
       out.sort();
       e.epAirdates = out;
@@ -18259,7 +18325,12 @@ async function rinAirLoad(e){
       try{ renderWeek(); }catch(err){}
       if(typeof window.rinEpRepaintCurrent === "function") window.rinEpRepaintCurrent(e.id);
     }
-  }catch(err){ e.airDatesTried = Date.now(); }
+  }catch(err){
+    e.airDatesTried = Date.now();
+    e.airDatesErr = String((err && err.message) || err).slice(0, 160);
+    try{ saveState(); }catch(e2){}
+    try{ window.dispatchEvent(new CustomEvent("rin-air-fail", { detail: e.id })); }catch(e3){}
+  }
   finally{ delete RIN_AIR_BUSY[e.id]; }
 }
 window.rinAirLoad = rinAirLoad;
@@ -21452,7 +21523,11 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     return '<div class="show-card board-card" data-id="' + esc(e.id) + '">' +
       '<button class="board-rm" data-id="' + esc(e.id) + '" data-board="' + esc(bid) + '" title="移出分组">✕</button>' +
       '<span class="nm">' + esc(e.name) + '</span>' +
-      (ag ? '<div class="tm"><span class="dot" style="background:' + (stColor[e.status] || "var(--gray)") + '"></span>' + esc(ag) + '</div>' : "") +
+      (ag ? '<div class="tm"><span class="dot" style="background:' + (stColor[e.status] || "var(--gray)") + '"></span>' + esc(ag) +
+        (function(){
+          var h = (typeof window.weekHiatusText === "function") ? window.weekHiatusText(e) : "";
+          return h ? '<span class="rin-hiatus"> · ' + esc(h) + '</span>' : "";
+        })() + '</div>' : "") +
     '</div>';
   }
   function html(){
@@ -21851,6 +21926,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
             '<div class="rin-ep-info">' +
               '<div class="rin-ep-name" id="rinEpName"></div>' +
               '<div class="rin-ep-meta" id="rinEpMeta"></div>' +
+              '<div id="rinAirState" style="font-size:.72rem;color:var(--muted);margin:2px 0 0"></div>' +
               '<div class="rin-ep-cnt" id="rinEpCnt"></div>' +
               '<div class="rin-ep-bar"><i class="air" id="rinEpAir"></i><i class="seen" id="rinEpBar"></i></div>' +
               '<div class="rin-ep-ago" id="rinEpAgo"></div>' +
@@ -22023,6 +22099,25 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     var el = document.getElementById("rinEpMeta");
     if(!el || !rinEpCur) return;
     el.textContent = rinEpMetaText(rinEpCur);
+    var total = rinEpTotal(rinEpCur);
+    var arr = Array.isArray(rinEpCur.epAirdates) ? rinEpCur.epAirdates : [];
+    var full = total > 0 && arr.length >= total;
+    var st = document.getElementById("rinAirState");
+    if(!st) return;
+    if(full){
+      st.textContent = "集日期 " + arr.length + "/" + total;
+      st.style.color = "var(--muted)";
+      return;
+    }
+    st.textContent = "";
+    var why = rinEpCur.airDatesErr ? "失败：" + rinEpCur.airDatesErr : (arr.length ? "只拿到 " + arr.length + "/" + total + " 集" : "未获取");
+    st.appendChild(document.createTextNode("集日期" + why + " · "));
+    var a = document.createElement("a");
+    a.href = "javascript:void(0)";
+    a.id = "rinAirRetry";
+    a.textContent = "重试";
+    a.style.cssText = "color:var(--accent2);text-decoration:underline";
+    st.appendChild(a);
   }
   function rinEpSchedPaint(){
     var e = rinEpCur;
@@ -22194,6 +22289,17 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     line.querySelector(".seen").style.width = Math.round(seen / total * 100) + "%";
     line.querySelector(".rin-we-num").textContent = seen + "/" + total;
     line.title = "已看 " + seen + "/" + total + (aired ? " · 已播 " + aired + "/" + total : "");
+
+    
+    var tm = card.querySelector(".tm");
+    if(tm){
+      var hi = weekHiatusText(e);
+      var hs = tm.querySelector(".rin-hiatus");
+      if(hi){
+        if(!hs){ hs = document.createElement("span"); hs.className = "rin-hiatus"; tm.appendChild(hs); }
+        hs.textContent = " · " + hi;
+      }else if(hs){ hs.remove(); }
+    }
   }
 
   window.rinEpRepaintCurrent = function(id){
@@ -22202,18 +22308,130 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   };
 
   
+  
+
+  function weekHiatusText(e){
+    const arr = (e && Array.isArray(e.epAirdates)) ? e.epAirdates : null;
+    if(!arr || arr.length < 2) return "";
+    const day = s => { const t = Date.parse(String(s) + "T00:00:00"); return isFinite(t) ? Math.round(t / 86400000) : null; };
+    const p2 = n => (n < 10 ? "0" : "") + n;
+    const d = new Date();
+    const today = d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+    let last = -1;
+    for(let i = 0; i < arr.length; i++){ if(String(arr[i]) <= today) last = i; }
+    if(last < 1) return "";
+    const prev = day(arr[last - 1]), cur = day(arr[last]);
+    if(prev != null && cur != null && cur - prev >= 13){
+      return "停播 " + Math.max(1, Math.round((cur - prev) / 7) - 1) + " 周";
+    }
+    const nxt = arr[last + 1] ? day(arr[last + 1]) : null;
+    if(nxt != null && cur != null && nxt - cur >= 13){
+      return "停播 " + Math.max(1, Math.round((nxt - cur) / 7) - 1) + " 周";
+    }
+    return "";
+  }
+  window.weekHiatusText = weekHiatusText;
+
+  
+
+
+  (function(){
+    var dirty = false;
+    (state.entries || []).forEach(function(e){
+      if(!e || !Array.isArray(e.epAirdates) || !e.epAirdates.length) return;
+      var at = Number(e.epAirdatesAt) || 0;
+      if(!at || Date.now() - at > 24 * 3600000){
+        e.epAirdates = [];
+        e.epAirdatesAt = 0;
+        e.airDatesTried = 0;
+        dirty = true;
+      }
+    });
+    if(dirty){ try{ saveState(); }catch(err){} }
+  })();
+
+  let rinAirWeekBudget = 20;
+  let rinAirWeekRetry = 0;
+  const rinAirWeekTried = {};
+  
+
+
+  function rinAirWeekLoad(cards){
+    if(rinAirWeekBudget <= 0) return;
+    if(typeof window.rinAirLoad !== "function"){
+      if(rinAirWeekRetry++ < 8) setTimeout(function(){ rinAirWeekLoad(cards); }, 400);
+      return;
+    }
+    let pool = (cards && cards.length) ? cards : (state.entries || []);
+    let list = pool.filter(function(e){
+      if(e.status !== "追番中") return false;
+      if(!Number(e.bgmId)) return false;
+      const total = Number(e.episodes) || 0;
+      if(!total) return false;
+      
+      const arr = Array.isArray(e.epAirdates) ? e.epAirdates : null;
+      const fresh = e.epAirdatesAt && (Date.now() - Number(e.epAirdatesAt) < 24 * 3600000);
+      if(arr && arr.length >= total && fresh) return false;
+      if(rinAirWeekTried[e.id] && Date.now() - rinAirWeekTried[e.id] < 10 * 60000) return false;
+      
+
+      if(e.weekday == null || e.weekday === "") return false;
+      const wd = Number(e.weekday);
+      if(!(wd >= 0 && wd <= 6)) return false;
+      const today = new Date().getDay();
+      const near = (wd === today || wd === (today + 1) % 7);
+      if(!near) return false;
+      return true;
+    });
+    
+
+    list.sort(function(a, b){
+      function gap(e){
+        var total = Number(e.episodes) || 0;
+        var aired = (typeof weekAiredCount === "function") ? weekAiredCount(e.airDate, total, e.epAirdates) : 0;
+        return Math.abs((Number(e.watched) || 0) - aired);
+      }
+      return gap(a) - gap(b);
+    });
+    list = list.slice(0, 2);
+    list.forEach(function(e, i){
+      rinAirWeekBudget--;
+      rinAirWeekTried[e.id] = 1;
+      setTimeout(function(){
+        
+        try{ window.rinAirLoad(e, true); }catch(err){}
+      }, i * 300);
+    });
+    
+
+
+    if(list.length){
+      setTimeout(function(){ if(rinAirWeekBudget > 0){ try{ rinEpDecorate(); }catch(err){} } }, 1400);
+    }
+  }
+
+  window.addEventListener("rin-air-fail", function(ev){
+    var id = ev && ev.detail;
+    if(!id) return;
+    setTimeout(function(){
+      try{ delete rinAirWeekTried[id]; rinEpDecorate(); }catch(err){}
+    }, 65000);
+  });
+
   function rinEpDecorate(){
     var grid = document.getElementById("weekGrid");
     if(!grid || typeof state === "undefined") return;
     var cards = grid.querySelectorAll(".show-card");
+    var need = [];
     for(var i = 0; i < cards.length; i++){
       var card = cards[i];
       var hit = null;
       for(var k = 0; k < state.entries.length; k++){
         if(String(state.entries[k].id) === String(card.dataset.id)){ hit = state.entries[k]; break; }
       }
-      if(hit) rinEpPaintCard(hit);
+      if(hit){ rinEpPaintCard(hit); need.push(hit); }
     }
+    rinAirWeekLoad(need);
   }
 
   
@@ -22228,7 +22446,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(window.rinBgmPaintEps) window.rinBgmPaintEps("");   
     rinEpCur = e;
     rinEpDirty = false;              
-    if(typeof window.rinAirLoad === "function") window.rinAirLoad(e);
+    
+    if(typeof window.rinAirLoad === "function") window.rinAirLoad(e, "manual");
     document.getElementById("rinEpOverlay").style.setProperty("--rin-ep-ink", rinEpInk());
     rinEpPaint();
     document.getElementById("rinEpOverlay").classList.add("show");
@@ -22240,6 +22459,17 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(rinEpCur){ rinEpFlush(); rinEpCur = null; }
     try{ renderWeek(); }catch(err){}
   }
+
+  
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("#rinAirRetry") : null;
+    if(!a) return;
+    ev.preventDefault();
+    if(!rinEpCur || typeof window.rinAirLoad !== "function") return;
+    try{ window.rinAirLoad(rinEpCur, true); }catch(err){}
+    try{ if(typeof toast === "function") toast("正在重新获取集日期"); }catch(err){}
+    setTimeout(function(){ try{ rinEpPaintMeta(); }catch(err){} }, 2600);
+  });
 
   
   
@@ -22516,21 +22746,26 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
 
     
     window.__rinEpsQuiet = true;
-    var okN = 0, failN = 0, failWhy = "", n = list.length, streak = 0, stopped = false;
-    for(var i = 0; i < n; i++){
-      var e = list[i];
-      if(btn) btn.textContent = "同步中 " + (i + 1) + "/" + n + "…";
-      var r = "fail";
-      try{ r = await window.rinBgmPushEpsNow(e); }catch(err){ r = "fail:" + String(err && err.message || "异常"); }
-      if(r === "ok"){ okN++; streak = 0; }
-      else if(String(r).indexOf("fail") === 0){
-        failN++; streak++;
-        
-        if(!failWhy) failWhy = String(r).indexOf(":") > 0 ? String(r).split(":").slice(1).join(":") : "";
-        
-        if(streak >= 2 && okN === 0){ stopped = true; break; }
-      }else{ streak = 0; }               
-      if(i < n - 1) await rinEpSyncSleep(RIN_EPSYNC_GAP);
+    try{
+      var okN = 0, failN = 0, failWhy = "", n = list.length, streak = 0, stopped = false;
+      for(var i = 0; i < n; i++){
+        var e = list[i];
+        if(btn) btn.textContent = "同步中 " + (i + 1) + "/" + n + "…";
+        var r = "fail";
+        try{ r = await window.rinBgmPushEpsNow(e); }catch(err){ r = "fail:" + String(err && err.message || "异常"); }
+        if(r === "ok"){ okN++; streak = 0; }
+        else if(String(r).indexOf("fail") === 0){
+          failN++; streak++;
+          
+          if(!failWhy) failWhy = String(r).indexOf(":") > 0 ? String(r).split(":").slice(1).join(":") : "";
+          
+          if(streak >= 2 && okN === 0){ stopped = true; break; }
+        }else{ streak = 0; }               
+        if(i < n - 1) await rinEpSyncSleep(RIN_EPSYNC_GAP);
+      }
+    }finally{
+      
+      window.__rinEpsQuiet = false;
     }
     window.__rinEpsQuiet = false;
     rinEpSyncBusy = false;
@@ -22590,6 +22825,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   
 
   try{ rinEpDecorate(); }catch(err){}
+  window.addEventListener("load", function(){ setTimeout(function(){ try{ rinEpDecorate(); }catch(err){} }, 600); });
   
 
   try{ rinEpSyncPaint(); }catch(err){}
@@ -22807,6 +23043,9 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   .lib-series-member{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);cursor:pointer}
   .lib-series-member:hover{border-color:var(--accent)}
   .lib-series-member .th{width:32px;height:44px;border-radius:5px;object-fit:cover;background:var(--panel3);flex:none;display:block}
+  .lib-series-members .soon{opacity:.62}
+  .tag.st-待播{background:var(--panel2);color:var(--muted);border-color:var(--border)}
+  .lib-series-members .soon em{font-style:normal;margin-left:4px;padding:0 4px;border-radius:4px;font-size:.62rem;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
   .lib-series-member .nm{font-size:.82rem;font-weight:600;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lib-series-member .mt{font-size:.68rem;color:var(--muted);white-space:nowrap}
   .lib-series-member .season{font-size:.66rem;color:var(--accent2);border:1px solid var(--accent-soft);background:var(--accent-soft);border-radius:5px;padding:1px 5px;white-space:nowrap}
@@ -22986,6 +23225,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(m) return Number(m[1]);
     return 0;
   }
+  window.rinIsUpcoming = isUpcoming;
   window.rinSeriesSeasonNo = seasonNo;
   window.rinBuildGroups = buildGroups;
 
@@ -23055,7 +23295,9 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
           '<span class="lib-single-col">' + (perEp ? "单集 " + perEp + " 分钟" : "") + '</span>' +
           '<span class="lib-single-col">' + (totalMin ? fmtDur(totalMin) : "") + '</span>' +
           '<span class="lib-single-score">' + score + '</span>' +
-          '<span class="lib-single-col st">' + (e.status ? '<span class="tag st-' + esc(e.status) + '">' + esc(e.status) + '</span>' : "") + '</span>' +
+          '<span class="lib-single-col st">' + (isUpcoming(e)
+            ? '<span class="tag st-待播">待播</span>'
+            : (e.status ? '<span class="tag st-' + esc(e.status) + '">' + esc(e.status) + '</span>' : "")) + '</span>' +
           '<span class="lib-single-col">' + (!isAndroid && e.year ? String(e.year) : "") + '</span>' +
         '</div>' +
         '<div class="lib-card-actions"><button class="btn sm" data-act="edit" data-id="' + esc(e.id) + '">编辑</button>' +
@@ -23076,6 +23318,57 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   }
 
   
+  function isUpcoming(e){
+    const d = String(e && e.airDate || "").trim();
+    const m = d.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(m){
+      const t = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+      if(isFinite(t)) return t > Date.now();
+    }
+    
+    if(Number(e && e.episodes)) return false;
+    if(e && e.year) return false;
+    if(!(e && Number(e.bgmId))) return false;
+    return /第[一二三四五六七八九十0-9]+季|Season\s*\d+|第[一二三四五六七八九十0-9]+部/i.test(String(e.name || ""));
+  }
+
+  
+
+  let rinAirBusy = false;
+  let rinAirBudget = 24;          
+  async function rinFetchAirDates(list){
+    if(rinAirBusy) return 0;
+    if(rinAirBudget <= 0) return 0;
+    if(typeof bgmFetch !== "function" || typeof bgmApi !== "function") return 0;
+    const need = (list || []).filter(function(e){
+      return e && Number(e.bgmId) && !String(e.airDate || "").trim() && !Number(e.episodes) &&
+        Date.now() - (Number(e.airDateTried) || 0) > 6 * 3600000;
+    }).slice(0, Math.min(8, rinAirBudget));
+    if(!need.length) return 0;
+    rinAirBusy = true;
+    rinAirBudget -= need.length;
+    let i = 0, got = 0;
+    async function worker(){
+      while(i < need.length){
+        const e = need[i++];
+        try{
+          const j = await bgmFetch(bgmApi() + "/v0/subjects/" + e.bgmId);
+          e.airDateTried = Date.now();
+          if(j && j.date){
+            e.airDate = String(j.date);
+            e.year = Number(String(j.date).slice(0, 4)) || e.year;
+            got++;
+          }
+        }catch(err){ e.airDateTried = Date.now(); }
+      }
+    }
+    await Promise.all([worker(), worker(), worker()]);
+    rinAirBusy = false;
+    if(got){ try{ saveState(); }catch(err){} }
+    return got;
+  }
+
+  
   function seasonOnly(name){
     const s = String(name || "");
     const cn = { "一":1, "二":2, "三":3, "四":4, "五":5, "六":6, "七":7, "八":8, "九":9, "十":10 };
@@ -23093,12 +23386,14 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   
   function groupRow(g){
     const ms = g.members.slice().sort(memberOrder);
-    const years = ms.map(x => Number(x.year)).filter(Boolean);
+    const soon = ms.filter(isUpcoming);
+    const aired = ms.filter(function(m){ return !isUpcoming(m); });
+    const years = aired.map(x => Number(x.year)).filter(Boolean);
     const yr = years.length ? (Math.min(...years) === Math.max(...years) ? String(Math.min(...years)) : Math.min(...years) + "–" + Math.max(...years)) : "";
-    const done = ms.filter(watchDone).length;
-    const allDone = done === ms.length;
-    const watching = ms.some(m => m.status === "追番中") || (done > 0 && !allDone);
-    const stText = allDone ? "已看" : (watching ? "追番中" : "待看");
+    const done = aired.filter(watchDone).length;
+    const allDone = aired.length > 0 && done === aired.length;
+    const watching = aired.some(m => m.status === "追番中") || (done > 0 && !allDone);
+    const stText = allDone ? "已看" : (watching ? "追番中" : (aired.length ? "待看" : "待播"));
     const covers = ms.filter(m => m.cover).slice(0, 3)
       .map(m => '<img class="series" src="' + esc(m.cover) + '" alt="" onerror="this.remove()">').join("");
     const rated = ms.filter(m => m.rating != null);
@@ -23115,12 +23410,14 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
             (ms.length > 1 ? '<span class="lib-series-mark">合集</span>' : "") +
             '<span class="lib-card-name">' + esc(groupName(ms)) + '</span>' +
             '<span class="tag st-' + esc(stText) + '">' + esc(stText) + '</span>' +
-            '<span class="lib-series-sub">' + ms.length + ' 部</span></div>' +
-          '<div class="lib-card-meta"><span>' + done + "/" + ms.length + ' 部' +
+            '<span class="lib-series-sub">' + aired.length + ' 部</span>' +
+            (soon.length ? '<span class="tag st-待播">待播 ' + soon.length + '</span>' : "") + '</div>' +
+          '<div class="lib-card-meta"><span>' + done + "/" + aired.length + ' 部' +
             (yr ? " · " + esc(yr) : "") + '</span></div>' +
           (ms.length > 1 ? '<div class="lib-series-members">' + ms.slice(0, 8).map(function(m, i){
             const ok = watchDone(m);
-            return '<span class="' + (ok ? "on" : "") + '"><i>' + (i + 1) + '</i>' + esc(m.name) + '</span>';
+            const sn = isUpcoming(m);
+            return '<span class="' + (ok ? "on " : "") + (sn ? "soon" : "") + '"><i>' + (i + 1) + '</i>' + esc(m.name) + (sn ? '<em>待播</em>' : "") + '</span>';
           }).join("") + (ms.length > 8 ? '<span class="more"><i>＋</i>另有 ' + (ms.length - 8) + ' 部</span>' : "") + '</div>' : "") +
         '</div>' +
         '<div class="lib-card-actions">' + avgBadge + '<span class="lib-card-go" aria-hidden="true">›</span></div>' +
@@ -23201,6 +23498,14 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       ? rinVirtualSlice(list, singleCard)
       : list.map(singleCard).join("");
     setHtmlIfChanged(tbody, html);
+    
+    if(!rinAirBusy){
+      rinFetchAirDates(list).then(function(n){ if(n && !seriesMode) renderLibrary(); });
+    }
+    
+    if(!rinAirBusy){
+      rinFetchAirDates(list).then(function(n){ if(n && !seriesMode) renderLibrary(); });
+    }
     const empty = document.getElementById("libEmpty");
     if(empty){
       if(!list.length){
@@ -23224,6 +23529,11 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     const groups = buildGroups(list);
     const coll = groups;
     seriesGroups = new Map(coll.map(g => [g.key, g]));
+    if(!rinAirBusy){
+      const allMembers = [];
+      coll.forEach(function(g){ g.members.forEach(function(m){ allMembers.push(m); }); });
+      rinFetchAirDates(allMembers).then(function(n){ if(n && seriesMode) renderLibrary(); });
+    }
     setHtmlIfChanged(tbody, coll.map(groupRow).join(""));
     const empty = document.getElementById("libEmpty");
     if(empty){
@@ -23246,15 +23556,19 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     const g = seriesGroups.get(curSeriesKey);
     if(!g){ hideOverlay("libSeriesOverlay"); return; }
     const ms = g.members.slice().sort(memberOrder);
-    const done = ms.filter(watchDone).length;
+    const soon = ms.filter(isUpcoming);
+    const aired = ms.filter(function(m){ return !isUpcoming(m); });
+    const done = aired.filter(watchDone).length;
     document.getElementById("libSeriesTitle").textContent = groupName(ms);
-    document.getElementById("libSeriesSub").textContent = ms.length + " 部 · " + done + " 部已看";
+    document.getElementById("libSeriesSub").textContent = aired.length + " 部 · " + done + " 部已看" +
+      (soon.length ? " · 待播 " + soon.length : "");
     document.getElementById("libSeriesList").innerHTML = ms.map(m => {
       const bits = [];
       if(m.year) bits.push(m.year + " 年");
       if(m.platform) bits.push(m.platform);
       if(Number(m.episodes)) bits.push(Number(m.episodes) + " 集");
-      if(m.status) bits.push(m.status);
+      if(isUpcoming(m)) bits.push("待播" + (m.airDate ? " " + String(m.airDate).slice(0, 7) : ""));
+      else if(m.status) bits.push(m.status);
       const sn = seasonOnly(m.name);
       const cover = m.cover ? '<img class="th" src="' + esc(m.cover) + '" alt="">' : "";
       const scNum = (m.rating == null || m.rating === "") ? null : Number(m.rating);
@@ -23264,7 +23578,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       return '<div class="lib-series-member" data-id="' + esc(m.id) + '">' + cover +
         '<span class="nm">' + esc(m.name) + "</span>" +
         '<span class="mt">' + esc(bits.join(" · ")) + "</span>" +
-        (sn > 1 ? '<span class="season">第' + sn + '部</span>' : "") +
+        (isUpcoming(m) ? '<span class="tag st-待播">待播</span>' : (sn > 1 ? '<span class="season">第' + sn + '部</span>' : "")) +
         sc +
         '<button type="button" class="btn sm" data-edit="' + esc(m.id) + '">编辑</button></div>';
     }).join("");
@@ -23344,7 +23658,6 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     const paintBtn = function(){
       btn.textContent = seriesMode ? "按单部" : "按系列";
       btn.setAttribute("aria-pressed", seriesMode ? "true" : "false");
-      btn.title = seriesMode ? "切换为单部列表" : "按系列聚合";
     };
     btn.addEventListener("click", function(){
       seriesMode = !seriesMode;
@@ -23569,6 +23882,735 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     paintBtn();
   }
   if(on){ setTimeout(paint, 200); }
+})();
+
+
+
+
+
+
+
+(function(){
+  const st = document.createElement("style");
+  st.id = "rinRandCss";
+  st.textContent = [
+    "#weekCfgOverlay .modal{max-height:calc(100vh - 72px);display:flex;flex-direction:column}",
+    "#weekCfgOverlay .modal-body{overflow:auto;max-height:none}",
+    ".rin-rand-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 8px;border-radius:7px;background:var(--panel2);border:1px solid var(--border);font-size:.74rem;color:var(--text)}",
+    ".rin-rand-chip button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:.85rem;line-height:1;padding:0 2px}",
+    ".rin-rand-chip button:hover{color:var(--danger,#e5534b)}",
+    ".week-acts .btn.sm{height:28px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:.76rem}",
+    ".week-acts .week-sync{display:flex;align-items:center;gap:6px}",
+    ".week-acts{align-items:center}",
+    ".week-acts .week-total{height:28px;min-height:28px;box-sizing:border-box;display:flex;align-items:center;padding:0 10px}",
+    ".week-acts #weekCfgBtn{height:28px;width:28px;padding:0}",
+    
+    "#discFilterOv .disc-filter{max-height:calc(100vh - 80px);overflow:auto}",
+    
+    "html.rin-android #discFilterOv{background:var(--bg);padding:0}",
+    "html.rin-android #discFilterOv .disc-filter{position:fixed;top:0;left:0;width:100vw;height:100vh;max-height:100vh;border:0;border-radius:0;padding:calc(var(--rin-top,0px) + 10px) 16px 110px;overflow:auto;z-index:1}",
+    "html.rin-android #discFilterOv .disc-filter-h{position:sticky;top:0;z-index:2;background:var(--panel);padding:8px 0;margin:0 0 4px}"
+  ].join("\n");
+  document.head.appendChild(st);
+})();
+
+(function(){
+  const KEY = "rin.rand.cfg";
+  const DEF = { scope: "pending", tags: [], min: null, max: null, source: "localFirst", useDisc: true };
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      const o = raw ? JSON.parse(raw) : {};
+      const c = Object.assign({}, DEF, o || {}, { tags: Array.isArray(o && o.tags) ? o.tags : [] });
+      if(c.scope === "all") c.scope = "both";           
+      if(!c.source) c.source = c.localOnly ? "localOnly" : "localFirst";
+      delete c.localOnly;
+      return c;
+    }catch(e){ return Object.assign({}, DEF); }
+  }
+  let cfg = load();
+  function saveCfg(){ try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){} }
+
+  function scoreOf(e){
+    const v = Number(e && e.bgmScore);
+    return isFinite(v) && v > 0 ? v : null;
+  }
+  function tagsOf(e){
+    const out = [];
+    [].concat(e && e.tags || [], e && e.bgmTags || []).forEach(function(t){
+      const s = String((t && typeof t === "object") ? (t.name || t.tag || "") : (t || "")).trim();
+      if(s && out.indexOf(s) < 0) out.push(s);
+    });
+    return out;
+  }
+  function pool(){
+    let arr = (state.entries || []).slice();
+    
+    arr = arr.filter(function(e){ return e.status !== "已看"; });
+    if(cfg.scope === "pending") arr = arr.filter(function(e){ return e.status === "待看"; });
+    else if(cfg.scope === "watching") arr = arr.filter(function(e){ return e.status === "追番中"; });
+    else arr = arr.filter(function(e){ return e.status === "待看" || e.status === "追番中"; });
+    if(cfg.tags.length){
+      arr = arr.filter(function(e){
+        const ts = tagsOf(e);
+        return cfg.tags.some(function(t){ return ts.indexOf(t) >= 0; });
+      });
+    }
+    if(cfg.min != null || cfg.max != null){
+      arr = arr.filter(function(e){
+        const s = scoreOf(e);
+        if(s == null) return false;
+        if(cfg.min != null && s < cfg.min) return false;
+        if(cfg.max != null && s > cfg.max) return false;
+        return true;
+      });
+    }
+    const up = (typeof window.rinIsUpcoming === "function") ? window.rinIsUpcoming : null;
+    if(up){
+      arr = arr.filter(function(e){ try{ return !up(e); }catch(err){ return true; } });
+    }
+    return arr;
+  }
+  function pick(arr){ return arr.length ? arr[Math.floor(Math.random() * arr.length)] : null; }
+
+  function ensureOverlay(){
+    let ov = document.getElementById("rinRandOverlay");
+    if(ov) return ov;
+    ov = document.createElement("div");
+    ov.className = "overlay";
+    ov.id = "rinRandOverlay";
+    ov.innerHTML =
+      '<div class="modal" style="max-width:460px">' +
+        '<div class="modal-head"><h2>随机一部</h2><button type="button" class="icon-btn" data-close aria-label="关闭">×</button></div>' +
+        '<div class="modal-body"><div id="rinRandBody"></div></div>' +
+        '<div class="modal-foot">' +
+          '<button type="button" class="btn" data-close>取消</button>' +
+          '<button type="button" class="btn" id="rinRandAgain">换一部</button>' +
+          '<button type="button" class="btn primary" id="rinRandGo">就它了</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function(ev){
+      if(ev.target === ov || ev.target.closest("[data-close]")) hideOverlay("rinRandOverlay");
+    });
+    ov.querySelector("#rinRandAgain").addEventListener("click", function(){ draw(true); });
+    ov.querySelector("#rinRandGo").addEventListener("click", function(){
+      const cur = ov.__item;
+      if(!cur) return;
+      hideOverlay("rinRandOverlay");
+      if(cur.local){
+        if(typeof window.openEntryInfo === "function") window.openEntryInfo(cur.e.id);
+      }else{
+        if(typeof rinDiscAdd === "function"){
+          rinDiscAdd(cur.e.bgmId, "待看");
+          if(typeof toast === "function") toast("已加入待看");
+        }
+      }
+    });
+    return ov;
+  }
+
+  function cardHtml(it){
+    const e = it.e;
+    const cover = e.cover
+      ? '<img src="' + esc(e.cover) + '" alt="" style="width:96px;height:134px;object-fit:cover;border-radius:8px;flex:none;background:var(--panel2)">'
+      : '<div style="width:96px;height:134px;border-radius:8px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem">无封面</div>';
+    const sc = scoreOf(e);
+    const score = sc == null ? "" : '<span class="score-badge" style="margin-left:6px;' +
+      (typeof scoreStyle === "function" ? scoreStyle(sc) : "") + '">' + esc(String(sc)) + '</span>';
+    const bits = [e.year ? String(e.year) : "", e.platform || "", Number(e.episodes) ? e.episodes + " 集" : ""].filter(Boolean);
+    const ts = tagsOf(e).slice(0, 4).map(function(t){ return '<span class="lib-card-tag">' + esc(t) + '</span>'; }).join("");
+    const done = Number(e.watched) || 0, total = Number(e.episodes) || 0;
+    return '<div style="display:flex;gap:12px">' + cover +
+      '<div style="min-width:0;flex:1">' +
+        '<div style="font-size:1rem;font-weight:600;line-height:1.35">' + esc(e.name || "未命名") + score + '</div>' +
+        '<div style="margin-top:6px;font-size:.76rem;color:var(--muted)">' + esc(bits.join(" · ") || "—") + '</div>' +
+        (ts ? '<div class="lib-single-tags" style="margin-top:8px">' + ts + '</div>' : "") +
+        '<div style="margin-top:10px;font-size:.78rem;color:var(--muted)">' +
+          (it.local ? esc((e.status || "待看") + (total ? " · 已看 " + done + "/" + total : "")) : "Bangumi 搜索结果 · 未入库") +
+        '</div>' +
+      '</div></div>';
+  }
+
+  function draw(again){
+    const ov = ensureOverlay();
+    const body = ov.querySelector("#rinRandBody");
+    const go = ov.querySelector("#rinRandGo");
+    if(!body) return;
+    ov.__item = null;
+    if(go){ go.hidden = false; go.textContent = "就它了"; }
+    let arr = pool();
+    let item = cfg.source === "bgmOnly" ? null : pick(arr);
+    if(item){
+      ov.__item = { local: true, e: item };
+      body.innerHTML = cardHtml(ov.__item);
+      if(go) go.textContent = "就它了";
+      showOverlay("rinRandOverlay");
+      return;
+    }
+    if(cfg.source === "localOnly"){
+      body.innerHTML = '<div style="padding:18px 4px;color:var(--muted);font-size:.85rem">库里没有符合条件的条目。可以放宽标签/评分，或在发现页设置里关掉「只搜库内」。</div>';
+      if(go) go.hidden = true;
+      showOverlay("rinRandOverlay");
+      return;
+    }
+    body.innerHTML = '<div style="padding:18px 4px;color:var(--muted);font-size:.85rem">库里没有，正在 Bangumi 找…</div>';
+    if(go) go.hidden = true;
+    showOverlay("rinRandOverlay");
+    searchBgm().then(function(list){
+      const it = pick(list);
+      if(!it){
+        body.innerHTML = '<div style="padding:18px 4px;color:var(--muted);font-size:.85rem">Bangumi 也没找到符合条件的条目。</div>';
+        return;
+      }
+      ov.__item = { local: false, e: it };
+      body.innerHTML = cardHtml(ov.__item);
+      if(go){ go.hidden = false; go.textContent = "加入待看"; }
+    }).catch(function(){
+      body.innerHTML = '<div style="padding:18px 4px;color:var(--muted);font-size:.85rem">搜索失败，检查网络后重试。</div>';
+    });
+  }
+
+  function searchBgm(){
+    if(typeof bgmApi !== "function") return Promise.reject(new Error("no-api"));
+    const filter = { type: [2] };
+    if(cfg.tags.length) filter.tag = cfg.tags.slice(0, 3);
+    if(cfg.min != null || cfg.max != null){
+      const r = [];
+      if(cfg.min != null) r.push(">=" + cfg.min);
+      if(cfg.max != null) r.push("<=" + cfg.max);
+      if(r.length) filter.rating = r;
+    }
+    
+    
+    const body = { keyword: "", filter: filter, sort: "rank" };
+    const pages = [Math.floor(Math.random() * 400), 0];
+    const getAll = function(off){
+      return fetch(bgmApi() + "/v0/search/subjects?limit=50&offset=" + off, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+      }).then(function(r){ return r.ok ? r.json() : null; });
+    };
+    return getAll(pages[0]).then(function(j0){
+      if(j0 && j0.data && j0.data.length >= 8) return j0;
+      return getAll(pages[1]).then(function(j1){
+        if(!j1 || !Array.isArray(j1.data)) return j0;
+        if(!j0 || !Array.isArray(j0.data)) return j1;
+        const seen = {};
+        const merged = [];
+        j0.data.concat(j1.data).forEach(function(x){ const k = Number(x.id) || 0; if(k && !seen[k]){ seen[k] = 1; merged.push(x); } });
+        return { data: merged };
+      });
+    }).then(function(j){
+      const arr = (j && Array.isArray(j.data)) ? j.data : [];
+      const tagNames = function(list){
+        return (Array.isArray(list) ? list : []).map(function(t){
+          return String((t && typeof t === "object") ? (t.name || t.tag || "") : (t || "")).trim();
+        }).filter(Boolean);
+      };
+      return arr.map(function(x){
+        const im = x.images || {}, rt = x.rating || {};
+        const tags = tagNames(x.tags);
+        return {
+          bgmId: Number(x.id) || 0,
+          name: String(x.name_cn || x.name || "").trim(),
+          cover: String(im.large || im.common || im.medium || ""),
+          year: Number(String(x.date || "").slice(0, 4)) || null,
+          platform: String(x.platform || ""),
+          episodes: Number(x.eps || x.total_episodes) || 0,
+          bgmScore: Number(rt.score) || 0,
+          votes: Number(rt.total) || 0,
+          bgmTags: tags,
+          date: String(x.date || ""),
+          nsfw: !!x.nsfw,
+          status: "待看", watched: 0,
+          _raw: x
+        };
+      }).filter(function(x){
+        if(!x.bgmId || !x.name) return false;
+        if(cfg.tags.length && !x.bgmTags.some(function(t){ return cfg.tags.indexOf(t) >= 0; })) return false;
+        if(cfg.min != null || cfg.max != null){
+          if(!(x.bgmScore > 0)) return false;             
+          if(cfg.min != null && x.bgmScore < cfg.min) return false;
+          if(cfg.max != null && x.bgmScore > cfg.max) return false;
+        }
+        
+        if(cfg.useDisc){
+          try{
+            const probe = {
+              id: x.bgmId, metaTags: x.bgmTags, userTags: x.bgmTags,
+              votes: x.votes, collect: 0, doing: 0, eps: x.episodes,
+              date: x.date, nsfw: x.nsfw
+            };
+            if(typeof rinDiscClean === "function" && rinDiscClean(probe)) return false;
+          }catch(err){}
+        }
+        return true;
+      }).map(function(x){ delete x._raw; return x; });
+    });
+  }
+
+  
+  function mountButton(){
+    const acts = document.querySelector("#page-week .week-acts");
+    if(!acts || document.getElementById("rinRandBtn")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn sm";
+    btn.id = "rinRandBtn";
+    btn.textContent = "随机";
+    btn.title = "";
+    btn.addEventListener("click", function(){ draw(false); });
+    const cfgBtn = document.getElementById("weekCfgBtn");
+    if(cfgBtn) acts.insertBefore(btn, cfgBtn); else acts.appendChild(btn);
+  }
+
+  
+  function mountSettings(){
+    const ov = document.getElementById("weekCfgOverlay");
+    if(!ov || document.getElementById("rinRandCfg")) return;
+    const host = ov.querySelector(".modal-body") || ov;
+    const box = document.createElement("div");
+    box.id = "rinRandCfg";
+    box.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px";
+    box.innerHTML =
+      '<div style="font-size:.82rem;font-weight:600;margin-bottom:8px">随机一部</div>' +
+      '<div style="font-size:.74rem;color:var(--muted);margin-bottom:6px">范围（已看永不参与）</div>' +
+      '<span id="rinRandScope" class="seg-toggle">' +
+        '<button type="button" class="stg" data-v="pending">仅待看</button>' +
+        '<button type="button" class="stg" data-v="watching">追番中</button>' +
+        '<button type="button" class="stg" data-v="both">两者</button></span>' +
+      '<div style="font-size:.74rem;color:var(--muted);margin:10px 0 6px">来源</div>' +
+      '<span id="rinRandSource" class="seg-toggle">' +
+        '<button type="button" class="stg" data-v="localFirst">本地优先</button>' +
+        '<button type="button" class="stg" data-v="localOnly">只搜本地</button>' +
+        '<button type="button" class="stg" data-v="bgmOnly">只用 Bangumi</button></span>' +
+      '<label style="display:flex;align-items:flex-start;gap:6px;margin-top:8px;color:var(--muted);font-size:.74rem;line-height:1.5">' +
+        '<input id="rinRandUseDisc" type="checkbox" style="margin-top:2px">' +
+        '<span>沿用发现页筛选（严格程度与 never 名单）</span></label>' +
+      '<div style="font-size:.74rem;color:var(--muted);margin:10px 0 6px">标签（输入后回车，空=不限）</div>' +
+      '<div id="rinRandTags" style="display:flex;flex-wrap:wrap;gap:6px"></div>' +
+      '<input id="rinRandTagInput" type="text" placeholder="输入标签，回车添加" autocomplete="off" spellcheck="false" style="width:100%;height:30px;padding:0 9px;border-radius:7px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:.78rem">' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px;font-size:.76rem">' +
+        '<span style="color:var(--muted)">BGM 评分</span>' +
+        '<input id="rinRandMin" type="number" min="0" max="10" step="0.1" placeholder="最低" style="width:68px">' +
+        '<span>–</span>' +
+        '<input id="rinRandMax" type="number" min="0" max="10" step="0.1" placeholder="最高" style="width:68px">' +
+      '</div>';
+    host.appendChild(box);
+
+    const tagBox = box.querySelector("#rinRandTags");
+    function renderTags(){
+      if(!tagBox) return;
+      tagBox.textContent = "";
+      cfg.tags.forEach(function(t){
+        const chip = document.createElement("span");
+        chip.className = "rin-rand-chip";
+        chip.textContent = t;
+        const x = document.createElement("button");
+        x.type = "button";
+        x.setAttribute("aria-label", "移除 " + t);
+        x.textContent = "×";
+        x.addEventListener("click", function(){
+          const i = cfg.tags.indexOf(t);
+          if(i >= 0) cfg.tags.splice(i, 1);
+          saveCfg(); renderTags();
+        });
+        chip.appendChild(x);
+        tagBox.appendChild(chip);
+      });
+    }
+    const tin = box.querySelector("#rinRandTagInput");
+    if(tin) tin.addEventListener("keydown", function(ev){
+      if(ev.key !== "Enter") return;
+      ev.preventDefault();
+      const v = String(tin.value || "").trim();
+      if(!v) return;
+      if(cfg.tags.indexOf(v) < 0) cfg.tags.push(v);
+      tin.value = "";
+      saveCfg(); renderTags();
+    });
+    box.__renderTags = renderTags;
+
+    box.addEventListener("click", function(ev){
+      const sc = ev.target.closest("#rinRandScope .stg");
+      const sr = ev.target.closest("#rinRandSource .stg");
+      if(sc){ cfg.scope = sc.dataset.v || "pending"; saveCfg(); syncSettings(); return; }
+      if(sr){ cfg.source = sr.dataset.v || "localFirst"; saveCfg(); syncSettings(); }
+    });
+    box.querySelector("#rinRandMin").addEventListener("change", function(ev){
+      const v = String(ev.target.value).trim();
+      cfg.min = v === "" ? null : Math.max(0, Math.min(10, Number(v)));
+      ev.target.value = cfg.min == null ? "" : cfg.min;
+      saveCfg();
+    });
+    box.querySelector("#rinRandMax").addEventListener("change", function(ev){
+      const v = String(ev.target.value).trim();
+      cfg.max = v === "" ? null : Math.max(0, Math.min(10, Number(v)));
+      ev.target.value = cfg.max == null ? "" : cfg.max;
+      saveCfg();
+    });
+    syncSettings();
+  }
+
+  function syncSettings(){
+    const box = document.getElementById("rinRandCfg");
+    if(!box) return;
+    box.querySelectorAll("#rinRandScope .stg").forEach(function(b){
+      b.classList.toggle("active", b.dataset.v === cfg.scope);
+    });
+    box.querySelectorAll("#rinRandSource .stg").forEach(function(b){
+      b.classList.toggle("active", b.dataset.v === cfg.source);
+    });
+    if(typeof box.__renderTags === "function") box.__renderTags();
+    const min = box.querySelector("#rinRandMin"), max = box.querySelector("#rinRandMax");
+    if(min) min.value = cfg.min == null ? "" : cfg.min;
+    if(max) max.value = cfg.max == null ? "" : cfg.max;
+  }
+
+  function boot(){
+    mountButton();
+    mountSettings();
+    document.addEventListener("click", function(ev){
+      if(ev.target.closest && ev.target.closest("#weekCfgBtn")) setTimeout(mountSettings, 30);
+    }, true);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  
+  const mo = new MutationObserver(function(){ mountButton(); });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+
+
+
+(function(){
+  const KEY = "rin.reco.cfg";
+  const DEF = { on: true, allowLive: false, block: [], cap: 2, yearFrom: null, yearTo: null, minScore: null, minVotes: null };
+  function loadCfg(){
+    try{
+      const o = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+      return Object.assign({}, DEF, o, { block: Array.isArray(o.block) ? o.block : [] });
+    }catch(e){ return Object.assign({}, DEF); }
+  }
+  let cfg = loadCfg();
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){} }
+
+  function tagsOf(x){
+    return (Array.isArray(x && x.tags) ? x.tags : []).map(function(t){
+      return String((t && typeof t === "object") ? (t.name || t.tag || "") : (t || "")).trim();
+    }).filter(Boolean);
+  }
+  function isLiveWest(x){
+    const ts = tagsOf(x);
+    if(ts.indexOf("真人") >= 0 || String(x.platform || "") === "真人剧") return true;
+    return ts.indexOf("美国") >= 0 || ts.indexOf("英国") >= 0 || ts.indexOf("欧美") >= 0;
+  }
+  function ownSet(){
+    const s = new Set();
+    (state.entries || []).forEach(function(e){ const id = Number(e.bgmId); if(id) s.add(id); });
+    return s;
+  }
+  function neverSet(){
+    try{ return new Set((rinDiscPref && rinDiscPref.never) || []); }catch(e){ return new Set(); }
+  }
+
+  function container(){
+    let box = document.getElementById("discReco");
+    if(box) return box;
+    const host = document.querySelector("#page-discover .disc-body") ||
+      (document.getElementById("discEmpty") && document.getElementById("discEmpty").parentElement) ||
+      document.querySelector("#page-discover");
+    if(!host) return null;
+    box = document.createElement("section");
+    box.id = "discReco";
+    box.style.cssText = "margin:26px 0 8px";
+    box.innerHTML =
+      '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px">' +
+        '<b style="font-size:.96rem">猜你想看</b>' +
+
+        '<button type="button" class="btn sm" id="discRecoRefresh" style="margin-left:auto">换一批</button>' +
+      '</div>' +
+      '<div id="discRecoRow" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px"></div>';
+    host.appendChild(box);
+    box.querySelector("#discRecoRefresh").addEventListener("click", function(){ load(true); });
+    box.addEventListener("click", function(ev){
+      const c = ev.target.closest(".disc-card");
+      if(c && c.dataset.id && typeof rinDiscOpen === "function") rinDiscOpen(Number(c.dataset.id));
+    });
+    return box;
+  }
+
+  function card(x){
+    const img = x.cover
+      ? '<img src="' + esc(x.cover) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\';var p=this.parentNode;if(p&&!p.querySelector(\'.disc-nocover\')){var s=document.createElement(\'span\');s.className=\'disc-nocover\';s.textContent=\'无封面\';p.appendChild(s);}">'
+      : '<span class="disc-nocover">无封面</span>';
+    return '<button type="button" class="disc-card" data-id="' + x.id + '" style="width:100%">' +
+      '<span class="disc-poster">' + img +
+        (x.score ? '<i class="disc-score">' + Number(x.score).toFixed(1) + '</i>' : "") +
+      '</span><span class="disc-name">' + esc(x.name) + '</span></button>';
+  }
+
+  function searchBody(){
+    const f = { type: [2] };
+    
+    if(cfg.minScore != null) f.rating = [">=" + cfg.minScore];
+    return { keyword: "", filter: f, sort: "score" };
+  }
+  function page(off){
+    const body = searchBody();
+    
+    return fetch(bgmApi() + "/v0/search/subjects?limit=20&offset=" + off, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+    }).then(function(r){ return r.ok ? r.json() : null; });
+  }
+  function mapItem(x){
+    const im = x.images || {}, rt = x.rating || {};
+    return {
+      id: Number(x.id) || 0,
+      name: String(x.name_cn || x.name || "").trim(),
+      cover: String(im.large || im.common || im.medium || ""),
+      score: Number(rt.score) || 0,
+      votes: Number(rt.total) || 0,
+      collect: Number((x.collection && x.collection.collect) || 0) || 0,
+      doing: Number((x.collection && x.collection.doing) || 0) || 0,
+      platform: String(x.platform || ""),
+      eps: Number(x.eps || x.total_episodes) || 0,
+      date: String(x.date || ""),
+      year: Number(String(x.date || "").slice(0, 4)) || null,
+      summary: String(x.summary || "").trim(),
+      tags: tagsOf(x)
+    };
+  }
+  function filterList(arr){
+    const own = ownSet(), never = neverSet();
+    const out = [];
+    arr.forEach(function(x){
+      const it = mapItem(x);
+      if(!it.id || !it.name) return;
+      if(own.has(it.id) || never.has(it.id)) return;
+      if(!cfg.allowLive && isLiveWest(it)) return;
+      if(cfg.yearFrom || cfg.yearTo){
+        const y = Number(it.year) || 0;
+        if(!y) return;
+        if(cfg.yearFrom && y < cfg.yearFrom) return;
+        if(cfg.yearTo && y > cfg.yearTo) return;
+      }
+      
+      if(/^\d{4}-\d{2}-\d{2}$/.test(it.date) && new Date(it.date + "T00:00:00").getTime() > Date.now()) return;
+      
+
+      if(!(Number(it.score) >= 6)) return;
+      if(!(Number(it.votes) >= 30)) return;
+      if(cfg.minScore != null && !(it.score >= cfg.minScore)) return;
+      if(cfg.minVotes != null && !(it.votes >= cfg.minVotes)) return;
+      const hay = it.tags.join(",") + " " + it.name;
+      if(cfg.block.some(function(t){ return t && hay.indexOf(t) >= 0; })) return;
+      
+      if(typeof rinDiscClean === "function"){
+        try{
+          const probe = {
+            id: it.id, metaTags: it.tags, userTags: it.tags,
+            votes: it.votes, collect: it.collect || 0, doing: it.doing || 0, eps: it.eps,
+            date: it.date, platform: it.platform, nsfw: false
+          };
+          if(rinDiscClean(probe)) return;
+        }catch(e){}
+      }
+      out.push(it);
+    });
+    return out;
+  }
+  function shrink(list){
+    const cap = Math.max(1, Number(cfg.cap) || 2);
+    const count = {};
+    const out = [];
+    list.forEach(function(x){
+      const key = x.tags.filter(function(t){ return ["日本","TV","WEB","OVA","动画","其他"].indexOf(t) < 0; })[0] || "其他";
+      count[key] = (count[key] || 0) + 1;
+      if(count[key] <= cap) out.push(x);
+    });
+    return out;
+  }
+  function shuffle(a){
+    const b = a.slice();
+    for(let i = b.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; }
+    return b;
+  }
+
+  let lastItems = [];
+  window.rinRecoFind = function(id){
+    for(let i = 0; i < lastItems.length; i++){ if(lastItems[i].id === id) return lastItems[i]; }
+    return null;
+  };
+  let busy = false;
+  function load(force){
+    const box = container();
+    if(!box) return;
+    if(!cfg.on){ box.style.display = "none"; return; }
+    box.style.display = "";
+    if(busy) return;
+    busy = true;
+    const row = box.querySelector("#discRecoRow");
+    if(row && !row.children.length) row.innerHTML = '<span style="color:var(--muted);font-size:.78rem">正在挑…</span>';
+    
+
+    const start = Math.floor(Math.random() * 200 / 20) * 20;
+    const offs = [];
+    for(let i = 0; i < 12; i++) offs.push(start + i * 20);
+    const ps = offs.map(function(o){ return page(o); });
+    Promise.all(ps).then(function(js){
+      const seen = {}, raw = [];
+      js.forEach(function(j){
+        if(!j || !Array.isArray(j.data)) return;
+        j.data.forEach(function(x){ const id = Number(x.id) || 0; if(id && !seen[id]){ seen[id] = 1; raw.push(x); } });
+      });
+      
+
+      const taste = {};
+      (state.entries || []).forEach(function(e){
+        if(e.status !== "已看" && e.status !== "追番中") return;
+        const w = e.status === "已看" ? 1 : 0.5;
+        (e.tags || []).forEach(function(t){
+          const k = String(t || "").trim();
+          if(k) taste[k] = (taste[k] || 0) + w;
+        });
+      });
+      const aff = x => x.tags.reduce(function(n, t){ return n + (taste[t] || 0); }, 0);
+      const pool = shuffle(filterList(raw));
+      const maxAff = pool.reduce(function(m, x){ return Math.max(m, aff(x)); }, 0) || 1;
+      pool.forEach(function(x){
+        x._rank = 0.30 * (Number(x.score) || 0) / 10 + 0.30 * (aff(x) / maxAff) + 0.40 * Math.random();
+      });
+      pool.sort(function(a, b){ return b._rank - a._rank; });
+      let list = shrink(pool).slice(0, 16);
+      if(list.length < 16){                      
+        const relaxed = pool.slice(0, 16);
+        const have = new Set(list.map(function(x){ return x.id; }));
+        relaxed.forEach(function(x){ if(list.length < 16 && !have.has(x.id)){ list.push(x); have.add(x.id); } });
+      }
+      lastItems = list;
+      if(!row) return;
+      row.innerHTML = list.length
+        ? list.map(card).join("")
+        : '<span style="color:var(--muted);font-size:.78rem">没有符合条件的结果，可放宽屏蔽标签或在设置里允许真人/欧美剧。</span>';
+    }).catch(function(){
+      if(row) row.innerHTML = '<span style="color:var(--muted);font-size:.78rem">推荐加载失败，检查网络后点「换一批」。</span>';
+    }).then(function(){ busy = false; });
+  }
+
+  
+  function mountCfg(){
+    const ov = document.getElementById("discFilterOv");
+    if(!ov || document.getElementById("discRecoCfg")) return;
+    const host = ov.querySelector(".disc-filter") || ov;
+    const box = document.createElement("div");
+    box.id = "discRecoCfg";
+    box.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px";
+    box.innerHTML =
+      '<div style="font-size:.82rem;font-weight:600">猜你想看</div>' +
+      '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)">' +
+        '<label style="display:flex;align-items:center;gap:6px"><input id="recoOn" type="checkbox">显示推荐</label>' +
+        '<label style="display:flex;align-items:center;gap:6px"><input id="recoLive" type="checkbox">允许真人、欧美剧</label>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:46px 1fr;gap:8px 10px;align-items:center;font-size:.76rem;color:var(--muted)">' +
+        '<span>年份</span><span style="display:flex;align-items:center;gap:6px">' +
+          '<input id="recoY1" type="text" inputmode="numeric" maxlength="4" placeholder="起" style="width:78px;height:28px;text-align:center">' +
+          '<span>–</span>' +
+          '<input id="recoY2" type="text" inputmode="numeric" maxlength="4" placeholder="止" style="width:78px;height:28px;text-align:center">' +
+        '</span>' +
+        '<span>最低分</span><span style="display:flex;align-items:center;gap:8px">' +
+          '<input id="recoScore" type="text" inputmode="decimal" maxlength="4" placeholder="不限" style="width:64px;height:28px;text-align:center">' +
+          '<span>同标签上限</span>' +
+          '<input id="recoCap" type="text" inputmode="numeric" maxlength="1" style="width:48px;height:28px;text-align:center">' +
+          '<span>部</span>' +
+        '</span>' +
+      '</div>' +
+      '<div style="font-size:.74rem;color:var(--muted)">屏蔽标签</div>' +
+      '<div id="recoTags" style="display:flex;flex-wrap:wrap;gap:6px"></div>' +
+      '<input id="recoTagInput" type="text" placeholder="例如 BL、百合" autocomplete="off" style="width:100%;height:30px;padding:0 9px;border-radius:7px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:.78rem">';
+    host.appendChild(box);
+
+    function paintTags(){
+      const tb = box.querySelector("#recoTags");
+      tb.textContent = "";
+      cfg.block.forEach(function(t){
+        const chip = document.createElement("span");
+        chip.className = "rin-rand-chip";
+        chip.textContent = t;
+        const x = document.createElement("button");
+        x.type = "button"; x.textContent = "×";
+        x.addEventListener("click", function(){ cfg.block = cfg.block.filter(function(v){ return v !== t; }); save(); paintTags(); load(true); });
+        chip.appendChild(x); tb.appendChild(chip);
+      });
+    }
+    function sync(){
+      box.querySelector("#recoOn").checked = !!cfg.on;
+      box.querySelector("#recoLive").checked = !!cfg.allowLive;
+      box.querySelector("#recoCap").value = cfg.cap;
+      box.querySelector("#recoY1").value = cfg.yearFrom || "";
+      box.querySelector("#recoY2").value = cfg.yearTo || "";
+      box.querySelector("#recoScore").value = cfg.minScore == null ? "" : cfg.minScore;
+      paintTags();
+    }
+    box.querySelector("#recoOn").addEventListener("change", function(ev){ cfg.on = !!ev.target.checked; save(); load(true); });
+    box.querySelector("#recoLive").addEventListener("change", function(ev){
+      cfg.allowLive = !!ev.target.checked;
+      try{ rinDiscPref.allowLive = cfg.allowLive; rinDiscPrefSave(); rinDiscPaint(); }catch(e){}
+      save(); load(true);
+    });
+    box.querySelector("#recoCap").addEventListener("change", function(ev){
+      cfg.cap = Math.max(1, Math.min(4, Number(String(ev.target.value).replace(/\D/g, "")) || 2));
+      ev.target.value = cfg.cap; save(); load(true);
+    });
+    function readNum(id, min, max){
+      const el = box.querySelector("#" + id);
+      if(!el) return null;
+      const raw = String(el.value || "").replace(/[^\d.]/g, "");
+      if(raw === ""){ el.value = ""; return null; }
+      let v = Number(raw);
+      if(!isFinite(v)){ el.value = ""; return null; }
+      if(min != null) v = Math.max(min, v);
+      if(max != null) v = Math.min(max, v);
+      el.value = String(v);
+      return v;
+    }
+    [["recoY1","yearFrom",1950,2100],["recoY2","yearTo",1950,2100],["recoScore","minScore",0,10]].forEach(function(p){
+      const el = box.querySelector("#" + p[0]);
+      if(!el) return;
+      el.addEventListener("change", function(){ cfg[p[1]] = readNum(p[0], p[2], p[3]); save(); load(true); });
+    });
+    box.querySelector("#recoTagInput").addEventListener("keydown", function(ev){
+      if(ev.key !== "Enter") return;
+      ev.preventDefault();
+      const v = String(ev.target.value || "").trim();
+      if(!v) return;
+      if(cfg.block.indexOf(v) < 0) cfg.block.push(v);
+      ev.target.value = ""; save(); paintTags(); load(true);
+    });
+    sync();
+  }
+
+  function boot(){
+    const st = document.createElement("style");
+    st.textContent = "html:has(.overlay.show),body:has(.overlay.show){overflow:hidden!important}" +
+      "@media (max-width:1100px){#discRecoRow{grid-template-columns:repeat(5,minmax(0,1fr))!important}}" +
+      "@media (max-width:760px){#discRecoRow{grid-template-columns:repeat(3,minmax(0,1fr))!important}}";
+    document.head.appendChild(st);
+    mountCfg();
+    const p = document.getElementById("page-discover");
+    if(p && p.classList.contains("active")) load(false);
+    const mo = new MutationObserver(function(){
+      mountCfg();
+      const pg = document.getElementById("page-discover");
+      if(pg && pg.classList.contains("active") && !document.querySelector("#discRecoRow .disc-card")) load(false);
+    });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("click", function(ev){
+      if(ev.target.closest && ev.target.closest("#discFilterBtn")) setTimeout(mountCfg, 30);
+    }, true);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 
 
