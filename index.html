@@ -2151,7 +2151,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
           <h3>Bangumi</h3>
           <div class="field" style="margin-bottom:12px"><label>用户名</label><input id="bgmUser" type="text" autocomplete="off" spellcheck="false"></div>
           <div class="field" style="margin-bottom:12px"><label class="rin-fold rin-inline"><span>接口</span><span class="rin-fold-acts"><span class="seg-toggle" id="bgmNet"><button type="button" class="stg" data-m="mirror">镜像</button><button type="button" class="stg" data-m="direct">直连</button></span><button type="button" class="rin-fold-btn" id="bgmApiToggle">展开</button></span></label><input id="bgmApi" class="rin-folded" type="text" autocomplete="off" spellcheck="false"></div>
-          <div class="field"><div class="bgm-row"><button class="btn" id="bgmPullBtn">拉取</button><span class="seg-toggle" id="bgmMode"><button type="button" class="stg" data-m="rin" data-tip="时间相同时以本地为准">Rin 优先</button><button type="button" class="stg" data-m="field" data-tip="已看集数固定由本地推送；其余按修改时间，相同时以 Bangumi 为准">按字段</button><button type="button" class="stg" data-m="bgm" data-tip="时间相同时以 Bangumi 为准">Bangumi 优先</button></span></div><div class="bgm-tip" id="bgmTip"></div></div>
+          <div class="field"><div class="bgm-row"><button class="btn" id="bgmPullBtn">拉取</button><span class="seg-toggle" id="bgmMode"><button type="button" class="stg" data-m="rin" data-tip="两边都改过又分不出先后时，以本地为准（批量同步不推已看集数）">Rin 优先</button><button type="button" class="stg" data-m="field" data-tip="按每个字段的修改时间合并，分不出先后时以 Bangumi 为准；已看集数按本地推">按字段</button><button type="button" class="stg" data-m="bgm" data-tip="Bangumi 改过的条目整体跳过；分不出先后时以 Bangumi 为准">Bangumi 优先</button></span></div><div class="bgm-tip" id="bgmTip"></div></div>
           <div class="field" style="margin-top:10px"><label class="rin-check"><input type="checkbox" id="bgmNotePush">备注写入 Bangumi 短评（覆盖原有短评）</label></div>
           <div class="field" style="margin-top:12px"><div class="bgm-row"><button class="btn" id="rinMtBtn" data-tip="在 Bangumi 按名称查找对应条目">匹配未关联条目</button><button class="btn" id="rinMetaBtn" data-tip="同步已关联条目的年份、集数与封面">补全全部信息</button><div class="bgm-tip" id="rinMtTip">按名称关联，或按已关联条目补全</div></div></div>
         </div>
@@ -2179,7 +2179,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
           <h3>关于</h3>
           <div class="about-head">
             <div>
-              <div class="about-name">Rin Tools <b class="ver-link" id="verLink">4.4.1</b></div>
+              <div class="about-name">Rin Tools <b class="ver-link" id="verLink">4.4.2</b></div>
               <div class="about-desc">一个本地的番剧观看记录与统计工具</div>
             </div>
             <button class="btn sm" id="updBtn">检查更新</button>
@@ -2243,7 +2243,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
             <button class="btn sm" id="eAddTagBtn">＋ 添加</button>
           </div>
         </div>
-        <div class="field"><label>个人评分</label><div class="cselect block" data-cselect="" id="csERating"><button type="button" class="cselect-btn"><span class="cselect-label">未评分</span><i class="cselect-arrow"></i></button><div class="cselect-panel" style="max-height: 250.812px; visibility: visible;"><div class="cselect-opt sel" data-val=""><span class="txt">未评分</span><i class="ck"></i></div><div class="cselect-opt " data-val="1"><span class="txt">1 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="1.5"><span class="txt">1.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="2"><span class="txt">2 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="2.5"><span class="txt">2.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="3"><span class="txt">3 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="3.5"><span class="txt">3.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="4"><span class="txt">4 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="4.5"><span class="txt">4.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="5"><span class="txt">5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="5.5"><span class="txt">5.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="6"><span class="txt">6 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="6.5"><span class="txt">6.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="7"><span class="txt">7 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="7.5"><span class="txt">7.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="8"><span class="txt">8 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="8.5"><span class="txt">8.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="9"><span class="txt">9 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="9.5"><span class="txt">9.5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="10"><span class="txt">10 分</span><i class="ck"></i></div></div><select id="eRating" hidden=""></select></div></div>
+        <div class="field"><label>个人评分</label><div class="cselect block" data-cselect="" id="csERating"><button type="button" class="cselect-btn"><span class="cselect-label">未评分</span><i class="cselect-arrow"></i></button><div class="cselect-panel" style="max-height: 250.812px; visibility: visible;"><div class="cselect-opt sel" data-val=""><span class="txt">未评分</span><i class="ck"></i></div><div class="cselect-opt " data-val="1"><span class="txt">1 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="2"><span class="txt">2 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="3"><span class="txt">3 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="4"><span class="txt">4 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="5"><span class="txt">5 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="6"><span class="txt">6 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="7"><span class="txt">7 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="8"><span class="txt">8 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="9"><span class="txt">9 分</span><i class="ck"></i></div><div class="cselect-opt " data-val="10"><span class="txt">10 分</span><i class="ck"></i></div></div><select id="eRating" hidden=""></select></div></div>
         <div class="field" style="display:none"><label>周播日</label><div class="cselect block" data-cselect="" id="csEWeekday"><button type="button" class="cselect-btn"><span class="cselect-label">无</span><i class="cselect-arrow"></i></button><div class="cselect-panel" style="max-height: 250.812px; visibility: visible;"><div class="cselect-opt sel" data-val=""><span class="txt">无</span><i class="ck"></i></div><div class="cselect-opt " data-val="0"><span class="txt">周日</span><i class="ck"></i></div><div class="cselect-opt " data-val="1"><span class="txt">周一</span><i class="ck"></i></div><div class="cselect-opt " data-val="2"><span class="txt">周二</span><i class="ck"></i></div><div class="cselect-opt " data-val="3"><span class="txt">周三</span><i class="ck"></i></div><div class="cselect-opt " data-val="4"><span class="txt">周四</span><i class="ck"></i></div><div class="cselect-opt " data-val="5"><span class="txt">周五</span><i class="ck"></i></div><div class="cselect-opt " data-val="6"><span class="txt">周六</span><i class="ck"></i></div></div><select id="eWeekday" hidden=""></select></div></div>
         <div class="field" style="display:none"><label>播出时间</label><input id="eAirTime" type="text" maxlength="20"></div>
         <div class="bgm-tip" style="grid-column:1/-1;margin-top:-4px">排期（放送日 / 播出时间）在周期表的追番进度里设置。</div>
@@ -3210,7 +3210,7 @@ function updateNameHint(){
 }
 function refreshEntryFormOptions(){
   const opts = ['<option value="">未评分</option>'];
-  for(let v=1; v<=10; v+=0.5) opts.push(`<option value="${v}">${v} 分</option>`);
+  for(let v=1; v<=10; v+=1) opts.push(`<option value="${v}">${v} 分</option>`);
   document.getElementById("eRating").innerHTML = opts.join("");
   document.getElementById("eWeekday").innerHTML = '<option value="">无</option>' + DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join("");
   
@@ -4618,6 +4618,21 @@ const CHANGELOG = [
 
   
 
+  { v:"4.4.2", title:"书籍详情与同步优化", items:[
+    "Bangumi 同步：离线时的改动先保存在本机，连接恢复后自动推送；同一部的改动合并上传",
+    "云端同步不再重复下载未变化的记录，减少流量",
+    "书籍与游戏编辑页新增封面，类型与标签分开显示，并展示站内评分分布",
+    "系列合集改为封面墙浏览，点击封面即可编辑",
+    "进度面板新增评分分布与整数星级评分，「转为已看」并入操作行；停播标注仅在停播周显示",
+    "发现页「猜你想看」改为两行 16 部；其他优化"
+  ], mobile:{ title:"书籍详情与同步优化", items:[
+    "Bangumi 同步：离线时的改动先保存，连接恢复后自动推送",
+    "云端同步不再重复下载未变化的记录",
+    "书籍与游戏编辑页新增封面，类型与标签分开显示，并展示站内评分分布",
+    "系列合集改为封面墙浏览",
+    "进度面板新增评分分布与整数星级评分；停播标注仅在停播周显示",
+    "发现页「猜你想看」改为两行 16 部；其他优化"
+  ] }},
   { v:"4.4.1", title:"发现页推荐与停播", items:[
     "发现页新增「猜你想看」：可选年份、最低分、屏蔽标签与同标签上限",
     "周期表的已播按 Bangumi 实际播出日计算，停播会在卡片上标注",
@@ -4738,13 +4753,8 @@ const CHANGELOG = [
     "年份与集数跟随 Bangumi 更新，手动改过的按原样保留",
     "补全时一并取回简介，条目详情里可以直接查看",
     "其他优化"
-  ]},
-  { v:"3.5.0", title:"按时间同步", items:[
-    "备注、评分、观看状态改为「谁后改谁赢」：两边都改过时按修改时间裁决",
-    "三档优先级只作为时间相同时的兜底，说明随之更新",
-    "差异面板新增「本地较新」提示，本地改动不会被旧数据覆盖",
-    "其他优化"
   ]}
+
 
 
 ];
@@ -6369,7 +6379,9 @@ async function bgmPull(onProg){
         rate: Number(d.rate) || 0,
         ts: String(d.updated_at || ""),
         year: Number(String(sub.date || "").slice(0,4)) || null,
+        date: String(sub.date || ""),
         eps: Number(sub.eps) || 0,
+        total: Number(sub.total_episodes) || Number(sub.eps) || 0,
         cover: String(img.large || img.common || img.medium || img.small || ""),
         
 
@@ -6827,11 +6839,13 @@ function bgmApply(d){
       const dupById = state.entries.some(e => Number(e.bgmId) === Number(x.id));
       const dupByNameUnlinked = state.entries.some(e => !Number(e.bgmId) && normName(e.name) === normName(x.name));
       if(dupById || dupByNameUnlinked){ n.dup++; continue; }
+      var autoWd = (typeof window.rinAutoWeekday === "function") ? window.rinAutoWeekday(x.date, Number(x.total || x.eps) || 0) : null;
       state.entries.unshift(Object.assign({ id: uid(), createdAt: Date.now(), updatedAt: Date.now() }, {
         name: x.name, year: x.year, status: x.status,
         episodes: Number(x.eps) || 0, minutesPerEp: 0, totalMinutes: 0,
+        airDate: x.date || "",
         cover: String(x.cover || ""),
-        tags: [], rating: (Number(x.rate) > 0 ? Number(x.rate) : null), weekday: null, weekdayBase: null, weekdayManual: false, airTime: "",
+        tags: [], rating: (Number(x.rate) > 0 ? Number(x.rate) : null), weekday: autoWd, weekdayBase: autoWd, weekdayManual: false, airTime: "",
         note: String(x.comment || "").trim(), bgmCmt: String(x.comment || "").trim(),
         bgmId: x.id || 0, bgmSt: x.status, bgmRt: Number(x.rate) || 0, bgmAt: x.ts || ""
       }));
@@ -7552,6 +7566,7 @@ async function cloudRefresh(){
 
 const DAV_DEFAULT_FILE = "https://dav.jianguoyun.com/dav/rin-tools/sync.json";
 let DAV_BUSY = false, DAV_T = null, DAV_LAST_PUT = 0;
+let DAV_LAST_PUT_RESP = null;
 
 
 
@@ -7581,9 +7596,49 @@ function davExtra(a){
   return "（游戏 " + g + " · 书籍 " + b + "）";
 }
 
+
+
+
+
+function davStamp(e){
+  return Math.max(Number(e && e.updatedAt) || 0, Number(e && e.watchedAt) || 0, Number(e && e.epAirdatesAt) || 0);
+}
+function davMergeEntries(local, remote, keepLocalOnly){
+  const L = Array.isArray(local) ? local : [];
+  const R = Array.isArray(remote) ? remote : [];
+  const byId = {};
+  const key = e => String((e && e.id) || ("b" + (e && e.bgmId) || ""));
+  L.forEach(function(e){ const k = key(e); if(k) byId[k] = e; });
+  const out = [], used = {};
+  R.forEach(function(r){
+    const k = key(r);
+    const l = byId[k];
+    if(!l){ out.push(r); used[k] = 1; return; }
+    used[k] = 1;
+    const newerLocal = davStamp(l) >= davStamp(r);
+    const m = Object.assign({}, newerLocal ? r : l, newerLocal ? l : r);
+    
+    if(!m.boardId && l.boardId) m.boardId = l.boardId;
+    if((!Array.isArray(m.epAirdates) || !m.epAirdates.length) && Array.isArray(l.epAirdates) && l.epAirdates.length){
+      m.epAirdates = l.epAirdates.slice();
+      m.epAirdatesAt = l.epAirdatesAt;
+    }
+    
+
+    m.bgmEp = Math.max(Number(l.bgmEp) || 0, Number(r.bgmEp) || 0);
+    
+
+    m.bgmEp = Math.max(Number(l.bgmEp) || 0, Number(r.bgmEp) || 0);
+    out.push(m);
+  });
+  
+
+  if(keepLocalOnly){ L.forEach(function(l){ if(!used[key(l)]) out.push(l); }); }
+  return out;
+}
 function davApplySnapshot(remote){
   if(!remote) return;
-  state.entries = Array.isArray(remote.entries) ? remote.entries.slice() : [];
+  state.entries = Array.isArray(remote.entries) ? davMergeEntries(state.entries || [], remote.entries) : [];
   if(Array.isArray(remote.games)) state.games = remote.games.slice();
   if(Array.isArray(remote.books)) state.books = remote.books.slice();
   try{ saveState(); }catch(e){}
@@ -7621,11 +7676,13 @@ function davReq(method, extra){
 async function davPut(obj){
   let r = await davReq("PUT", { body: JSON.stringify(obj) });
   DAV_LAST_PUT = r.status;
+  DAV_LAST_PUT_RESP = r;
   
   if(r.status === 404){
     await davEnsureFolder();
     r = await davReq("PUT", { body: JSON.stringify(obj) });
     DAV_LAST_PUT = r.status;
+    DAV_LAST_PUT_RESP = r;
   }
   return r.status === 200 || r.status === 201 || r.status === 204;
 }
@@ -7640,6 +7697,52 @@ async function davEnsureFolder(){
     : RinShell.request({ url: e.slice(0, i + 1), method: "MKCOL", headers: { "Authorization": davAuth() } });
   return r.status === 201 || r.status === 405 || r.status === 200 || r.status === 301;
 }
+
+
+
+
+
+
+
+
+
+function davHdr(headers, name){
+  if(!headers || typeof headers !== "object") return "";
+  const want = String(name).toLowerCase();
+  for(const k in headers){
+    if(String(k).toLowerCase() === want){
+      const v = headers[k];
+      return Array.isArray(v) ? String(v[0] == null ? "" : v[0]) : String(v == null ? "" : v);
+    }
+  }
+  return "";
+}
+function davMetaOfResp(r){
+  const h = r && r.headers;
+  return davHdr(h, "last-modified") || davHdr(h, "etag") || "";
+}
+async function davHead(){
+  try{
+    const r = await davReq("HEAD");
+    const lm = davMetaOfResp(r);
+    return { status: (r && Number(r.status)) || 0, lm: lm, size: davHdr(r && r.headers, "content-length"), text: (r && r.text) || "" };
+  }catch(e){ return { status: 0, lm: "", size: "", text: "" }; }
+}
+async function davMetaAfter(r){
+  let lm = davMetaOfResp(r);
+  if(!lm){ const h = await davHead(); if(h.status === 200 && h.lm) lm = h.lm; }
+  return lm;
+}
+function davIsTrafficErr(text){ return /TrafficRateExhausted|downstream traffic|下载流量/i.test(String(text || "")); }
+function davErrMsg(status, text){
+  if(status === 401 || status === 403){
+    if(davIsTrafficErr(text)) return "坚果云本月下载流量已用完，暂时拉不了云端（本机数据不受影响，下月恢复）";
+    return "账号或应用密码不对";
+  }
+  if(status === 0) return "连不上 WebDAV 服务器";
+  if(status === 429) return "请求太频繁，稍后再试";
+  return "";
+}
 function davFolderName(){
   const e = davEndpoint().replace(/\/+$/, "");
   const i = e.lastIndexOf("/");
@@ -7648,14 +7751,20 @@ function davFolderName(){
 
 function davFailMsg(){
   if(DAV_LAST_PUT === 404) return "云端没有「" + davFolderName() + "」文件夹，请先在网盘里新建一个";
-  if(DAV_LAST_PUT === 401 || DAV_LAST_PUT === 403) return "账号或应用密码不对";
+  if(DAV_LAST_PUT === 401) return "账号或应用密码不对";
+  if(DAV_LAST_PUT === 403){
+    const tx = (DAV_LAST_PUT_RESP && DAV_LAST_PUT_RESP.text) || "";
+    if(davIsTrafficErr(tx)) return "坚果云本月流量已用完，暂不能上传（本机数据已保存）";
+    return "上传被拒绝（403），请检查网盘文件夹权限";
+  }
   if(DAV_LAST_PUT === 0) return "连不上 WebDAV 服务器";
   return "同步失败，稍后再试";
 }
-function davMarkSynced(){
+function davMarkSynced(remoteLm){
   const c = mascotCfg.dav || (mascotCfg.dav = {});
   c.lastSync = Date.now();
   c.hash = davHash();
+  if(remoteLm !== undefined) c.remoteLm = String(remoteLm || "");
   saveMascotCfg();
 }
 async function davSave(){
@@ -7666,15 +7775,19 @@ async function davSave(){
   const pass = p || c.pass;   
   if(!u || !pass){ toast("账号和应用密码都填上"); return { ok:false, msg:"缺账号或密码" }; }
   mascotCfg.dav = { user:u, pass:pass, lastSync:c.lastSync, hash:c.hash };
+  if(c.endpoint) mascotCfg.dav.endpoint = c.endpoint;
+  if(c.remoteLm) mascotCfg.dav.remoteLm = c.remoteLm;
   saveMascotCfg();
   
 
   const saveBtnEl = document.getElementById("davSaveBtn");
   if(saveBtnEl) saveBtnEl.disabled = true;
-  const r = await davReq("GET");   
+  
+  let r = await davReq("HEAD");
+  if(r.status === 405 || r.status === 501 || r.status === 400) r = await davReq("GET");
   if(saveBtnEl) saveBtnEl.disabled = false;
-  if(r.status === 401 || r.status === 403){ toast("账号或应用密码不对"); davPaint(); return { ok:false, msg:"凭据不对" }; }
-  if(r.status === 0){ toast("连不上 WebDAV 服务器"); davPaint(); return { ok:false, msg:"连不上" }; }
+  const em = davErrMsg(r.status, r.text);
+  if(em){ toast(em); davPaint(); return { ok:false, msg:em }; }
   toast("已连接");
   davPaint();
   const s = await davSync(false);
@@ -7692,82 +7805,135 @@ async function davSync(silent){
   if(syncBtnEl) syncBtnEl.disabled = true;
   let msg = "", okFlag = false;
   try{
-    const r = await davReq("GET");
-    let remote = null;
-    if(r.status === 200 && r.text){ try{ remote = JSON.parse(r.text) || null; }catch(e){ remote = null; } }
-    if(r.status === 401 || r.status === 403){ msg = "账号或应用密码不对"; }
-    else if(r.status === 0){ msg = "连不上 WebDAV 服务器"; }
-    else if(r.status === 200 && !remote){ msg = "云端读不出来"; }
-    else {
-      const local = state.entries || [];
-      const lh = davHash();
-      const remoteAt = remote ? (Number(remote.at) || 0) : 0;
-      DAV_REMOTE_AT = remoteAt;
-      const lastSync = Number(davCfg().lastSync) || 0;
-      const base = davCfg().hash || "";
-      const localChanged = !!base && lh !== base;
-      const remoteChanged = remoteAt > lastSync + 1500;
-      const remoteEntries = (remote && Array.isArray(remote.entries)) ? remote.entries : null;
-      
+    const c0 = davCfg();
+    const lastSync = Number(c0.lastSync) || 0;
+    const base = c0.hash || "";
+    const lh = davHash();
+    const localChanged = !!base && lh !== base;
+    const storedLm = String(c0.remoteLm || "");
 
-      if(!remote && !davHasLocal()){
-        msg = "本机还没有数据，先有数据再备份";
+    
+    const head = await davHead();
+    if(head.status === 200 && head.lm){
+      const t = Date.parse(head.lm);
+      if(isFinite(t)) DAV_REMOTE_AT = t;
+    }
+    let remoteUnchanged = false;
+    if(head.status === 200 && head.lm){
+      if(storedLm && head.lm === storedLm) remoteUnchanged = true;
+      else if(!storedLm && lastSync > 0){
+        
+        const lmMs = Date.parse(head.lm);
+        if(isFinite(lmMs) && lmMs <= lastSync + 5000) remoteUnchanged = true;
       }
-      
-      else if(remote && remoteEntries && !remoteEntries.length && davHasLocal()){
+    }
+    
+    if(!davHasLocal() && base) remoteUnchanged = false;
+
+    if(remoteUnchanged){
+      if(localChanged){
         if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
-          davMarkSynced(); msg = "已上传 " + local.length + " 部" + davExtra(state); okFlag = true;
+          const nlm = await davMetaAfter(DAV_LAST_PUT_RESP);
+          davMarkSynced(nlm);
+          msg = "已同步" + davExtra(state); okFlag = true;
         }
         else msg = davFailMsg();
+      }else{
+        msg = "已经是最新的"; okFlag = true;
+        if(head.lm && head.lm !== storedLm){
+          const cc = mascotCfg.dav || (mascotCfg.dav = {});
+          cc.remoteLm = head.lm;
+          saveMascotCfg();
+        }
       }
-      
+    }else{
+      const r = await davReq("GET");
+      let remote = null;
+      if(r.status === 200 && r.text){ try{ remote = JSON.parse(r.text) || null; }catch(e){ remote = null; } }
+      const errMsg = davErrMsg(r.status, r.text);
+      if(errMsg){ msg = errMsg; }
+      else if(r.status === 200 && r.text && !remote){ msg = "云端读不出来"; }
+      else{
+        const local = state.entries || [];
+        const remoteAt = remote ? (Number(remote.at) || 0) : 0;
+        if(remoteAt) DAV_REMOTE_AT = remoteAt;
+        const remoteChanged = remoteAt > lastSync + 1500;
+        const remoteEntries = (remote && Array.isArray(remote.entries)) ? remote.entries : null;
+        const getLm = async function(){ return davMetaOfResp(r) || head.lm || await davMetaAfter(null); };
+        
+
+        if(!remote && !davHasLocal()){
+          msg = "本机还没有数据，先有数据再备份";
+        }
+        
+        else if(remote && remoteEntries && !remoteEntries.length && davHasLocal()){
+          if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
+            const nlm = await davMetaAfter(DAV_LAST_PUT_RESP);
+            davMarkSynced(nlm); msg = "已上传 " + local.length + " 部" + davExtra(state); okFlag = true;
+          }
+          else msg = davFailMsg();
+        }
+        
 
 
-      else if(!davHasLocal() && base && remoteEntries && remoteEntries.length){
-        if(silent){
-          msg = "";   
+        else if(!davHasLocal() && base && remoteEntries && remoteEntries.length){
+          if(silent){
+            msg = "";   
+          } else {
+            const n = remoteEntries.length;
+            msg = "";
+            askConfirm("云端还有 " + n + " 部备份",
+              "本机数据是空的。把云端备份找回本机吗？<br>（真想清空云端：先退出登录，再到网盘删掉备份文件）",
+              async () => {
+                davApplySnapshot(remote);
+                const nlm = await getLm();
+                davMarkSynced(nlm);
+                davPaint();
+                toast("已找回 " + n + " 部");
+              }, "找回数据");
+          }
+        }
+        else if(!remote){
+          if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
+            const nlm = await davMetaAfter(DAV_LAST_PUT_RESP);
+            davMarkSynced(nlm); msg = "已上传 " + local.length + " 部" + davExtra(state); okFlag = true;
+          }
+          else msg = davFailMsg();
+        } else if(localChanged && remoteChanged){
+          const ra = Array.isArray(remote.entries) ? remote.entries : [];
+          state.entries = davMergeEntries(local, ra, true);
+          if(Array.isArray(remote.games)) state.games = cloudMerge(state.games || [], remote.games);
+          if(Array.isArray(remote.books)) state.books = cloudMerge(state.books || [], remote.books);
+          try{ saveState(); }catch(e){}
+          try{ renderLibrary(); }catch(e){}
+          try{ if(typeof rinGbRender === "function"){ rinGbRender("games"); rinGbRender("books"); } }catch(e){}
+          if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
+            const nlm = await davMetaAfter(DAV_LAST_PUT_RESP);
+            davMarkSynced(nlm); msg = "两边都改过，已合并为 " + state.entries.length + " 部" + davExtra(state); okFlag = true;
+          }
+          else msg = davFailMsg();
+        } else if(remoteChanged){
+          const ra = Array.isArray(remote.entries) ? remote.entries : null;
+          if(ra){
+            davApplySnapshot(remote);
+            const nlm = await getLm();
+            davMarkSynced(nlm); msg = "已更新 " + ra.length + " 部" + davExtra(remote); okFlag = true;
+          } else msg = "云端读不出来";
+        } else if(localChanged){
+          if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
+            const nlm = await davMetaAfter(DAV_LAST_PUT_RESP);
+            davMarkSynced(nlm); msg = "已同步" + davExtra(state); okFlag = true;
+          }
+          else msg = davFailMsg();
         } else {
-          const n = remoteEntries.length;
-          msg = "";
-          askConfirm("云端还有 " + n + " 部备份",
-            "本机数据是空的。把云端备份找回本机吗？<br>（真想清空云端：先退出登录，再到网盘删掉备份文件）",
-            async () => {
-              davApplySnapshot(remote);
-              davMarkSynced();
-              davPaint();
-              toast("已找回 " + n + " 部");
-            }, "找回数据");
+          msg = "已经是最新的"; okFlag = true;
+          
+          if(!storedLm){
+            const nlm = await getLm();
+            if(nlm){ const cc = mascotCfg.dav || (mascotCfg.dav = {}); cc.remoteLm = nlm; saveMascotCfg(); }
+          }
         }
       }
-      else if(!remote){
-        if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
-          davMarkSynced(); msg = "已上传 " + local.length + " 部" + davExtra(state); okFlag = true;
-        }
-        else msg = davFailMsg();
-      } else if(localChanged && remoteChanged){
-        const ra = Array.isArray(remote.entries) ? remote.entries : [];
-        state.entries = cloudMerge(local, ra);
-        if(Array.isArray(remote.games)) state.games = cloudMerge(state.games || [], remote.games);
-        if(Array.isArray(remote.books)) state.books = cloudMerge(state.books || [], remote.books);
-        try{ saveState(); }catch(e){}
-        try{ renderLibrary(); }catch(e){}
-        try{ if(typeof rinGbRender === "function"){ rinGbRender("games"); rinGbRender("books"); } }catch(e){}
-        if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
-          davMarkSynced(); msg = "两边都改过，已合并为 " + state.entries.length + " 部" + davExtra(state); okFlag = true;
-        }
-        else msg = davFailMsg();
-      } else if(remoteChanged){
-        const ra = Array.isArray(remote.entries) ? remote.entries : null;
-        if(ra){
-          davApplySnapshot(remote);
-          davMarkSynced(); msg = "已更新 " + ra.length + " 部" + davExtra(remote); okFlag = true;
-        } else msg = "云端读不出来";
-      } else if(localChanged){
-        if(await davPut(Object.assign(davSnap(), { at: Date.now(), device: cloudDevice() }))){
-          davMarkSynced(); msg = "已同步" + davExtra(state); okFlag = true;
-        }
-        else msg = davFailMsg();
-      } else { msg = "已经是最新的"; okFlag = true; }
     }
   }catch(e){ msg = "同步失败，稍后再试"; }
   DAV_BUSY = false;
@@ -7820,8 +7986,10 @@ function davAutoPull(){
   if(document.querySelector(".overlay.show")) return;
   var ae = document.activeElement;
   if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+  
+
   var now = Date.now();
-  if(now - DAV_PULL_T < 60000) return;
+  if(now - DAV_PULL_T < 300000) return;
   DAV_PULL_T = now;
   setTimeout(function(){
     if(DAV_BUSY || !davConnected()) return;
@@ -9370,6 +9538,41 @@ function rinMemBlock(){
   }
 
   
+  
+
+  function rinNormName(s){
+    return String(s || "").toLowerCase().replace(/[\s!！?？.。·・:：\-—~～"'"'「」『』()（）\[\]【】]/g, "");
+  }
+  function rinUpAutoLink(onStep){
+    var list = (state.entries || []).filter(function(e){ return !Number(e.bgmId) && String(e.name || "").trim(); });
+    if(!list.length || typeof bgmApi !== "function") return Promise.resolve({ matched:0, ambiguous:0 });
+    var n = 0, amb = 0, i = 0;
+    function next(){
+      if(i >= list.length) return Promise.resolve({ matched:n, ambiguous:amb });
+      var e = list[i++];
+      if(onStep) onStep(i, list.length);
+      var ctl = (typeof AbortController === "function") ? new AbortController() : null;
+      var tm = setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(x){} }, 8000);
+      return fetch(bgmApi() + "/v0/search/subjects?limit=3&offset=0", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ keyword:String(e.name||""), filter:{ type:[2] } }), signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ clearTimeout(tm); return r.ok ? r.json() : null; })
+        .then(function(j){
+          var arr = (j && j.data) || [];
+          var want = rinNormName(e.name);
+          var hits = arr.filter(function(x){
+            return rinNormName(x.name_cn) === want || rinNormName(x.name) === want;
+          });
+          if(hits.length === 1){
+            var x = hits[0];
+            e.bgmId = Number(x.id) || 0;
+            e.bgmSt = ""; e.bgmRt = 0; e.bgmAt = "";
+            if(!e.cover){ var im = x.images || {}; e.cover = String(im.large || im.common || im.medium || ""); }
+            n++;
+          }else if(hits.length > 1) amb++;
+        }).catch(function(){}).then(function(){ return new Promise(function(r){ setTimeout(r, 120); }); }).then(next);
+    }
+    return next();
+  }
+
   function rinUpSync(){
     var token = "";
     try{ token = localStorage.getItem("rin.bgm.token") || ""; }catch(e){}
@@ -9380,12 +9583,14 @@ function rinMemBlock(){
 
     rinSyncing = true;
     var myBatch = ++rinSyncBatch;
-    rinUpShow("正在读取 Bangumi 收藏…", true);
-
-    bgmPull(function(got, tot){
-      if(myBatch !== rinSyncBatch) return;
-      rinUpShow("正在读取 Bangumi 收藏… " + got + (tot ? " / " + tot : ""), true);
-    }).then(function(r){
+    var linkInfo = { matched:0, ambiguous:0 };
+    rinUpShow("正在匹配未关联条目…", true);
+    rinUpAutoLink(function(i, n){ if(myBatch === rinSyncBatch) rinUpShow("正在匹配未关联条目 " + i + " / " + n, true); })
+    .then(function(li){ linkInfo = li || { matched:0, ambiguous:0 }; return bgmPull(function(got, tot){
+        if(myBatch !== rinSyncBatch) return;
+        rinUpShow("正在读取 Bangumi 收藏… " + got + (tot ? " / " + tot : ""), true);
+      }); })
+    .then(function(r){
       if(myBatch !== rinSyncBatch) return null;
       if(!r || !r.rows || !r.rows.length){ throw { msg: "读取失败：无法获取 Bangumi 收藏（检查网络或用户名）" }; }
       return r;
@@ -9402,7 +9607,28 @@ function rinMemBlock(){
         var id = Number(e.bgmId) || 0;
         if(!id){ skipNoId++; continue; }
         var up = byId.get(id);
-        if(!up){ skipGone++; continue; }              
+        if(!up){
+          
+
+          var ntype = RIN2BGM[e.status];
+          if(!ntype){ skipNoId++; continue; }
+          var nrate = (e.rating == null || e.rating === "" || Number(e.rating) <= 0) ? null : Number(e.rating);
+          var nrateSend = null;
+          if(nrate != null){
+            nrateSend = Math.floor(nrate + 1e-9);
+            if(nrateSend !== nrate) roundHalf++;
+            if(nrateSend < 1) nrateSend = 1;
+            if(nrateSend > 10) nrateSend = 10;
+          }
+          var nnote = pushNote ? (String(e.note || "").trim() || null) : null;
+          var nep = null;
+          if(fieldMode){
+            var nseen = Math.max(0, Math.round(Number(e.watched) || 0));
+            if(nseen > 0 && nseen !== (Number(e.bgmEp) || 0)) nep = nseen;
+          }
+          todo.push({ e: e, id: id, type: ntype, rate: nrateSend, note: nnote, ep: nep, typeSame: false, isNew: true });
+          continue;
+        }
         
         var bgNewer = !!(up.ts && e.bgmAt && String(up.ts) > String(e.bgmAt));
         if(bgNewer && bgmFirst){ skipBgNew++; continue; }   
@@ -9422,7 +9648,8 @@ function rinMemBlock(){
         var rate = (e.rating == null || e.rating === "" || Number(e.rating) <= 0) ? null : Number(e.rating);
         var rateSend = null;
         if(rate != null){
-          rateSend = Math.round(rate);
+          
+          rateSend = Math.floor(rate + 1e-9);
           if(rateSend !== rate) roundHalf++;
           if(rateSend < 1) rateSend = 1;
           if(rateSend > 10) rateSend = 10;
@@ -9481,7 +9708,7 @@ function rinMemBlock(){
         rinUpShow(m);
         return null;
       }
-      if(roundHalf) rinUpShow("开始同步 " + todo.length + " 条（" + roundHalf + " 个 0.5 分将四舍五入）…", true);
+      if(roundHalf) rinUpShow("开始同步 " + todo.length + " 条（" + roundHalf + " 个 0.5 分按整数向下取整）…", true);
       else rinUpShow("开始同步 " + todo.length + " 条…", true);
       return rinUpPush(todo, summary, myBatch);
     }).then(function(res){
@@ -9492,7 +9719,7 @@ function rinMemBlock(){
       if(res.skipBgNew) parts.push(res.skipBgNew + " 条 Bangumi 有更新已跳过（Bangumi 优先）");
       if(res.onlyEp) parts.push("仅推进度 " + res.onlyEp + " 条");
       if(res.epDone) parts.push("写入进度 " + res.epDone + " 条");
-      if(res.roundHalf) parts.push(res.roundHalf + " 个 0.5 分已四舍五入");
+      if(res.roundHalf) parts.push(res.roundHalf + " 个 0.5 分已按整数向下取整");
       if(res.skipNoId) parts.push(res.skipNoId + " 条未关联 Bangumi（请先拉取认领）");
       if(res.skipGone) parts.push(res.skipGone + " 条在 Bangumi 上没有收藏记录（已跳过）");
       
@@ -9506,7 +9733,21 @@ function rinMemBlock(){
       if(typeof window.rinBgmMarkSync === "function") window.rinBgmMarkSync();
       saveState();
       try{ renderLibrary(); }catch(e){}
-      rinUpShow("同步完成：" + parts.join("；") + "。" + (failLine ? "\n" + failLine : ""));
+      if(linkInfo.matched) parts.push("自动关联 " + linkInfo.matched + " 条");
+      if(linkInfo.ambiguous) parts.push(linkInfo.ambiguous + " 条同名需手动认领");
+      rinUpShow("同步完成：" + parts.join("；") + "。" + (failLine ? "\n" + failLine : ""), false);
+      
+      try{
+        if(typeof davSync === "function" && typeof davConnected === "function" && davConnected() && res.done > 0){
+          rinUpShow((document.getElementById("bgmSyncTip") || {}).textContent + " 正在上传云端…", true);
+          davSync(true).then(function(dd){
+            var ok = dd && dd.ok;
+            rinUpShow((document.getElementById("bgmSyncTip") || {}).textContent.replace(" 正在上传云端…", "") + (ok ? " 云端已更新。" : " 云端上传失败。"), false);
+          }).catch(function(){
+            rinUpShow((document.getElementById("bgmSyncTip") || {}).textContent.replace(" 正在上传云端…", "") + " 云端上传失败。", false);
+          });
+        }
+      }catch(e){}
     }).catch(function(err){
       rinSyncing = false;
       rinUpShow(err && err.msg ? err.msg : ("同步出错：" + (err && err.message ? err.message : "未知错误")));
@@ -9686,6 +9927,8 @@ function rinMemBlock(){
 
 
 
+
+
 (function(){
   if(typeof state === "undefined") return;
 
@@ -9706,42 +9949,169 @@ function rinMemBlock(){
     return !whySkip(e);
   }
 
-  function pushOne(e, before){
-    var why = whySkip(e);
-    if(why) return Promise.resolve("skip:" + why);
-    
-
-
-
-    var body = { type: RIN2BGM[String(e.status)] || 3 };
-    var rt = Number(e.rating);
-    var nt = String(e.note || "").trim();
-    var rtChanged = !before || String(before.rating) !== String(e.rating);
-    var ntChanged = !before || String(before.note || "") !== nt;
-    var pushNote = (typeof mascotCfg !== "undefined") && mascotCfg.bgmNotePush === true;
-    if(rtChanged && rt > 0) body.rate = rt;
-    if(ntChanged && nt && pushNote) body.comment = nt;
-    if(before && String(before.status || "") === String(e.status || "") && !body.rate && !body.comment){
-      return Promise.resolve("skip:same");   
-    }
-
-    return window.rinBgmUpload("/v0/users/-/collections/" + Number(e.bgmId), body, "")
-      .then(function(r){
-        if(!(r && r.ok && r.status >= 200 && r.status < 300)) return "fail";
-        e.bgmSt = String(e.status || "");
-        if(body.rate != null) e.bgmRt = body.rate;
-        if(body.comment) e.bgmCmt = body.comment;
-        if(typeof saveState === "function") saveState();
-        return "ok";
-      })
-      .catch(function(){ return "fail"; });
-  }
-
   
 
 
 
-  var EP_IDS = {}, EP_PEND = null, EP_T = null;
+
+
+
+
+  var FLUSH_DELAY = 1500;
+  var FLUSH_T = null, FLUSHING = false, FLUSH_WAIT = false;
+
+  function pendOf(e){ return (e && e.bgmPend && typeof e.bgmPend === "object") ? e.bgmPend : null; }
+  function hasPendFlags(e){
+    var p = pendOf(e);
+    return !!(p && (p.coll || p.rate || p.note || p.eps));
+  }
+  function clearPend(e, keys){
+    var p = pendOf(e);
+    if(!p) return;
+    (keys || ["coll","rate","note","eps"]).forEach(function(k){ delete p[k]; });
+    if(!(p.coll || p.rate || p.note || p.eps)){ try{ delete e.bgmPend; }catch(err){ e.bgmPend = undefined; } }
+  }
+  function markPend(e, flags){
+    if(!e) return;
+    var p = pendOf(e) || {};
+    (flags || []).forEach(function(k){ p[k] = 1; });
+    e.bgmPend = p;
+    try{ if(typeof window.rinEpSyncPaint === "function") window.rinEpSyncPaint(); }catch(err){}
+  }
+  function epsDiff(e){
+    if(!e) return false;
+    var w = Math.max(0, Math.round(Number(e.watched) || 0));
+    var b = Math.max(0, Math.round(Number(e.bgmEp) || 0));
+    return w > 0 && w !== b;
+  }
+  function entryHasWork(e, mode){
+    if(!e || !Number(e.bgmId)) return false;
+    if(hasPendFlags(e)) return true;
+    if(epsDiff(e)){
+      if(mode === "pending") return false;   
+      if(mode === "auto") return Math.round(Number(e.watched) || 0) > Math.round(Number(e.bgmEp) || 0);
+      return true;
+    }
+    return false;
+  }
+  function workList(mode){
+    var out = [];
+    (typeof state !== "undefined" && state && Array.isArray(state.entries) ? state.entries : []).forEach(function(e){
+      if(entryHasWork(e, mode)) out.push(e);
+    });
+    return out;
+  }
+  function scheduleFlush(){
+    clearTimeout(FLUSH_T);
+    FLUSH_T = setTimeout(function(){ FLUSH_T = null; flushQueue("pending"); }, FLUSH_DELAY);
+  }
+  window.rinBgmHasPend = hasPendFlags;
+  window.rinBgmPendOf = pendOf;
+  window.rinBgmCancelTimer = function(){ clearTimeout(FLUSH_T); FLUSH_T = null; };
+
+  
+  function flushEntry(e, opts){
+    opts = opts || {};
+    var why = whySkip(e);
+    if(why) return Promise.resolve("skip:" + why);
+    var p = pendOf(e) || {};
+    var tasks = [];
+    if(p.coll || p.rate || p.note){
+      var rt = Number(e.rating) || 0;
+      var nt = String(e.note || "").trim();
+      var pushNote = (typeof mascotCfg !== "undefined") && mascotCfg.bgmNotePush === true;
+      var body = { type: RIN2BGM[String(e.status)] || 3 };
+      if(p.rate && rt > 0) body.rate = rt;
+      if(p.note && pushNote && nt) body.comment = nt;
+      var typeChanged = !(e.bgmSt && String(e.bgmSt) === String(e.status || ""));
+      if(!typeChanged && body.rate == null && body.comment == null){
+        clearPend(e, ["coll","rate","note"]);
+      }else{
+        tasks.push({ kind: "coll", body: body });
+      }
+    }
+    if(p.eps || (opts.legacyEps && epsDiff(e))){
+      var seen = Math.round(Number(e.watched) || 0);
+      if(seen <= 0) clearPend(e, ["eps"]);
+      else tasks.push({ kind: "eps" });
+    }
+    if(!tasks.length) return Promise.resolve("skip:same");
+    var res = "ok";
+    return tasks.reduce(function(pr, task){
+      return pr.then(function(){
+        if(String(res).indexOf("fail") === 0) return;
+        if(task.kind === "coll"){
+          return window.rinBgmUpload("/v0/users/-/collections/" + Number(e.bgmId), task.body, "").then(function(r){
+            if(r && r.ok && r.status >= 200 && r.status < 300){
+              e.bgmSt = String(e.status || "");
+              if(task.body.rate != null) e.bgmRt = task.body.rate;
+              if(task.body.comment) e.bgmCmt = task.body.comment;
+              clearPend(e, ["coll","rate","note"]);
+              if(typeof saveState === "function") saveState();
+            }else{
+              res = "fail";
+            }
+          }).catch(function(){ res = "fail"; });
+        }else{
+          return pushEps(e).then(function(r2){
+            if(r2 === "ok" || r2 === "skip:same" || r2 === "skip:none") clearPend(e, ["eps"]);
+            else res = String(r2 || "fail");
+          });
+        }
+      });
+    }, Promise.resolve()).then(function(){ return res; });
+  }
+
+  function flushQueue(mode){
+    mode = mode || "pending";
+    if(FLUSHING){ FLUSH_WAIT = true; return Promise.resolve("busy"); }
+    var list = workList(mode);
+    if(!list.length) return Promise.resolve("none");
+    var st = window.rinBgmNetState;
+    if(st === "bad" || st === "err") return Promise.resolve("offline");
+    if(st !== "ok"){
+      if(typeof window.rinBgmPing === "function"){
+        return Promise.resolve(window.rinBgmPing()).then(function(){
+          if(window.rinBgmNetState !== "ok") return "offline";
+          return flushQueue(mode);
+        }, function(){ return "offline"; });
+      }
+      return Promise.resolve("offline");
+    }
+    FLUSHING = true;
+    var quiet = (mode === "auto" || mode === "silent");
+    var prevQuiet = window.__rinEpsQuiet;
+    if(quiet) window.__rinEpsQuiet = true;
+    var okN = 0, failN = 0, i = 0;
+    function step(){
+      if(i >= list.length) return Promise.resolve();
+      var e = list[i++];
+      if(!entryHasWork(e, mode)) return step();
+      return flushEntry(e, { legacyEps: mode !== "pending" }).then(function(r){
+        if(r === "ok") okN++;
+        else if(String(r).indexOf("fail") === 0) failN++;
+        return step();
+      }, function(){ failN++; return step(); });
+    }
+    return step().then(function(){
+      FLUSHING = false;
+      if(quiet) window.__rinEpsQuiet = prevQuiet;
+      try{ saveState(); }catch(err){}
+      try{ if(typeof window.rinEpSyncPaint === "function") window.rinEpSyncPaint(); }catch(err){}
+      if(FLUSH_WAIT){ FLUSH_WAIT = false; setTimeout(function(){ flushQueue("pending"); }, 0); }
+      return { ok: okN, fail: failN };
+    }, function(err){
+      FLUSHING = false;
+      if(quiet) window.__rinEpsQuiet = prevQuiet;
+      throw err;
+    });
+  }
+  window.rinBgmFlush = function(mode){ return flushQueue(mode || "all"); };
+
+  
+
+
+  var EP_IDS = {};
 
   function epIds(sid){
     if(EP_IDS[sid]) return Promise.resolve(EP_IDS[sid]);
@@ -9828,36 +10198,47 @@ function rinMemBlock(){
     });
   }
 
-  function flushEps(){
-    clearTimeout(EP_T); EP_T = null;
-    var e = EP_PEND; EP_PEND = null;
-    if(!e) return Promise.resolve("skip:none");
-    return pushEps(e);
-  }
+  function flushEps(){ return flushQueue("pending"); }
   window.rinBgmFlushEps = flushEps;
   
-
-  window.rinBgmPushEpsNow = pushEps;
+  window.rinBgmPushEpsNow = function(e){ return flushEntry(e, { legacyEps: true }); };
 
   
+
   window.rinBgmPush1 = function(e, arg){
     if(!e) return Promise.resolve("skip:none");
+    var why = whySkip(e);
+    if(why) return Promise.resolve("skip:" + why);
     if(arg === "eps"){
-      var why = whySkip(e);
-      if(why) return Promise.resolve("skip:" + why);
-      EP_PEND = e;
-      clearTimeout(EP_T);
-      EP_T = setTimeout(function(){ flushEps(); }, 1200);
+      var seen = Math.max(0, Math.round(Number(e.watched) || 0));
+      var prev = Math.max(0, Math.round(Number(e.bgmEp) || 0));
+      if(!seen) return Promise.resolve("skip:none");
+      if(seen === prev) return Promise.resolve("skip:same");
+      markPend(e, ["eps"]);
+      scheduleFlush();
       return Promise.resolve("queued");
     }
-    if(arg === "flush") return flushEps();
-    return pushOne(e, arg);
+    if(arg === "flush") return flushQueue("pending");
+    var bg = (arg && typeof arg === "object") ? arg : null;
+    var rt = Number(e.rating) || 0;
+    var nt = String(e.note || "").trim();
+    var pushNote = (typeof mascotCfg !== "undefined") && mascotCfg.bgmNotePush === true;
+    var statusChanged = !bg || String(bg.status || "") !== String(e.status || "");
+    var rateChanged = (!bg || String(bg.rating == null ? "" : bg.rating) !== String(e.rating == null ? "" : e.rating)) && rt > 0;
+    var noteChanged = (!bg || String(bg.note || "").trim() !== nt) && pushNote && !!nt;
+    if(!statusChanged && !rateChanged && !noteChanged) return Promise.resolve("skip:same");
+    var flags = ["coll"];
+    if(rateChanged) flags.push("rate");
+    if(noteChanged) flags.push("note");
+    markPend(e, flags);
+    scheduleFlush();
+    return Promise.resolve("queued");
   };
 
   
 
 
-  var NET_OK = null, NET_AT = 0, NET_WAIT = null, NET_WAIT_AT = 0, NET_GEN = 0;
+  var NET_OK = null, NET_AT = 0, NET_WAIT = null, NET_WAIT_AT = 0, NET_GEN = 0, NET_STAGE = "";
 
   
 
@@ -9874,6 +10255,7 @@ function rinMemBlock(){
   };
 
   function paintNet(state, tip){
+    var wasOk = window.rinBgmNetState === "ok";
     
     window.rinBgmNetState = state || null;
     
@@ -9885,13 +10267,21 @@ function rinMemBlock(){
       if(tip) d.setAttribute("data-tip", tip); else d.removeAttribute("data-tip");
     });
     try{ window.rinFnDotSync(); }catch(e){}
+    
+    if(state === "ok" && !wasOk){
+      setTimeout(function(){ try{ flushQueue("auto"); }catch(e){} }, 0);
+    }
   }
 
   function probe(){
     if(typeof bgmApi !== "function") return Promise.resolve(false);
-    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
-    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 4000);
-    return fetch(bgmApi() + "/v0/subjects/1", ctrl ? { signal: ctrl.signal } : {})
+    var ctl = (typeof AbortController === "function") ? new AbortController() : null;
+    var viaMirror = true;
+    try{ viaMirror = String(bgmApi() || "").indexOf("api.bgm.tv") < 0; }catch(e){}
+    
+    var ms = viaMirror ? 4000 : 8000;
+    var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, ms);
+    return fetch(bgmApi() + "/v0/subjects/1", ctl ? { signal: ctl.signal } : {})
       .then(function(r){ return !!(r && r.ok); })
       .catch(function(){ return false; })
       .then(function(v){ clearTimeout(timer); return v; });
@@ -9909,24 +10299,36 @@ function rinMemBlock(){
 
 
 
+
+
+
+
+  var RIN_PROBE_WRITE_MS = 8000;
   function probeWrite(){
     var token = "";
     try{ token = localStorage.getItem("rin.bgm.token") || ""; }catch(e){}
     if(!token) return Promise.resolve("none");
-    var ctl = null;
-    try{ ctl = (typeof AbortController === "function") ? new AbortController() : null; }catch(e){}
-    var timer = setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} }, 5000);
-    var opts = { headers: { "Authorization": "Bearer " + token }, cache: "no-store" };
-    if(ctl) opts.signal = ctl.signal;
-    return fetch("https://api.bgm.tv/v0/users/-/collections/1", opts)
-      .then(function(r){
-        var st = r ? (Number(r.status) || 0) : 0;
-        if(!st) return "net";                       
-        if(st === 401 || st === 403) return "token"; 
-        return "ok";                                
-      })
-      .catch(function(){ return "net"; })
-      .then(function(v){ clearTimeout(timer); return v; });
+    var ms = Number(window.__rinProbeWriteMs);   
+    if(!(ms > 0)) ms = RIN_PROBE_WRITE_MS;
+    return new Promise(function(resolve){
+      var ctl = null, timer = null, timedOut = false, done = false;
+      function fin(v){ if(done) return; done = true; if(timer) clearTimeout(timer); resolve(v); }
+      try{ ctl = (typeof AbortController === "function") ? new AbortController() : null; }catch(e){}
+      timer = setTimeout(function(){
+        timedOut = true;
+        try{ if(ctl) ctl.abort(); else fin("slow"); }catch(e){ fin("slow"); }
+      }, ms);
+      var opts = { headers: { "Authorization": "Bearer " + token }, cache: "no-store" };
+      if(ctl) opts.signal = ctl.signal;
+      try{
+        fetch("https://api.bgm.tv/v0/users/-/collections/1", opts).then(function(r){
+          var st = r ? (Number(r.status) || 0) : 0;
+          if(!st) fin("net");                            
+          else if(st === 401 || st === 403) fin("token"); 
+          else fin("ok");                                
+        }).catch(function(){ fin(timedOut ? "slow" : "net"); });
+      }catch(e){ fin("net"); }
+    });
   }
 
   var NET_TIP_TAIL = " · 点击重测";
@@ -9945,18 +10347,21 @@ function rinMemBlock(){
     }
     NET_WAIT_AT = now;
     var gen = ++NET_GEN;
+    NET_STAGE = "read";
     paintNet("wait", "正在检测 Bangumi 连接…");
     
+
 
     if(!window.__rinNetAuto){
       window.__rinNetAuto = 1;
       setTimeout(function(){
-        if(window.rinBgmNetState === "wait"){ try{ window.rinBgmPing(true); }catch(e){} }
+        if(window.rinBgmNetState === "wait" && NET_STAGE === "read"){ try{ window.rinBgmPing(true); }catch(e){} }
       }, 5000);
     }
     NET_WAIT = probe().then(function(ok){
       if(gen !== NET_GEN) return NET_OK;
       if(!ok){
+        NET_STAGE = "";
         NET_OK = false; NET_AT = Date.now(); NET_WAIT = null;
         paintNet("err", "连不上 Bangumi，检查网络或代理" + NET_TIP_TAIL);
         return false;
@@ -9967,17 +10372,28 @@ function rinMemBlock(){
       try{ viaMirror = String(bgmApi() || "").indexOf("api.bgm.tv") < 0; }catch(err){}
       
       if(!hasTk || !viaMirror){
+        NET_STAGE = "";
         NET_OK = true; NET_AT = Date.now(); NET_WAIT = null;
         paintNet("ok", "已连接 Bangumi" + NET_TIP_TAIL);
         return true;
       }
       
 
+
+      NET_STAGE = "write";
       return probeWrite().then(function(canWrite){
-        if(gen !== NET_GEN) return NET_OK;
+        if(canWrite === "slow" && gen === NET_GEN){
+          paintNet("wait", "正在连接 api.bgm.tv…" + NET_TIP_TAIL);
+          return probeWrite();
+        }
+        return canWrite;
+      }).then(function(canWrite){
+        if(gen !== NET_GEN){ NET_STAGE = ""; return NET_OK; }
+        NET_STAGE = "";
         NET_OK = true; NET_AT = Date.now(); NET_WAIT = null;
         if(canWrite === "ok") paintNet("ok", "已连接 Bangumi（可读可写）" + NET_TIP_TAIL);
         else if(canWrite === "token") paintNet("bad", "令牌无效或已过期，写入会失败 · 点状态点重测" + NET_TIP_TAIL);
+        else if(canWrite === "slow") paintNet("bad", "连接 api.bgm.tv 超时（网络慢或代理不稳）" + NET_TIP_TAIL);
         else paintNet("bad", "只能读取，写入需直连" + NET_TIP_TAIL);
         return true;
       });
@@ -10731,6 +11147,7 @@ function rinMemBlock(){
   var css = document.createElement("style");
   css.id = "rinMobileSetCss";
   css.textContent = [
+    "  #rinBgmModeDesc{display:none}",
     "#rinMSetHome{display:none}",
     ".rin-mset-bar{display:none}",
     "@media (max-width:560px){",
@@ -10796,7 +11213,24 @@ function rinMemBlock(){
     "  body:not(.rin-framed) #page-settings.rin-mset-in .bgm-tip{font-size:.71rem}",
     
 
+    
     "  body:not(.rin-framed) #page-settings.rin-mset-in #rinMtTip{display:none}",
+    
+
+    "  body:not(.rin-framed) #page-settings.rin-mset-in #bgmPullBtn{order:1;flex:1 1 0;width:auto;min-width:0;height:32px;padding:0 8px;justify-content:center}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in #bgmSyncBtn{order:2;flex:1 1 0;min-width:0;height:32px;padding:0 8px;justify-content:center}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .bgm-row .seg-toggle#bgmMode{order:3;flex:1 0 100%;min-width:0;height:32px;gap:4px}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .bgm-row .seg-toggle#bgmMode .stg{flex:1;height:32px;padding:0 4px;font-size:.74rem}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in #rinBgmModeDesc{display:block;order:4;flex:1 0 100%;font-size:.68rem;line-height:1.5;color:var(--muted);margin-top:-1px}",
+    
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .bgm-btn-row{gap:7px}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .bgm-btn-row #bgmTokenGetBtn,",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .bgm-btn-row #bgmTokenTestBtn{flex:1 1 0;min-width:0;height:32px;padding:0 6px;font-size:.75rem;white-space:nowrap}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .bgm-btn-row .bgm-tip{flex:1 1 100%;margin-top:0}",
+    
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .rin-tools-row .btn{flex:1 1 calc(50% - 4px);min-width:0;height:30px;padding:0 6px;font-size:.72rem}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .rin-tools-row #rinMsMoreBtn{flex:1 1 100%;order:9;color:var(--muted)}",
+    "  body:not(.rin-framed) #page-settings.rin-mset-in .rin-tools-row:not(.rin-tools-open) .btn:not(#rinMsMoreBtn){display:none}",
     "}",
     ".rin-mset-bar{position:sticky;top:0;z-index:6;align-items:center;gap:8px;",
     "  margin:0 -16px 12px;padding:6px 16px 9px;background:var(--bg);",
@@ -10865,6 +11299,47 @@ function rinMemBlock(){
     else section.appendChild(bar);
   }
 
+  
+  function setupBgmMobile(){
+    if(!section) return;
+    var tg = document.getElementById("bgmMode");
+    if(tg && tg.parentNode){
+      var desc = document.getElementById("rinBgmModeDesc");
+      if(!desc){
+        desc = document.createElement("div");
+        desc.id = "rinBgmModeDesc";
+        tg.parentNode.appendChild(desc);
+      }
+      var syncDesc = function(){
+        var act = tg.querySelector(".stg.active");
+        desc.textContent = act ? String(act.getAttribute("data-tip") || "") : "";
+      };
+      if(!tg.__rinDescBound){
+        tg.__rinDescBound = true;
+        tg.addEventListener("click", function(){ setTimeout(syncDesc, 0); });
+      }
+      syncDesc();
+    }
+    var mt = document.getElementById("rinMtBtn");
+    if(mt && mt.closest){
+      var trow = mt.closest(".bgm-row");
+      if(trow){
+        if(!trow.classList.contains("rin-tools-row")) trow.classList.add("rin-tools-row");
+        if(!trow.querySelector("#rinMsMoreBtn")){
+          var mb = document.createElement("button");
+          mb.type = "button"; mb.id = "rinMsMoreBtn"; mb.className = "btn";
+          mb.textContent = "更多工具 ▾";
+          mb.addEventListener("click", function(ev){
+            ev.preventDefault();
+            var open = trow.classList.toggle("rin-tools-open");
+            mb.textContent = open ? "收起工具 ▴" : "更多工具 ▾";
+          });
+          trow.appendChild(mb);
+        }
+      }
+    }
+  }
+
   function open(k, t){
     if(!isMobile()) return;
     
@@ -10873,6 +11348,7 @@ function rinMemBlock(){
     ensureBar();
     bar.querySelector("b").textContent = t || "";
     section.classList.add("rin-mset-in");
+    try{ setupBgmMobile(); }catch(e){}
     panels().forEach(function(p){
       var g = groupOf(titleOf(p));
       p.classList.toggle("rin-mset-hide", !(g && g.k === k));
@@ -10920,6 +11396,9 @@ function rinMemBlock(){
     section = document.getElementById("page-settings");
     if(!section) return;
     buildHome();
+    try{ setupBgmMobile(); }catch(e){}
+    
+    setTimeout(function(){ try{ setupBgmMobile(); }catch(e){} }, 500);
     
     var t = 0;
     new MutationObserver(function(){
@@ -16285,6 +16764,9 @@ function rinBkRenderList(){
 })();
 
 
+window.rinBkSave = rinBkSave;
+
+
 
 
 
@@ -18159,6 +18641,18 @@ function rinMetaParse(s, opts){
   const total = Number(s && s.total_episodes) || 0;
   const score = (s && s.rating && Number(s.rating.score)) || 0;
   const scoreCount = (s && s.rating && Number(s.rating.total)) || 0;
+  
+  let scoreDist = null;
+  const distRaw = (s && s.rating && s.rating.count) || null;
+  if(distRaw && typeof distRaw === "object"){
+    const d = {};
+    let any = 0;
+    for(let i = 1; i <= 10; i++){
+      const n = Number(distRaw[i] != null ? distRaw[i] : distRaw[String(i)]) || 0;
+      d[i] = n; any += n;
+    }
+    if(any > 0) scoreDist = d;
+  }
   const pubTags = rinBgmPublicTags(s);
   
 
@@ -18168,7 +18662,7 @@ function rinMetaParse(s, opts){
   const summary = String((s && s.summary) || "").trim();
   return { year, eps, plat, isFilm, weekday: wd, cover, date,
     aired, total, finished: (typeof weekFinishedByDate === "function" ? weekFinishedByDate(date, total) : false),
-    score, scoreCount, pubTags, nsfw, summary };
+    score, scoreCount, scoreDist, pubTags, nsfw, summary };
 }
 
 
@@ -18225,9 +18719,12 @@ function rinMetaPlanFor(e, p, wantMin){
 
   if(typeof p.nsfw === "boolean" && p.nsfw !== (e.nsfw === true)) data.nsfw = p.nsfw;
   
-  if(p.score && Number(e.bgmScore) !== p.score){
+  const distKey = function(d){ return d ? [1,2,3,4,5,6,7,8,9,10].map(function(k){ return Number(d[k] != null ? d[k] : d[String(k)]) || 0; }).join(",") : ""; };
+  if(p.score && (Number(e.bgmScore) !== p.score || Number(e.bgmScoreCount) !== p.scoreCount ||
+      (p.scoreDist && distKey(p.scoreDist) !== distKey(e.bgmScoreDist)))){
+    if(Number(e.bgmScore) !== p.score) changes.push("公共评分 " + p.score);
     data.bgmScore = p.score; data.bgmScoreCount = p.scoreCount;
-    changes.push("公共评分 " + p.score);
+    if(p.scoreDist) data.bgmScoreDist = p.scoreDist;
   }
   
 
@@ -18641,6 +19138,7 @@ function rinMetaDoApply(){
     if("finished" in p.data) e.finished = p.data.finished;
     if("nsfw" in p.data) e.nsfw = p.data.nsfw;
     if("bgmScore" in p.data){ e.bgmScore = p.data.bgmScore; e.bgmScoreCount = p.data.bgmScoreCount; }
+    if("bgmScoreDist" in p.data) e.bgmScoreDist = p.data.bgmScoreDist;
     if("bgmTags" in p.data) e.bgmTags = p.data.bgmTags;
     if("summary" in p.data) e.summary = p.data.summary;
     if("minutesPerEp" in p.data && !(Number(e.minutesPerEp) > 0)){
@@ -21271,6 +21769,96 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
 
 
 
+(function(){
+  if(window.__rinOverlayFade) return;
+  window.__rinOverlayFade = 1;
+  var st = document.createElement("style");
+  st.textContent = ".overlay{opacity:1;transition:opacity .12s ease}"
+    + ".overlay.closing{opacity:0}"
+    + ".overlay.closing .modal{transform:scale(.985);transition:transform .12s ease}"
+    + "@media (prefers-reduced-motion: reduce){.overlay,.overlay.closing .modal{transition:none}}";
+  document.head.appendChild(st);
+
+  var _hide = window.hideOverlay;
+  window.hideOverlay = function(id){
+    var ov = document.getElementById(id);
+    if(!ov) return;
+    if(!ov.classList.contains("show") || ov.classList.contains("closing")) return;
+    ov.classList.add("closing");
+    setTimeout(function(){
+      ov.classList.remove("show");
+      ov.classList.remove("closing");
+    }, 130);
+  };
+
+  
+  document.addEventListener("keydown", function(ev){
+    if(ev.key !== "Escape") return;
+    var list = document.querySelectorAll(".overlay.show");
+    if(!list.length) return;
+    ev.stopPropagation();
+    Array.prototype.forEach.call(list, function(ov){ try{ window.hideOverlay(ov.id); }catch(e){} });
+  }, true);
+
+  
+  document.addEventListener("click", function(ev){
+    if(ev.cancelBubble) return;   
+    if(ev.target && ev.target.classList && ev.target.classList.contains("overlay") && ev.target.classList.contains("show")){
+      ev.stopPropagation();
+      try{ window.hideOverlay(ev.target.id); }catch(e){}
+    }
+  }, true);
+})();
+
+
+
+
+
+(function(){
+  if(window.__rinNetQueue) return;
+  
+
+  if(location.port !== "45723") return;
+  window.__rinNetQueue = 1;
+  var LIMIT = 4, active = 0, q = [];
+  var orig = window.fetch.bind(window);
+  var isBgm = function(s){ return /(^https?:\/\/)(api\.bgm\.tv|bgmapi\.|.*anibt|bgm\.tv)/i.test(s); };
+  function pump(){
+    while(active < LIMIT && q.length){
+      var t = q.shift();
+      if(t.signal && t.signal.aborted){ t.reject(new DOMException("Aborted", "AbortError")); continue; }
+      active++;
+      (function(item){
+        orig(item.u, item.o).then(function(r){ item.resolve(r); }, function(e){ item.reject(e); })
+          .then(function(){ active--; pump(); });
+      })(t);
+    }
+  }
+  window.fetch = function(u, o){
+    var s = (typeof u === "string") ? u : ((u && u.url) || "");
+    if(!isBgm(s)) return orig(u, o);
+    return new Promise(function(resolve, reject){
+      var item = { u:u, o:o, resolve:resolve, reject:reject, signal:o && o.signal, done:false };
+      var wrapR = function(v){ if(item.done) return; item.done = true; resolve(v); };
+      var wrapJ = function(e){ if(item.done) return; item.done = true; reject(e); };
+      item.resolve = wrapR; item.reject = wrapJ;
+      if(item.signal){
+        item.signal.addEventListener("abort", function(){
+          var i = q.indexOf(item);
+          if(i >= 0) q.splice(i, 1);
+          wrapJ(new DOMException("Aborted", "AbortError"));
+        }, { once:true });
+      }
+      q.push(item);
+      pump();
+    });
+  };
+})();
+
+
+
+
+
 
 
 
@@ -21457,7 +22045,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     
 
 
-    ".board-col{background:var(--panel);border:1px solid var(--border);border-radius:13px;display:flex;flex-direction:column;min-height:180px;min-width:0;position:relative}",
+    ".board-col{background:linear-gradient(180deg,var(--accent-soft),transparent 55%),var(--panel);border:1px dashed var(--border);border-color:color-mix(in srgb,var(--accent2) 50%,var(--border));border-radius:13px;display:flex;flex-direction:column;min-height:180px;min-width:0;position:relative;box-shadow:-10px 0 14px -14px rgba(0,0,0,.6)}",
+    ".board-col .board-name{color:var(--accent2)}",
     ".board-head{padding:10px 44px;font-weight:700;font-size:.88rem;text-align:center;border-bottom:1px solid var(--border);background:var(--panel2);border-radius:13px 13px 0 0;display:flex;justify-content:center;gap:7px;align-items:center;min-height:38px}",
     ".board-head .dd{font-size:.7rem;color:var(--faint);font-weight:500;font-variant-numeric:tabular-nums}",
     ".board-body{flex:1;padding:8px;display:flex;flex-direction:column;gap:7px}",
@@ -21840,6 +22429,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
 
   var RIN_EP_MAX_CELLS = 600;   
   var rinEpCur = null, rinEpBuilt = false, rinEpSched0 = null;
+  var rinEpStarHover = null;
+  var rinEpDistMiss = {};
   var rinEpSaveT = 0, rinEpNoteT = 0;
   
 
@@ -21851,7 +22442,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     var st = document.createElement("style");
     st.id = "rinEpStyle";
     st.textContent = [
-      '.rin-ep-modal{width:520px}',
+      '.rin-ep-modal{width:560px;max-width:calc(100vw - 24px)}',
       '.rin-ep-hero{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}',
       '.rin-ep-cover{width:74px;flex:none}',
       '.rin-ep-cover img{width:74px;height:104px;object-fit:cover;border-radius:8px;display:block;background:var(--panel3)}',
@@ -21861,12 +22452,21 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       '.rin-ep-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}',
       '.rin-ep-name{font-size:.98rem;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}',
       '.rin-ep-meta{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}',
-      '.rin-ep-bar{position:relative;height:5px;border-radius:3px;background:var(--panel3);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)}',
-      '.rin-ep-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:3px;transition:width .18s ease}',
-      '.rin-ep-bar i.air{background:var(--accent2);opacity:.55;filter:saturate(.35) brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}',
-      '.rin-ep-bar i.seen{background:var(--accent);z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),1px 0 0 var(--panel3)}',
       '.rin-ep-cnt{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}',
       '.rin-ep-cnt b{color:var(--accent2);font-size:.92rem}',
+      
+      '.rin-ep-dist{width:150px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:2px 0 0;align-self:stretch}',
+      '.rin-ep-dist-head{display:flex;align-items:baseline;gap:5px;white-space:nowrap;line-height:1.1}',
+      '.rin-ep-dist-head b{font-size:1.18rem;color:var(--accent2);font-variant-numeric:tabular-nums}',
+      '.rin-ep-dist-head span{font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}',
+      '.rin-ep-dist-bars{display:flex;align-items:flex-end;gap:2px;height:54px;padding:0 1px;border-bottom:1px solid var(--border)}',
+      '.rin-ep-dcol{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}',
+      '.rin-ep-dcol i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--accent2);opacity:.82;min-height:2px;transition:height .2s ease,opacity .12s}',
+      '.rin-ep-dcol:hover i{opacity:1}',
+      '.rin-ep-dcol.zero i{opacity:.22}',
+      '.rin-ep-dist-axis{display:flex;gap:2px;padding:0 1px}',
+      '.rin-ep-dist-axis span{flex:1;text-align:center;font-size:.56rem;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}',
+      '.rin-ep-dist-empty{font-size:.66rem;color:var(--faint);line-height:1.4;padding:4px 0}',
       '.rin-ep-ago{font-size:.7rem;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}',
       '.rin-ep-sync{font-size:.7rem;color:var(--muted);margin-top:1px}',
       '.rin-ep-sync.bad{color:var(--orange)}',
@@ -21875,6 +22475,15 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       '.rin-ep-sched select,.rin-ep-sched input{background:var(--panel3);border:1px solid var(--border);border-radius:7px;padding:3px 6px;color:var(--text);font:inherit;font-size:.72rem;height:28px;box-sizing:border-box}',
       '.rin-ep-sched #rinEpWeekday{width:74px}',
       '.rin-ep-sched #rinEpAirTime{width:64px;text-align:center;font-variant-numeric:tabular-nums}',
+      '.rin-ep-rate{margin-left:auto;display:flex;align-items:center;gap:5px;white-space:nowrap;height:28px}',
+      '.rin-ep-rate-lbl{font-size:.72rem;line-height:1;color:var(--muted)}',
+      '.rin-ep-rate-val{font-size:.72rem;line-height:1;font-weight:700;color:var(--accent2);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}',
+      '.rin-ep-rate-val.none{color:var(--faint);font-weight:400}',
+      '.rin-ep-stars{display:flex;gap:0;align-items:center;height:28px}',
+      '.rin-ep-stars button{border:none;background:transparent;width:15px;height:20px;padding:0;font-size:14px;line-height:20px;color:var(--faint);cursor:pointer;transition:color .1s,transform .1s}',
+      '.rin-ep-stars button.on{color:var(--accent2)}',
+      '.rin-ep-stars button.preview{color:var(--accent2);opacity:.72}',
+      '.rin-ep-stars button:hover{transform:translateY(-1px)}',
       '.rin-ep-sec{font-size:.76rem;color:var(--muted);margin:15px 0 7px}',
       '.rin-ep-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}',
       '.rin-ep-cell{height:32px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);border-radius:8px;font-family:inherit;font-size:.76rem;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .12s,border-color .12s,color .12s}',
@@ -21883,15 +22492,18 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       '.rin-ep-cell.air:hover{border-color:var(--accent2);color:var(--text)}',
       '.rin-ep-cell.on{background:var(--accent);border-color:var(--accent);color:var(--rin-ep-ink,#10151f);font-weight:700}',
       '.rin-ep-cell.on:hover{filter:brightness(1.08);color:var(--rin-ep-ink,#10151f)}',
-      '.rin-ep-tools{display:flex;align-items:center;gap:8px;margin-top:9px}',
-      '.rin-ep-mini{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:7px;font-family:inherit;font-size:.72rem;padding:4px 10px;cursor:pointer;transition:.12s}',
+      
+      '.rin-ep-tools{display:flex;align-items:center;gap:8px;margin-top:9px;height:28px}',
+      '.rin-ep-mini{display:inline-flex;align-items:center;justify-content:center;height:28px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:7px;font-family:inherit;font-size:.72rem;padding:0 10px;cursor:pointer;transition:.12s}',
       '.rin-ep-mini:hover{color:var(--text);border-color:var(--accent)}',
-      '.rin-ep-plus{margin-left:auto;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent2);border-radius:7px;font-family:inherit;font-size:.76rem;font-weight:700;padding:5px 14px;cursor:pointer;transition:.12s}',
+      '.rin-ep-plus{display:inline-flex;align-items:center;justify-content:center;height:28px;margin-left:auto;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent2);border-radius:7px;font-family:inherit;font-size:.76rem;font-weight:700;padding:0 14px;cursor:pointer;transition:.12s}',
       '.rin-ep-plus:hover{background:var(--accent);color:var(--rin-ep-ink,#10151f)}',
-      '.rin-ep-done{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);font-size:.74rem;color:var(--muted)}',
+      '.rin-ep-done{display:flex;align-items:center;gap:6px;flex:1;min-width:0;height:28px;box-sizing:border-box;padding:0 3px 0 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel2);font-size:.72rem;color:var(--muted);white-space:nowrap}',
       '.rin-ep-done[hidden]{display:none}',
-      '.rin-ep-done button{margin-left:auto;border:1px solid var(--accent);background:transparent;color:var(--accent2);border-radius:7px;font-family:inherit;font-size:.72rem;padding:4px 10px;cursor:pointer}',
+      '.rin-ep-done>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}',
+      '.rin-ep-done button{display:inline-flex;align-items:center;justify-content:center;height:22px;margin-left:auto;flex:none;border:1px solid var(--accent);background:transparent;color:var(--accent2);border-radius:7px;font-family:inherit;font-size:.72rem;padding:0 9px;cursor:pointer;white-space:nowrap}',
       '.rin-ep-done button:hover{background:var(--accent-soft)}',
+      '@media (max-width:480px){.rin-ep-done{flex:0 1 auto;height:28px;padding:0;border:0;background:transparent}.rin-ep-done>span{display:none}.rin-ep-done button{height:28px;padding:0 9px}}',
       '.rin-ep-note{width:100%;box-sizing:border-box;min-height:78px;border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 10px;font-size:.8rem;line-height:1.65;resize:vertical;outline:0 none;font-family:inherit}',
       '.rin-ep-note:focus{border-color:var(--accent)}',
       '.rin-ep-empty{padding:6px 0 2px;font-size:.78rem;color:var(--faint);line-height:1.8}',
@@ -21899,11 +22511,12 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       '.rin-ep-link{margin-right:auto;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.76rem;cursor:pointer;padding:4px 2px}',
       '.rin-ep-link:hover{color:var(--accent2)}',
       '#weekGrid .rin-we{display:flex;align-items:center;gap:6px;margin-top:6px}',
-      '#weekGrid .rin-we-bar{position:relative;flex:1;height:4px;border-radius:2px;background:var(--panel3);overflow:hidden}',
+      '#weekGrid .rin-we-bar{position:relative;flex:1;height:6px;border-radius:3px;background:var(--panel3);overflow:hidden}',
       '#weekGrid .rin-we-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:2px}',
       '#weekGrid .rin-we-bar i.air{background:var(--accent2);opacity:.55;z-index:0;filter:saturate(.35) brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}',
       '#weekGrid .rin-we-bar i.seen{background:var(--accent);z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),1px 0 0 var(--panel3)}',
-      '#weekGrid .rin-we-num{font-size:.62rem;color:var(--faint);font-variant-numeric:tabular-nums}',
+      '#weekGrid .rin-we-ticks{position:absolute;inset:0;pointer-events:none;border-radius:2px}',
+      '#weekGrid .rin-we-num{font-size:.58rem;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}',
       '#weekGrid .rin-we.full .rin-we-num{color:var(--accent2)}',
       '.rin-ep-cell[disabled]{opacity:.4;cursor:default}'
     ].join("\n");
@@ -21919,7 +22532,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     ov.id = "rinEpOverlay";
     ov.innerHTML =
       '<div class="modal rin-ep-modal">' +
-        '<div class="modal-head"><h2>追番进度</h2><button type="button" class="icon-btn" id="rinEpX">✕</button></div>' +
+        '<div class="modal-head"><h2>追番进度</h2><button type="button" class="icon-btn" id="rinEpX" aria-label="在 Bangumi 打开" title="在 Bangumi 打开">↗</button></div>' +
         '<div class="modal-body">' +
           '<div class="rin-ep-hero">' +
             '<div class="rin-ep-cover"><img id="rinEpCover" alt="" decoding="async" referrerpolicy="no-referrer" hidden><span class="rin-ep-noimg" id="rinEpNoCover" hidden>无封面</span></div>' +
@@ -21928,15 +22541,20 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
               '<div class="rin-ep-meta" id="rinEpMeta"></div>' +
               '<div id="rinAirState" style="font-size:.72rem;color:var(--muted);margin:2px 0 0"></div>' +
               '<div class="rin-ep-cnt" id="rinEpCnt"></div>' +
-              '<div class="rin-ep-bar"><i class="air" id="rinEpAir"></i><i class="seen" id="rinEpBar"></i></div>' +
               '<div class="rin-ep-ago" id="rinEpAgo"></div>' +
               '<div class="rin-ep-sync" id="rinEpSync"></div>' +
             '</div>' +
+            '<div class="rin-ep-dist" id="rinEpDist" title="Bangumi 评分分布"></div>' +
           '</div>' +
           '<div class="rin-ep-sched">' +
             '<span class="lbl">排期</span>' +
             '<select id="rinEpWeekday" aria-label="放送日"></select>' +
             '<input id="rinEpAirTime" type="text" maxlength="5" inputmode="numeric" placeholder="23:44" aria-label="播出时间">' +
+            '<span class="rin-ep-rate">' +
+              '<span class="rin-ep-rate-lbl">个人评分</span>' +
+              '<span class="rin-ep-rate-val none" id="rinEpStarLabel">未评分</span>' +
+              '<span class="rin-ep-stars" id="rinEpStars" title="点星星打分，再点一次取消"></span>' +
+            '</span>' +
           '</div>' +
           '<div id="rinEpBody">' +
             '<div class="rin-ep-sec">集数</div>' +
@@ -21944,9 +22562,9 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
             '<div class="rin-ep-tools">' +
               '<button type="button" class="rin-ep-mini" id="rinEpAll">全部点亮</button>' +
               '<button type="button" class="rin-ep-mini" id="rinEpNone">清空</button>' +
+              '<div class="rin-ep-done" id="rinEpDone" hidden><span>全部集数已点亮</span><button type="button" id="rinEpSeen">转为「已看」</button></div>' +
               '<button type="button" class="rin-ep-plus" id="rinEpPlus">＋1</button>' +
             '</div>' +
-            '<div class="rin-ep-done" id="rinEpDone" hidden><span>全部集数已点亮</span><button type="button" id="rinEpSeen">转为「已看」</button></div>' +
             '<div class="rin-ep-empty" id="rinEpEmpty" hidden>尚未填写集数。<button type="button" id="rinEpEmptyEdit">打开条目详情补全</button></div>' +
             '<div class="rin-ep-sec">备注</div>' +
             '<textarea class="rin-ep-note" id="rinEpNote" maxlength="2000" ></textarea>' +
@@ -21958,9 +22576,37 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
         '</div>' +
       '</div>';
     document.body.appendChild(ov);
+    document.getElementById("rinEpStars").addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest("button[data-v]") : null;
+      if(!b || !rinEpCur) return;
+      var e = rinEpCur, v = Number(b.dataset.v) || 0;
+      var before = { status: e.status, rating: e.rating, note: e.note };
+      var next = (Math.round(Number(e.rating) || 0) === v) ? null : v;
+      e.rating = next;
+      e.rateAt = next == null ? 0 : Date.now();
+      e.updatedAt = Date.now();
+      rinEpStarHover = null;
+      rinEpPaintStars();
+      try{ rinEpPaintMeta(); }catch(err){}
+      try{ saveState(); }catch(err){}
+      if(typeof window.rinBgmPush1 === "function"){ try{ window.rinBgmPush1(e, before); }catch(err){} }
+    });
+    (function(){
+      var sb = document.getElementById("rinEpStars");
+      if(!sb) return;
+      sb.addEventListener("mouseover", function(ev){
+        var b = ev.target.closest ? ev.target.closest("button[data-v]") : null;
+        if(!b) return;
+        var v = Number(b.dataset.v) || 0;
+        if(v && rinEpStarHover !== v){ rinEpStarHover = v; rinEpPaintStars(); }
+      });
+      sb.addEventListener("mouseleave", function(){
+        if(rinEpStarHover != null){ rinEpStarHover = null; rinEpPaintStars(); }
+      });
+    })();
     rinEpBuilt = true;
 
-    document.getElementById("rinEpX").addEventListener("click", rinEpClose);
+    document.getElementById("rinEpX").addEventListener("click", function(){ if(rinEpCur) window.rinJumpBgm(rinEpCur.bgmId); });
     document.getElementById("rinEpOk").addEventListener("click", rinEpClose);
     document.getElementById("rinEpDetail").addEventListener("click", function(){
       var id = rinEpCur ? rinEpCur.id : "";
@@ -22024,12 +22670,17 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
         var nv = v.trim();
         
         if(nv === String(rinEpCur.note || "")){ rinEpAgoPaint(); return; }
+        var oldNote = String(rinEpCur.note || "");
         rinEpCur.note = nv;
         rinEpCur.noteAt = Date.now();
         rinEpCur.updatedAt = Date.now();
         rinEpDirty = true;
         rinEpAgoPaint();
         saveState();
+        
+        if(typeof window.rinBgmPush1 === "function"){
+          try{ window.rinBgmPush1(rinEpCur, { status: rinEpCur.status, rating: rinEpCur.rating, note: oldNote }); }catch(err){}
+        }
       }, 600);
     });
     ov.addEventListener("click", function(ev){
@@ -22119,9 +22770,116 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     a.style.cssText = "color:var(--accent2);text-decoration:underline";
     st.appendChild(a);
   }
+  function rinEpPaintStars(){
+    var box = document.getElementById("rinEpStars");
+    if(!box || !rinEpCur) return;
+    if(box.children.length !== 10){
+      box.innerHTML = "";
+      for(var i = 1; i <= 10; i++){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.dataset.v = String(i);
+        
+
+
+        b.setAttribute("data-tip", i + " 分");
+        box.appendChild(b);
+      }
+    }
+    var cur = Math.max(0, Math.min(10, Math.round(Number(rinEpCur.rating) || 0)));
+    var hov = rinEpStarHover;
+    var show = hov != null ? hov : cur;
+    for(var j = 1; j <= 10; j++){
+      var btn = box.children[j - 1];
+      btn.textContent = j <= show ? "★" : "☆";
+      btn.className = j <= show ? (hov != null ? "preview" : "on") : "";
+    }
+    var lb = document.getElementById("rinEpStarLabel");
+    if(lb){
+      lb.textContent = show > 0 ? show + " 分" : "未评分";
+      lb.className = "rin-ep-rate-val" + (show > 0 ? "" : " none");
+    }
+    box.setAttribute("data-tip", hov != null
+      ? "点击设为 " + hov + " 分" + (cur === hov ? "（再点一次取消）" : "")
+      : (cur ? "个人评分 " + cur + " 分，再点一次取消" : "点星星打分（1–10）"));
+  }
+
+  
+  function rinEpDistData(e){
+    var d = e && e.bgmScoreDist;
+    if(!d || typeof d !== "object") return null;
+    var counts = [], max = 0, total = 0;
+    for(var i = 1; i <= 10; i++){
+      var n = Number(d[i] != null ? d[i] : d[String(i)]) || 0;
+      counts.push(n);
+      if(n > max) max = n;
+      total += n;
+    }
+    if(!max) return null;
+    return { counts: counts, max: max, total: total };
+  }
+  function rinEpPaintDist(){
+    var box = document.getElementById("rinEpDist");
+    if(!box || !rinEpCur) return;
+    var e = rinEpCur;
+    var score = Number(e.bgmScore) || 0;
+    var votes = Number(e.bgmScoreCount) || 0;
+    var data = rinEpDistData(e);
+    var head = '<div class="rin-ep-dist-head">' +
+      (score > 0
+        ? '<b>' + score.toFixed(1) + '</b><span>' + (votes ? votes + ' 人评分' : 'Bangumi 评分') + '</span>'
+        : '<span>Bangumi 暂无评分</span>') +
+      '</div>';
+    if(!data){
+      var msg = !Number(e.bgmId) ? '未关联 Bangumi' : (rinEpDistMiss[e.id] ? '暂无评分分布' : '读取评分分布…');
+      box.innerHTML = head + '<div class="rin-ep-dist-empty">' + msg + '</div>';
+      return;
+    }
+    var bars = '', axis = '';
+    for(var s = 10; s >= 1; s--){
+      var c = data.counts[s - 1];
+      var pct = c > 0 ? Math.max(6, Math.round(c / data.max * 100)) : 2;
+      bars += '<span class="rin-ep-dcol' + (c ? '' : ' zero') + '" title="' + s + ' 分 · ' + c + ' 人"><i style="height:' + pct + '%"></i></span>';
+      axis += '<span>' + s + '</span>';
+    }
+    box.innerHTML = head + '<div class="rin-ep-dist-bars">' + bars + '</div><div class="rin-ep-dist-axis">' + axis + '</div>';
+  }
+  function rinEpFetchDist(e){
+    if(!e || !Number(e.bgmId) || typeof rinMetaSubject !== "function"){
+      if(e) rinEpDistMiss[e.id] = 1;
+      return;
+    }
+    var id = String(e.id);
+    Promise.resolve(rinMetaSubject(Number(e.bgmId), e.name)).then(function(p){
+      if(!p){
+        rinEpDistMiss[e.id] = 1;
+        if(rinEpCur && String(rinEpCur.id) === id) rinEpPaintDist();
+        return;
+      }
+      delete rinEpDistMiss[e.id];
+      var seq = function(d){ return d ? [1,2,3,4,5,6,7,8,9,10].map(function(k){ return Number(d[k] != null ? d[k] : d[String(k)]) || 0; }).join(",") : ""; };
+      var newKey = seq(p.scoreDist), oldKey = seq(e.bgmScoreDist);
+      var changed = false;
+      if(p.score && (Number(e.bgmScore) !== p.score || Number(e.bgmScoreCount) !== p.scoreCount || (newKey && newKey !== oldKey))){
+        e.bgmScore = p.score;
+        e.bgmScoreCount = p.scoreCount;
+        if(p.scoreDist) e.bgmScoreDist = p.scoreDist;
+        changed = true;
+      }
+      if(changed) try{ saveState(); }catch(err){}
+      if(rinEpCur && String(rinEpCur.id) === id){
+        try{ rinEpPaintDist(); }catch(err){}
+        if(changed){ try{ rinEpPaintMeta(); }catch(err){} }
+      }
+    }).catch(function(){
+      rinEpDistMiss[e.id] = 1;
+      if(rinEpCur && String(rinEpCur.id) === id) rinEpPaintDist();
+    });
+  }
   function rinEpSchedPaint(){
     var e = rinEpCur;
     if(!e) return;
+    rinEpPaintStars();
     var w = document.getElementById("rinEpWeekday"), t = document.getElementById("rinEpAirTime");
     if(w && !w.options.length){
       var days = (typeof DAYS !== "undefined") ? DAYS : ["周日","周一","周二","周三","周四","周五","周六"];
@@ -22189,9 +22947,6 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       empty.hidden = false;
       document.getElementById("rinEpDone").hidden = true;
       document.getElementById("rinEpCnt").textContent = "尚未填写集数";
-      document.getElementById("rinEpBar").style.width = "0%";
-      var air0 = document.getElementById("rinEpAir");
-      if(air0) air0.style.width = "0%";
     }else{
       grid.style.display = "";
       tools.style.display = "";
@@ -22208,6 +22963,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     document.getElementById("rinEpNote").value = e.note || "";
     rinEpPaintProgress();
     rinEpSchedPaint();
+    rinEpPaintDist();
   }
 
   function rinEpPaintProgress(){
@@ -22224,9 +22980,6 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     document.getElementById("rinEpCnt").innerHTML = total
       ? "已看 <b>" + seen + "</b> / " + total + " 集"
       : "尚未填写集数";
-    document.getElementById("rinEpBar").style.width = total ? Math.round(seen / total * 100) + "%" : "0%";
-    var airEl = document.getElementById("rinEpAir");
-    if(airEl) airEl.style.width = total ? Math.round(aired / total * 100) + "%" : "0%";
     document.getElementById("rinEpDone").hidden = !(total > 0 && seen >= total);
     rinEpAgoPaint();
   }
@@ -22262,9 +23015,9 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     clearTimeout(rinEpSaveT);
     clearTimeout(rinEpNoteT);
     if(!rinEpCur) return;
-    if(!rinEpDirty) return;          
-    saveState();
-    if(window.rinBgmFlushEps) window.rinBgmFlushEps();   
+    if(rinEpDirty) saveState();      
+    
+    if(window.rinBgmFlushEps) window.rinBgmFlushEps();
   }
 
   function rinEpPaintCard(e){
@@ -22277,17 +23030,26 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(!line){
       line = document.createElement("div");
       line.className = "rin-we";
-      line.innerHTML = '<span class="rin-we-bar"><i class="air"></i><i class="seen"></i></span><span class="rin-we-num"></span>';
+      line.innerHTML = '<span class="rin-we-bar"><i class="air"></i><i class="seen"></i><span class="rin-we-ticks"></span></span><span class="rin-we-num"></span>';
       card.appendChild(line);
     }else if(!line.querySelector(".air")){
       
-      line.innerHTML = '<span class="rin-we-bar"><i class="air"></i><i class="seen"></i></span><span class="rin-we-num"></span>';
+      line.innerHTML = '<span class="rin-we-bar"><i class="air"></i><i class="seen"></i><span class="rin-we-ticks"></span></span><span class="rin-we-num"></span>';
+    }
+    
+    var ticks = line.querySelector(".rin-we-ticks");
+    if(ticks){
+      if(total >= 2 && total <= 60){
+        ticks.style.background = "repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/" + total + " - 1px), rgba(0,0,0,.38) calc(100%/" + total + " - 1px), rgba(0,0,0,.38) calc(100%/" + total + "))";
+      }else{
+        ticks.style.background = "";
+      }
     }
     var aired = (typeof weekAiredCount === "function") ? weekAiredCount(e.airDate, total, e.epAirdates) : 0;
     line.classList.toggle("full", seen >= total);
     line.querySelector(".air").style.width = Math.round(aired / total * 100) + "%";
     line.querySelector(".seen").style.width = Math.round(seen / total * 100) + "%";
-    line.querySelector(".rin-we-num").textContent = seen + "/" + total;
+    line.querySelector(".rin-we-num").textContent = seen + "/" + total + " 集";
     line.title = "已看 " + seen + "/" + total + (aired ? " · 已播 " + aired + "/" + total : "");
 
     
@@ -22310,6 +23072,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   
   
 
+
   function weekHiatusText(e){
     const arr = (e && Array.isArray(e.epAirdates)) ? e.epAirdates : null;
     if(!arr || arr.length < 2) return "";
@@ -22319,18 +23082,55 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     const today = d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
     let last = -1;
     for(let i = 0; i < arr.length; i++){ if(String(arr[i]) <= today) last = i; }
-    if(last < 1) return "";
-    const prev = day(arr[last - 1]), cur = day(arr[last]);
-    if(prev != null && cur != null && cur - prev >= 13){
-      return "停播 " + Math.max(1, Math.round((cur - prev) / 7) - 1) + " 周";
-    }
-    const nxt = arr[last + 1] ? day(arr[last + 1]) : null;
-    if(nxt != null && cur != null && nxt - cur >= 13){
+    if(last < 0) return "";
+    
+
+    const cur = day(arr[last]);
+    const nxtDate = arr[last + 1];
+    const nxt = nxtDate ? day(nxtDate) : null;
+    if(nxt == null || cur == null) return "";
+    if(String(nxtDate) <= today) return "";
+    if(nxt - cur >= 13){
+      
+
+      const td = day(today);
+      if(td == null || td - cur < 7) return "";
       return "停播 " + Math.max(1, Math.round((nxt - cur) / 7) - 1) + " 周";
     }
     return "";
   }
   window.weekHiatusText = weekHiatusText;
+
+  
+
+  function rinAutoWeekday(dateStr, total){
+    var ds = String(dateStr || "").trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return null;
+    var t = Date.parse(ds + "T00:00:00");
+    if(!isFinite(t)) return null;
+    if(Date.now() - t > 200 * 86400000) return null;
+    if(Number(total) > 0 && typeof weekFinishedByDate === "function" && weekFinishedByDate(ds, Number(total))) return null;
+    if(typeof rinWdFromDate !== "function") return null;
+    var w = rinWdFromDate(ds);
+    return (w >= 0 && w <= 6) ? w : null;
+  }
+  window.rinAutoWeekday = rinAutoWeekday;
+
+  
+  (function(){
+    var n = 0;
+    (state.entries || []).forEach(function(e){
+      if(e.status !== "追番中" || e.weekdayManual === true) return;
+      if(!e.airDate) return;
+      var wd = rinAutoWeekday(e.airDate, Number(e.episodes) || 0);
+      if(wd == null){
+        if(e.weekday != null && e.weekday !== ""){ e.weekday = null; e.weekdayBase = null; n++; }
+      }else if(e.weekday == null || e.weekday === ""){
+        e.weekday = wd; e.weekdayBase = wd; n++;
+      }
+    });
+    if(n){ try{ saveState(); }catch(err){} }
+  })();
 
   
 
@@ -22341,7 +23141,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       if(!e || !Array.isArray(e.epAirdates) || !e.epAirdates.length) return;
       var at = Number(e.epAirdatesAt) || 0;
       if(!at || Date.now() - at > 24 * 3600000){
-        e.epAirdates = [];
+        
+
         e.epAirdatesAt = 0;
         e.airDatesTried = 0;
         dirty = true;
@@ -22371,7 +23172,11 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       
       const arr = Array.isArray(e.epAirdates) ? e.epAirdates : null;
       const fresh = e.epAirdatesAt && (Date.now() - Number(e.epAirdatesAt) < 24 * 3600000);
-      if(arr && arr.length >= total && fresh) return false;
+      if(arr && arr.length >= total && fresh){
+        const bw = (typeof weekAiredCount === "function") ? weekAiredCount(e.airDate, total, null) : 0;
+        const bd = (typeof weekAiredCount === "function") ? weekAiredCount(e.airDate, total, arr) : 0;
+        if(!(bw > bd)) return false;   
+      }
       if(rinAirWeekTried[e.id] && Date.now() - rinAirWeekTried[e.id] < 10 * 60000) return false;
       
 
@@ -22380,8 +23185,15 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       if(!(wd >= 0 && wd <= 6)) return false;
       const today = new Date().getDay();
       const near = (wd === today || wd === (today + 1) % 7);
-      if(!near) return false;
-      return true;
+      if(near) return true;
+      
+
+      if(typeof weekAiredCount === "function"){
+        const byWeek = weekAiredCount(e.airDate, total, null);
+        const byDates = weekAiredCount(e.airDate, total, arr);
+        if(byWeek > byDates) return true;
+      }
+      return false;
     });
     
 
@@ -22423,15 +23235,26 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(!grid || typeof state === "undefined") return;
     var cards = grid.querySelectorAll(".show-card");
     var need = [];
-    for(var i = 0; i < cards.length; i++){
-      var card = cards[i];
-      var hit = null;
-      for(var k = 0; k < state.entries.length; k++){
-        if(String(state.entries[k].id) === String(card.dataset.id)){ hit = state.entries[k]; break; }
+    
+    var idx = 0;
+    function step(){
+      var end = Math.min(idx + 40, cards.length);
+      for(; idx < end; idx++){
+        var card = cards[idx];
+        var hit = null;
+        for(var k = 0; k < state.entries.length; k++){
+          if(String(state.entries[k].id) === String(card.dataset.id)){ hit = state.entries[k]; break; }
+        }
+        if(hit){ rinEpPaintCard(hit); need.push(hit); }
       }
-      if(hit){ rinEpPaintCard(hit); need.push(hit); }
+      if(idx < cards.length){
+        if(window.requestIdleCallback) window.requestIdleCallback(step, { timeout: 300 });
+        else setTimeout(step, 16);
+      }else{
+        rinAirWeekLoad(need);
+      }
     }
-    rinAirWeekLoad(need);
+    step();
   }
 
   
@@ -22446,12 +23269,25 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(window.rinBgmPaintEps) window.rinBgmPaintEps("");   
     rinEpCur = e;
     rinEpDirty = false;              
+    rinEpStarHover = null;
     
     if(typeof window.rinAirLoad === "function") window.rinAirLoad(e, "manual");
     document.getElementById("rinEpOverlay").style.setProperty("--rin-ep-ink", rinEpInk());
     rinEpPaint();
+    rinEpFetchDist(e);
     document.getElementById("rinEpOverlay").classList.add("show");
   }
+
+  
+  window.rinJumpBgm = function(id){
+    var n = Number(id) || 0;
+    if(!n) return;
+    var u = "https://bgm.tv/subject/" + n;
+    try{
+      if(typeof window.rinOpenExternal === "function"){ window.rinOpenExternal(u); return; }
+    }catch(err){}
+    try{ window.open(u, "_blank", "noopener"); }catch(err){}
+  };
 
   function rinEpClose(){
     var ov = document.getElementById("rinEpOverlay");
@@ -22566,6 +23402,18 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     });
   }
 
+  
+  function rinEpPendingUnion(onlyForward){
+    var list = rinEpSyncList(onlyForward);
+    var ids = {};
+    list.forEach(function(e){ ids[String(e.id)] = 1; });
+    (state.entries || []).forEach(function(e){
+      if(!e || !Number(e.bgmId) || ids[String(e.id)]) return;
+      if(typeof window.rinBgmHasPend === "function" && window.rinBgmHasPend(e)) list.push(e);
+    });
+    return list;
+  }
+
   function rinEpSyncPaint(){
     
 
@@ -22575,12 +23423,12 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     var btn = document.getElementById("epSyncBtn");
     var dot = document.getElementById("epSyncDot");
     if(!btn) return;
-    var n = rinEpSyncList().length;
+    var n = rinEpPendingUnion().length;
     btn.hidden = !n;
     btn.disabled = !!rinEpSyncBusy;
     if(!rinEpSyncBusy){
       
-      btn.textContent = (window.innerWidth <= 560) ? ("同步 " + n) : ("同步集数（" + n + "）");
+      btn.textContent = (window.innerWidth <= 560) ? ("同步 " + n) : ("同步（" + n + "）");
     }
     if(dot){
       
@@ -22692,6 +23540,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
 
   async function rinEpSyncRun(opts){
     if(rinEpSyncBusy) return;
+    
+    if(typeof window.rinBgmCancelTimer === "function"){ try{ window.rinBgmCancelTimer(); }catch(err){} }
     var auto = !!(opts && opts.auto === true);
     var list;
     if(auto){
@@ -22699,7 +23549,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       var ids = (opts.ids || []).map(String);
       list = rinEpSyncList(true).filter(function(e){ return ids.indexOf(String(e.bgmId)) >= 0; });
     }else{
-      list = rinEpSyncList();
+      list = rinEpPendingUnion();
     }
     if(!list.length) return;
     if(typeof window.rinBgmPushEpsNow !== "function"){ if(!auto) toast("当前环境不能推送"); return; }
@@ -22708,7 +23558,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       if(btn0 && btn0.disabled) return;          
       rinEpSyncBusy = true;
       if(btn0) btn0.disabled = true;
-      const missing = list.filter(function(e){ return !Number(e.bgmEp); });
+      
+      const missing = list.filter(function(e){ return !Number(e.bgmEp) && Number(e.watched) > 0; });
       if(missing.length){
         if(btn0) btn0.textContent = "读取进度…";
         const h = await rinEpHydrate(missing);
@@ -22716,7 +23567,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
         missing.forEach(function(e){ delete e.bgmEpFailed; });
         
         list = list.filter(function(e){
-          return Number(e.watched) !== Number(e.bgmEp);
+          return Number(e.watched) !== Number(e.bgmEp) ||
+            (typeof window.rinBgmHasPend === "function" && window.rinBgmHasPend(e));
         });
         if(!list.length){
           rinEpSyncBusy = false;
@@ -22770,8 +23622,17 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     window.__rinEpsQuiet = false;
     rinEpSyncBusy = false;
     try{ saveState(); }catch(err){}
+    
+
+    if(okN && !failN && typeof window.rinBkSave === "function"){
+      var _lastBk = Number(window.__rinBkAfterSync) || 0;
+      if(Date.now() - _lastBk > 10 * 60 * 1000){
+        window.__rinBkAfterSync = Date.now();
+        try{ window.rinBkSave("同步后"); }catch(err){}
+      }
+    }
     rinEpSyncPaint();
-    var left = rinEpSyncList().length;
+    var left = rinEpPendingUnion().length;
     var tail = failWhy ? "：" + failWhy : "";
     if(auto){
       
@@ -22779,11 +23640,11 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       if(stopped) toast("连接中断，已停止（还剩 " + left + " 部未同步）" + tail);
       else if(failN) toast("同步失败" + tail + (failN > 1 ? "（" + failN + " 部）" : ""));
     }else if(stopped) toast("连接中断，已停止（还剩 " + left + " 部未同步）" + tail);
-    else if(okN && !failN) toast("已同步 " + okN + " 部的集数");
-    else if(okN && failN) toast("同步 " + okN + " 部，另有 " + failN + " 部失败" + tail);
+    else if(okN && !failN) toast("已同步 " + okN + " 条");
+    else if(okN && failN) toast("同步 " + okN + " 条，另有 " + failN + " 条失败" + tail);
     else if(failN) toast("同步失败" + tail + (failN > 1 ? "（" + failN + " 部）" : ""));
-    else if(!left) toast("集数已经是最新的");
-    else toast("没有可同步的集数");
+    else if(!left) toast("已经是最新的");
+    else toast("没有可同步的改动");
   }
 
   (function(){
@@ -22869,9 +23730,9 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   ov.innerHTML =
     '<div class="modal lib-info-modal">' +
       '<div class="modal-head"><h2 id="libInfoTitle">条目资料</h2>' +
-        '<button type="button" class="icon-btn" id="libInfoX" aria-label="关闭">×</button></div>' +
+        '<button type="button" class="icon-btn" id="libInfoX" aria-label="在 Bangumi 打开" title="在 Bangumi 打开">↗</button></div>' +
       '<div class="modal-body" id="libInfoBody"></div>' +
-      '<div class="modal-foot"><div class="row" style="margin-left:auto">' +
+      '<div class="modal-foot"><div class="row" style="margin-left:auto;gap:8px">' +
         '<button type="button" class="btn" id="libInfoClose">关闭</button>' +
         '<button type="button" class="btn primary" id="libInfoEdit">编辑</button>' +
       '</div></div>' +
@@ -22898,7 +23759,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(Number(e.episodes)) meta.push(Number(e.episodes) + " 集");
     if(e.status) meta.push(e.status);
     if(e.rating != null) meta.push("我的评分 " + e.rating);
-    if(Number(e.bgmScore)) meta.push("Bangumi " + Number(e.bgmScore).toFixed(1));
+    if(Number(e.bgmScore)) meta.push("Bangumi " + Number(e.bgmScore).toFixed(1) + (Number(e.bgmScoreCount) ? " · " + Number(e.bgmScoreCount) + " 人评分" : ""));
     const tags = (Array.isArray(e.bgmTags) ? e.bgmTags : []).slice(0, 6);
     const rels = Array.isArray(e.bgmRelations) ? e.bgmRelations.slice(0, 20) : [];
     let relHtml = "";
@@ -22939,8 +23800,13 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   window.openEntryInfo = openEntryInfo;
 
   function closeInfo(){ hideOverlay("libInfoOverlay"); curId = null; }
-  $("libInfoX").addEventListener("click", closeInfo);
   $("libInfoClose").addEventListener("click", closeInfo);
+  $("libInfoClose").addEventListener("click", closeInfo);
+  $("libInfoX").addEventListener("click", function(){
+    var e = (state.entries || []).find(function(x){ return String(x.id) === String(curId); });
+    if(e) window.rinJumpBgm(e.bgmId);
+  });
+
   ov.addEventListener("click", function(ev){ if(ev.target === ov) closeInfo(); });
   $("libInfoEdit").addEventListener("click", function(){
     const id = curId;
@@ -23580,6 +24446,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
         '<span class="mt">' + esc(bits.join(" · ")) + "</span>" +
         (isUpcoming(m) ? '<span class="tag st-待播">待播</span>' : (sn > 1 ? '<span class="season">第' + sn + '部</span>' : "")) +
         sc +
+        (Number(m.bgmId) ? '<button type="button" class="btn sm" data-jump="' + esc(String(m.bgmId)) + '" aria-label="在 Bangumi 打开" title="在 Bangumi 打开">↗</button>' : "") +
         '<button type="button" class="btn sm" data-edit="' + esc(m.id) + '">编辑</button></div>';
     }).join("");
 
@@ -23611,6 +24478,8 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   document.getElementById("libSeriesX").addEventListener("click", closeSeries);
   ov.addEventListener("click", function(ev){ if(ev.target === ov) closeSeries(); });
   document.getElementById("libSeriesList").addEventListener("click", function(ev){
+    const jump = ev.target.closest("[data-jump]");
+    if(jump){ if(typeof window.rinJumpBgm === "function") window.rinJumpBgm(jump.dataset.jump); return; }
     const edit = ev.target.closest("[data-edit]");
     if(edit){ const id = edit.dataset.edit; closeSeries(); if(typeof window.openEntryModal === "function") window.openEntryModal(id); return; }
     const item = ev.target.closest(".lib-series-member");
@@ -23690,17 +24559,21 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   .gb-serie .gb-stack .none{flex:1 1 0;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:12px}
   .gb-serie-mark{position:absolute;left:8px;top:8px;font-size:11px;font-weight:600;color:var(--accent2);background:var(--accent-soft);border-radius:5px;padding:1px 6px}
   .gb-serie .gb-stack{position:relative}
-  .gb-serie-ov{width:560px}
-  .gb-serie-list{display:flex;flex-direction:column;gap:7px}
-  .gb-serie-m{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);cursor:pointer}
-  .gb-serie-m:hover{border-color:var(--accent)}
-  .gb-serie-m img{width:32px;height:44px;border-radius:5px;object-fit:cover;background:var(--panel3);flex:none;display:block}
-  .gb-serie-m .nm{font-size:.82rem;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .gb-serie-m .mt{font-size:.68rem;color:var(--muted);white-space:nowrap}
-  .gb-serie-m .btn{flex:none}
+  .gb-serie-ov{width:760px;max-width:calc(100vw - 24px)}
+  .gb-serie-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+  .gb-serie-m{display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--panel2);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s}
+  .gb-serie-m:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .gb-serie-m .cv{position:relative;width:100%;aspect-ratio:3/4;background:var(--panel3);overflow:hidden}
+  .gb-serie-m .cv img{width:100%;height:100%;object-fit:cover;display:block}
+  .gb-serie-m .cv .none{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--faint)}
+  .gb-serie-vol{position:absolute;left:6px;top:6px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(8,12,20,.72);border-radius:5px;padding:3px 6px;font-variant-numeric:tabular-nums}
+  .gb-serie-m .nm{font-size:.8rem;font-weight:600;line-height:1.4;margin:8px 8px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .gb-serie-m .mt{font-size:.68rem;color:var(--muted);margin:4px 8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gb-serie-m .mt .rt{color:var(--gold, #d8b04a)}
   @media (max-width:560px){
-    .gb-serie-m{flex-wrap:wrap;gap:5px 8px}
-    .gb-serie-m .nm{flex-basis:100%}
+    body:not(.rin-framed) .gb-serie-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    body:not(.rin-framed) .gb-serie-m .nm{font-size:.74rem;margin:7px 6px 0}
+    body:not(.rin-framed) .gb-serie-m .mt{margin:3px 6px 7px;font-size:.64rem}
   }
   `;
   document.head.appendChild(st);
@@ -23712,7 +24585,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     '<div class="modal gb-serie-ov">' +
       '<div class="modal-head"><div><h2 id="gbSerieTitle">系列</h2><div class="sub" id="gbSerieSub" style="font-size:.72rem;color:var(--muted)"></div></div>' +
         '<button type="button" class="icon-btn" id="gbSerieX" aria-label="关闭">×</button></div>' +
-      '<div class="modal-body"><div class="gb-serie-list" id="gbSerieList"></div></div>' +
+      '<div class="modal-body"><div class="gb-serie-wall" id="gbSerieList"></div></div>' +
     '</div>';
   document.body.appendChild(ov);
 
@@ -23720,11 +24593,11 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   document.getElementById("gbSerieX").addEventListener("click", closeOv);
   ov.addEventListener("click", function(ev){ if(ev.target === ov) closeOv(); });
 
+  
   document.getElementById("gbSerieList").addEventListener("click", function(ev){
-    const row = ev.target.closest(".gb-serie-m");
-    if(!row) return;
-    const id = row.dataset.id;
-    closeOv();
+    const card = ev.target.closest(".gb-serie-m");
+    if(!card) return;
+    const id = card.dataset.id;
     if(id && typeof window.rinGbEdit === "function") window.rinGbEdit("books", id);
   });
 
@@ -23812,27 +24685,52 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     }
   }
 
-  function openSeries(key){
-    const g = groups.get(key);
-    if(!g) return;
-    curKey = key;
+  function paintSeries(g){
     const ms = g.members.slice().sort(function(a, b){
-      return (Number(a.year) || 9999) - (Number(b.year) || 9999);
+      
+      const va = volNo(a), vb = volNo(b);
+      if(va && vb && va !== vb) return va - vb;
+      if(va && !vb) return -1;
+      if(!va && vb) return 1;
+      return (Number(a.year) || 9999) - (Number(b.year) || 9999) ||
+        String(a.name || "").localeCompare(String(b.name || ""), "zh");
     });
     document.getElementById("gbSerieTitle").textContent = groupName(ms);
     document.getElementById("gbSerieSub").textContent = ms.length + " 部";
     document.getElementById("gbSerieList").innerHTML = ms.map(function(m){
-      const bits = [m.year ? m.year + " 年" : "", m.platform || "", m.status || ""].filter(Boolean).join(" · ");
-      const cover = m.cover ? '<img src="' + esc(m.cover) + '" alt="" onerror="this.remove()">' : "";
-      const rt = m.rating != null ? esc(String(m.rating)) + " 分" : "";
-      return '<div class="gb-serie-m" data-id="' + esc(m.id) + '">' + cover +
-        '<span class="nm">' + esc(m.name || m.jp || "未命名") + '</span>' +
-        '<span class="mt">' + esc(bits) + '</span>' +
-        (rt ? '<span class="mt" style="color:var(--gold,#d8b04a)">' + rt + '</span>' : "") +
-        '<button type="button" class="btn sm">编辑</button></div>';
+      const cover = m.cover
+        ? '<img src="' + esc(m.cover) + '" alt="" loading="lazy" onerror="this.remove()">'
+        : '<span class="none">无封面</span>';
+      const vn = volNo(m);
+      const bits = [m.year ? m.year + " 年" : "", m.status || ""].filter(Boolean);
+      const rt = m.rating != null ? '<span class="rt"> · ' + esc(String(m.rating)) + ' 分</span>' : "";
+      return '<div class="gb-serie-m" data-id="' + esc(m.id) + '">' +
+        '<div class="cv">' + (vn ? '<span class="gb-serie-vol">' + vn + '</span>' : "") + cover + '</div>' +
+        '<div class="nm">' + esc(m.name || m.jp || "未命名") + '</div>' +
+        '<div class="mt">' + esc(bits.join(" · ") || "—") + rt + '</div>' +
+      '</div>';
     }).join("");
+  }
+  function openSeries(key){
+    const g = groups.get(key);
+    if(!g) return;
+    curKey = key;
+    paintSeries(g);
     showOverlay("gbSeriesOverlay");
   }
+  
+  window.rinGbSeriesRefresh = function(kind, id){
+    if(kind !== "books") return;
+    if(!ov.classList.contains("show") || !curKey) return;
+    if(typeof window.rinBuildGroups !== "function") return;
+    const gs = window.rinBuildGroups(listBooks(), 1);
+    groups = new Map(gs.map(g => [g.key, g]));
+    let g = gs.find(function(x){ return x.members.some(function(m){ return String(m.id) === String(id); }); });
+    if(!g) g = gs.find(function(x){ return x.key === curKey; });
+    if(!g){ closeOv(); return; }
+    curKey = g.key;
+    paintSeries(g);
+  };
 
   const box = document.getElementById("gbListBooks");
   if(box){
@@ -24284,9 +25182,13 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
 
 
 
+
+
+
+
 (function(){
   const KEY = "rin.reco.cfg";
-  const DEF = { on: true, allowLive: false, block: [], cap: 2, yearFrom: null, yearTo: null, minScore: null, minVotes: null };
+  const DEF = { on: true, allowLive: false, block: [], cap: 2, yearFrom: null, yearTo: null, minScore: null };
   function loadCfg(){
     try{
       const o = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
@@ -24300,6 +25202,18 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     return (Array.isArray(x && x.tags) ? x.tags : []).map(function(t){
       return String((t && typeof t === "object") ? (t.name || t.tag || "") : (t || "")).trim();
     }).filter(Boolean);
+  }
+  const META_TAGS = {
+    "日本":1,"TV":1,"WEB":1,"OVA":1,"动画":1,"其他":1,"剧场版":1,"短片":1,"电影":1,
+    "泡面番":1,"里番":1,"国创":1,"欧美":1,"国产":1,"中国":1,"韩国":1,
+    "漫画改":1,"轻小说改":1,"原创":1,"游戏改":1,"小说改":1,"书籍":1,"真人":1,
+    "美国":1,"英国":1,"日本动画":1
+  };
+  function isGenreTag(t){
+    if(!t || META_TAGS[t]) return false;
+    if(/^\d{4}/.test(t)) return false;        
+    if(/年\d+月$/.test(t)) return false;
+    return t.length <= 8;
   }
   function isLiveWest(x){
     const ts = tagsOf(x);
@@ -24315,6 +25229,33 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     try{ return new Set((rinDiscPref && rinDiscPref.never) || []); }catch(e){ return new Set(); }
   }
 
+  
+  function tasteOf(){
+    const cnt = {};
+    (state.entries || []).forEach(function(e){
+      if(e.status !== "已看" && e.status !== "追番中") return;
+      const w = e.status === "已看" ? 1 : 0.5;
+      tagsOf(e).forEach(function(t){
+        if(!isGenreTag(t)) return;
+        cnt[t] = (cnt[t] || 0) + w;
+      });
+    });
+    const all = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; });
+    return { list: all, cnt: cnt };
+  }
+  
+  const EXPLORE_TAGS = ["搞笑","日常","治愈","悬疑","科幻","恋爱","校园","运动","音乐","历史",
+    "机战","冒险","奇幻","异世界","魔法","战斗","职场","美食","致郁","偶像","竞技","推理","惊悚","恐怖"];
+
+  function thisSeason(){
+    const d = new Date();
+    const y = d.getFullYear(), q = Math.ceil((d.getMonth() + 1) / 3);
+    const pad = function(n){ return (n < 10 ? "0" : "") + n; };
+    const sm = (q - 1) * 3 + 1;
+    const ey = q === 4 ? y + 1 : y, em = q === 4 ? 1 : sm + 3;
+    return { from: y + "-" + pad(sm) + "-01", to: ey + "-" + pad(em) + "-01" };
+  }
+
   function container(){
     let box = document.getElementById("discReco");
     if(box) return box;
@@ -24328,8 +25269,9 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     box.innerHTML =
       '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px">' +
         '<b style="font-size:.96rem">猜你想看</b>' +
-
-        '<button type="button" class="btn sm" id="discRecoRefresh" style="margin-left:auto">换一批</button>' +
+        '<span style="flex:1"></span>' +
+        '<span id="discRecoBusy" style="display:none;align-items:center;font-size:.74rem;color:var(--muted)"><i class="rin-pick-spin"></i>Rin 正在精心挑选 ing…</span>' +
+        '<button type="button" class="btn sm" id="discRecoRefresh">换一批</button>' +
       '</div>' +
       '<div id="discRecoRow" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px"></div>';
     host.appendChild(box);
@@ -24351,19 +25293,18 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       '</span><span class="disc-name">' + esc(x.name) + '</span></button>';
   }
 
-  function searchBody(){
-    const f = { type: [2] };
-    
-    if(cfg.minScore != null) f.rating = [">=" + cfg.minScore];
-    return { keyword: "", filter: f, sort: "score" };
-  }
-  function page(off){
-    const body = searchBody();
-    
+  function query(filter, off){
+    const body = { keyword: "", filter: filter, sort: "heat" };
+    const ctl = (typeof AbortController === "function") ? new AbortController() : null;
+    const t = setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} }, 12000);
     return fetch(bgmApi() + "/v0/search/subjects?limit=20&offset=" + off, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
-    }).then(function(r){ return r.ok ? r.json() : null; });
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){ return r.ok ? r.json() : null; })
+      .catch(function(){ return null; })
+      .then(function(j){ clearTimeout(t); return j; });
   }
+
   function mapItem(x){
     const im = x.images || {}, rt = x.rating || {};
     return {
@@ -24372,6 +25313,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       cover: String(im.large || im.common || im.medium || ""),
       score: Number(rt.score) || 0,
       votes: Number(rt.total) || 0,
+      rank: Number(rt.rank) || Number(x.rank) || 0,
       collect: Number((x.collection && x.collection.collect) || 0) || 0,
       doing: Number((x.collection && x.collection.doing) || 0) || 0,
       platform: String(x.platform || ""),
@@ -24379,58 +25321,39 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       date: String(x.date || ""),
       year: Number(String(x.date || "").slice(0, 4)) || null,
       summary: String(x.summary || "").trim(),
+      nsfw: !!x.nsfw,
       tags: tagsOf(x)
     };
   }
-  function filterList(arr){
-    const own = ownSet(), never = neverSet();
-    const out = [];
-    arr.forEach(function(x){
-      const it = mapItem(x);
-      if(!it.id || !it.name) return;
-      if(own.has(it.id) || never.has(it.id)) return;
-      if(!cfg.allowLive && isLiveWest(it)) return;
-      if(cfg.yearFrom || cfg.yearTo){
-        const y = Number(it.year) || 0;
-        if(!y) return;
-        if(cfg.yearFrom && y < cfg.yearFrom) return;
-        if(cfg.yearTo && y > cfg.yearTo) return;
-      }
-      
-      if(/^\d{4}-\d{2}-\d{2}$/.test(it.date) && new Date(it.date + "T00:00:00").getTime() > Date.now()) return;
-      
 
-      if(!(Number(it.score) >= 6)) return;
-      if(!(Number(it.votes) >= 30)) return;
-      if(cfg.minScore != null && !(it.score >= cfg.minScore)) return;
-      if(cfg.minVotes != null && !(it.votes >= cfg.minVotes)) return;
+  
+  function quality(it, own, never, todayMs){
+    if(!it.id || !it.name) return false;
+    if(it.nsfw) return false;
+    if(own.has(it.id) || never.has(it.id)) return false;
+    if(!cfg.allowLive && isLiveWest(it)) return false;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(it.date)) return false;
+    if(new Date(it.date + "T00:00:00").getTime() > todayMs) return false;   
+    if(!(Number(it.score) >= 6.2)) return false;
+    if(!(it.rank > 0 && it.rank <= 7000)) return false;
+    if(!(Number(it.votes) >= 30)) return false;
+    if(cfg.minScore != null && !(it.score >= cfg.minScore)) return false;
+    if(cfg.yearFrom || cfg.yearTo){
+      const y = Number(it.year) || 0;
+      if(!y) return false;
+      if(cfg.yearFrom && y < cfg.yearFrom) return false;
+      if(cfg.yearTo && y > cfg.yearTo) return false;
+    }
+    if(cfg.block.length){
       const hay = it.tags.join(",") + " " + it.name;
-      if(cfg.block.some(function(t){ return t && hay.indexOf(t) >= 0; })) return;
-      
-      if(typeof rinDiscClean === "function"){
-        try{
-          const probe = {
-            id: it.id, metaTags: it.tags, userTags: it.tags,
-            votes: it.votes, collect: it.collect || 0, doing: it.doing || 0, eps: it.eps,
-            date: it.date, platform: it.platform, nsfw: false
-          };
-          if(rinDiscClean(probe)) return;
-        }catch(e){}
-      }
-      out.push(it);
-    });
-    return out;
+      if(cfg.block.some(function(t){ return t && hay.indexOf(t) >= 0; })) return false;
+    }
+    return true;
   }
-  function shrink(list){
-    const cap = Math.max(1, Number(cfg.cap) || 2);
-    const count = {};
-    const out = [];
-    list.forEach(function(x){
-      const key = x.tags.filter(function(t){ return ["日本","TV","WEB","OVA","动画","其他"].indexOf(t) < 0; })[0] || "其他";
-      count[key] = (count[key] || 0) + 1;
-      if(count[key] <= cap) out.push(x);
-    });
-    return out;
+
+  function primaryTag(x){
+    for(let i = 0; i < x.tags.length; i++){ if(isGenreTag(x.tags[i])) return x.tags[i]; }
+    return "其他";
   }
   function shuffle(a){
     const b = a.slice();
@@ -24438,65 +25361,176 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     return b;
   }
 
+  function setLoading(on){
+    const b = document.getElementById("discRecoBusy");
+    const btn = document.getElementById("discRecoRefresh");
+    const r = document.getElementById("discRecoRow");
+    if(b) b.style.display = on ? "inline-flex" : "none";
+    if(btn){ btn.disabled = !!on; btn.style.opacity = on ? ".55" : ""; btn.textContent = on ? "挑选中…" : "换一批"; }
+    if(r) r.classList.toggle("loading", !!on);
+  }
+
   let lastItems = [];
+  let lastAt = 0;
   window.rinRecoFind = function(id){
     for(let i = 0; i < lastItems.length; i++){ if(lastItems[i].id === id) return lastItems[i]; }
     return null;
   };
   let busy = false;
+
   function load(force){
     const box = container();
     if(!box) return;
     if(!cfg.on){ box.style.display = "none"; return; }
     box.style.display = "";
     if(busy) return;
-    busy = true;
     const row = box.querySelector("#discRecoRow");
+    if(!force && lastAt && Date.now() - lastAt < 10 * 60000 && row && row.querySelector(".disc-card")) return;
+    busy = true;
+    setLoading(true);
     if(row && !row.children.length) row.innerHTML = '<span style="color:var(--muted);font-size:.78rem">正在挑…</span>';
+
+    const taste = tasteOf();
+    const userTasteSet = {};
+    taste.list.forEach(function(t){ userTasteSet[t] = 1; });
+
     
 
-    const start = Math.floor(Math.random() * 200 / 20) * 20;
-    const offs = [];
-    for(let i = 0; i < 12; i++) offs.push(start + i * 20);
-    const ps = offs.map(function(o){ return page(o); });
-    Promise.all(ps).then(function(js){
-      const seen = {}, raw = [];
-      js.forEach(function(j){
+    let tasteTags = [];
+    if(taste.list.length){
+      const tp = taste.list.slice(0, 8).map(function(t){ return { t: t, w: Math.max(0.5, String(taste.cnt[t] || 1)) }; });
+      while(tasteTags.length < 3 && tp.length){
+        const sum = tp.reduce(function(n, x){ return n + x.w; }, 0);
+        let r = Math.random() * sum, pick = 0;
+        for(let i = 0; i < tp.length; i++){ r -= tp[i].w; if(r <= 0){ pick = i; break; } }
+        tasteTags.push(tp[pick].t); tp.splice(pick, 1);
+      }
+    }else{
+      tasteTags = shuffle(EXPLORE_TAGS.slice()).slice(0, 3);
+    }
+
+    
+    const exPool = EXPLORE_TAGS.filter(function(t){ return tasteTags.indexOf(t) < 0 && cfg.block.indexOf(t) < 0; });
+    const exploreTags = shuffle(exPool.length >= 3 ? exPool : EXPLORE_TAGS.slice()).slice(0, 3);
+
+    const jobs = [];
+    tasteTags.forEach(function(t){
+      for(let p = 0; p < 2; p++) jobs.push({ kind: "taste", filter: { type: [2], tag: [t] }, off: p * 20 });
+    });
+    const sea = thisSeason();
+    const seaFilter = { type: [2], air_date: [">=" + sea.from, "<" + sea.to] };
+    for(let p = 0; p < 2; p++) jobs.push({ kind: "season", filter: seaFilter, off: p * 20 });
+    exploreTags.forEach(function(t){
+      for(let p = 0; p < 2; p++) jobs.push({ kind: "explore", filter: { type: [2], tag: [t] }, off: p * 20 });
+    });
+    
+    for(let p = 0; p < 2; p++) jobs.push({ kind: "general", filter: { type: [2] }, off: p * 20 });
+
+    Promise.all(jobs.map(function(j){ return query(j.filter, j.off); })).then(function(js){
+      const own = ownSet(), never = neverSet(), todayMs = Date.now();
+      const byId = {};
+
+      function put(x, kind){
+        const id = Number(x.id) || 0;
+        if(!id) return;
+        let it = byId[id];
+        if(!it){
+          it = mapItem(x);
+          if(!quality(it, own, never, todayMs)) return;
+          it._aff = it.tags.reduce(function(n, t){ return n + (userTasteSet[t] ? (taste.cnt[t] || 1) : 0); }, 0);
+          it._isSeason = false; it._inTaste = false; it._inExplore = false;
+          byId[id] = it;
+        }
+        if(kind === "season"){ it._isSeason = true; if(!it.tags.some(isGenreTag)) it._inExplore = true; }   
+        else if(kind === "taste") it._inTaste = true;
+        else if(kind === "explore") it._inExplore = true;
+        else if(kind === "general" && !it.tags.some(isGenreTag)) it._inExplore = true;   
+      }
+
+      
+      js.forEach(function(j, idx){
         if(!j || !Array.isArray(j.data)) return;
-        j.data.forEach(function(x){ const id = Number(x.id) || 0; if(id && !seen[id]){ seen[id] = 1; raw.push(x); } });
+        if(jobs[idx].kind !== "season") return;
+        j.data.forEach(function(x){ put(x, "season"); });
       });
+      js.forEach(function(j, idx){
+        if(!j || !Array.isArray(j.data)) return;
+        if(jobs[idx].kind === "season") return;
+        j.data.forEach(function(x){ put(x, jobs[idx].kind); });
+      });
+
+      const all = Object.keys(byId).map(function(k){ return byId[k]; });
+      all.forEach(function(x){
+        x._tasteHit = taste.list.length ? x.tags.some(function(t){ return userTasteSet[t]; }) : true;
+      });
+
+      const picks = [], used = {};
+      const TARGET = 16;
+      const cap = Math.max(1, Number(cfg.cap) || 2);
+
+      function weighted(list, sw, aw, rw){
+        const maxAff = list.reduce(function(m, x){ return Math.max(m, x._aff || 0); }, 0) || 1;
+        return list.map(function(x){
+          x._w = sw * Math.min(1, Number(x.score) / 10) +
+                 aw * ((x._aff || 0) / maxAff) +
+                 rw * Math.random();
+          return x;
+        }).sort(function(a, b){ return b._w - a._w; });
+      }
+      function take(pool, limit, capN){
+        const cnt = {};
+        picks.forEach(function(x){ const k = primaryTag(x); cnt[k] = (cnt[k] || 0) + 1; });
+        pool.forEach(function(x){
+          if(picks.length >= limit) return;
+          if(used[x.id]) return;
+          const k = primaryTag(x);
+          if(capN != null && (cnt[k] || 0) >= capN) return;
+          cnt[k] = (cnt[k] || 0) + 1;
+          used[x.id] = 1;
+          picks.push(x);
+        });
+      }
+
       
 
-      const taste = {};
-      (state.entries || []).forEach(function(e){
-        if(e.status !== "已看" && e.status !== "追番中") return;
-        const w = e.status === "已看" ? 1 : 0.5;
-        (e.tags || []).forEach(function(t){
-          const k = String(t || "").trim();
-          if(k) taste[k] = (taste[k] || 0) + w;
-        });
+      const ROW1 = 8;
+      const seasonMatch = all.filter(function(x){ return x._isSeason && x._tasteHit; });
+      seasonMatch.forEach(function(x){ x._w = Number(x.score) + Math.random() * 0.7; });
+      seasonMatch.sort(function(a, b){ return b._w - a._w; });
+      seasonMatch.slice(0, 4).forEach(function(x){
+        if(picks.length < ROW1 && !used[x.id]){ used[x.id] = 1; picks.push(x); }
       });
-      const aff = x => x.tags.reduce(function(n, t){ return n + (taste[t] || 0); }, 0);
-      const pool = shuffle(filterList(raw));
-      const maxAff = pool.reduce(function(m, x){ return Math.max(m, aff(x)); }, 0) || 1;
-      pool.forEach(function(x){
-        x._rank = 0.30 * (Number(x.score) || 0) / 10 + 0.30 * (aff(x) / maxAff) + 0.40 * Math.random();
-      });
-      pool.sort(function(a, b){ return b._rank - a._rank; });
-      let list = shrink(pool).slice(0, 16);
-      if(list.length < 16){                      
-        const relaxed = pool.slice(0, 16);
-        const have = new Set(list.map(function(x){ return x.id; }));
-        relaxed.forEach(function(x){ if(list.length < 16 && !have.has(x.id)){ list.push(x); have.add(x.id); } });
+      const tasteCands = weighted(all.filter(function(x){ return x._inTaste && !used[x.id]; }), 0.38, 0.22, 0.40);
+      take(tasteCands, ROW1, cap);
+      for(let c = cap + 1; c <= cap + 2 && picks.length < ROW1; c++) take(tasteCands, ROW1, c);
+      tasteCands.forEach(function(x){ if(picks.length < ROW1 && !used[x.id]){ used[x.id] = 1; picks.push(x); } });
+
+      
+
+      const exploreCands = weighted(all.filter(function(x){ return x._inExplore && !used[x.id]; }), 0.25, 0.12, 0.63);
+      take(exploreCands, TARGET, cap);
+      for(let c = cap + 1; c <= cap + 2 && picks.length < TARGET; c++) take(exploreCands, TARGET, c);
+      exploreCands.forEach(function(x){ if(picks.length < TARGET && !used[x.id]){ used[x.id] = 1; picks.push(x); } });
+
+      
+      if(picks.length < TARGET){
+        const rest = weighted(all.filter(function(x){ return !used[x.id]; }), 0.30, 0.10, 0.60);
+        take(rest, TARGET, null);
       }
+
+      const list = picks.map(function(x){
+        delete x._w; delete x._aff; delete x._isSeason; delete x._inTaste; delete x._inExplore; delete x._tasteHit;
+        return x;
+      });
       lastItems = list;
+      lastAt = Date.now();
       if(!row) return;
       row.innerHTML = list.length
         ? list.map(card).join("")
-        : '<span style="color:var(--muted);font-size:.78rem">没有符合条件的结果，可放宽屏蔽标签或在设置里允许真人/欧美剧。</span>';
+        : '<span style="color:var(--muted);font-size:.78rem">暂无符合条件的结果（评分 ≥ 6.2、排名 ≤ 7000），可点「换一批」重试或在设置里放宽屏蔽标签。</span>';
     }).catch(function(){
       if(row) row.innerHTML = '<span style="color:var(--muted);font-size:.78rem">推荐加载失败，检查网络后点「换一批」。</span>';
-    }).then(function(){ busy = false; });
+    }).then(function(){ busy = false; setLoading(false); });
   }
 
   
@@ -24520,7 +25554,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
           '<input id="recoY2" type="text" inputmode="numeric" maxlength="4" placeholder="止" style="width:78px;height:28px;text-align:center">' +
         '</span>' +
         '<span>最低分</span><span style="display:flex;align-items:center;gap:8px">' +
-          '<input id="recoScore" type="text" inputmode="decimal" maxlength="4" placeholder="不限" style="width:64px;height:28px;text-align:center">' +
+          '<input id="recoScore" type="text" inputmode="decimal" maxlength="4" placeholder="6.2" style="width:64px;height:28px;text-align:center">' +
           '<span>同标签上限</span>' +
           '<input id="recoCap" type="text" inputmode="numeric" maxlength="1" style="width:48px;height:28px;text-align:center">' +
           '<span>部</span>' +
@@ -24556,7 +25590,6 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     box.querySelector("#recoOn").addEventListener("change", function(ev){ cfg.on = !!ev.target.checked; save(); load(true); });
     box.querySelector("#recoLive").addEventListener("change", function(ev){
       cfg.allowLive = !!ev.target.checked;
-      try{ rinDiscPref.allowLive = cfg.allowLive; rinDiscPrefSave(); rinDiscPaint(); }catch(e){}
       save(); load(true);
     });
     box.querySelector("#recoCap").addEventListener("change", function(ev){
@@ -24594,6 +25627,10 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   function boot(){
     const st = document.createElement("style");
     st.textContent = "html:has(.overlay.show),body:has(.overlay.show){overflow:hidden!important}" +
+      "@keyframes rin-pick-spin{to{transform:rotate(360deg)}}" +
+      ".rin-pick-spin{display:inline-block;width:11px;height:11px;margin-right:5px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rin-pick-spin .7s linear infinite;vertical-align:-1px}" +
+      "#discRecoRow.loading{opacity:.45;transition:opacity .15s;pointer-events:none}" +
+      "@media (prefers-reduced-motion: reduce){.rin-pick-spin{animation:none;border-right-color:currentColor;opacity:.5}}" +
       "@media (max-width:1100px){#discRecoRow{grid-template-columns:repeat(5,minmax(0,1fr))!important}}" +
       "@media (max-width:760px){#discRecoRow{grid-template-columns:repeat(3,minmax(0,1fr))!important}}";
     document.head.appendChild(st);
@@ -24658,16 +25695,59 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       return !!xn && names.indexOf(xn) >= 0;
     })[0] || null;
   }
+  
+  function gbCleanList(arr, n){
+    var seen = {}, out = [];
+    (Array.isArray(arr) ? arr : []).forEach(function(t){
+      var s = (t && typeof t === "object") ? String(t.name != null ? t.name : (t.k != null ? t.k : "")) : String(t == null ? "" : t);
+      s = s.trim();
+      if(!s) return;
+      var k = s.toLowerCase();
+      if(seen[k]) return;
+      seen[k] = 1;
+      out.push(s.slice(0, 24));
+    });
+    return out.slice(0, n || 10);
+  }
+  
+  function gbCleanDist(d){
+    if(!d) return null;
+    if(Array.isArray(d)){
+      var a = d.slice(0, 10).map(function(v){ return Math.max(0, Number(v) || 0); });
+      return a.some(Boolean) ? a : null;
+    }
+    if(typeof d === "object"){
+      var out = [], any = false;
+      for(var i = 1; i <= 10; i++){
+        var v = Math.max(0, Number(d[i] != null ? d[i] : d[String(i)]) || 0);
+        out.push(v);
+        if(v) any = true;
+      }
+      return any ? out : null;
+    }
+    return null;
+  }
+  
+  function gbDropDup(tags, meta){
+    var seen = {};
+    (meta || []).forEach(function(t){ seen[String(t).toLowerCase()] = 1; });
+    return (tags || []).filter(function(t){ return !seen[String(t).toLowerCase()]; });
+  }
+
   function norm(x){
     return {
       id: x.id || uid(), bgmId: Number(x.bgmId) || 0,
       name: String(x.name || "").trim(), jp: String(x.jp || "").trim(),
       cover: String(x.cover || ""), year: Number(x.year) || null,
       platform: String(x.platform || "").trim(),
-      tags: Array.isArray(x.tags) ? x.tags.slice(0, 8) : [],
+      tags: gbCleanList(x.tags, 10),
+      metaTags: gbCleanList(x.metaTags, 12),
       rating: (x.rating === null || x.rating === undefined || x.rating === "") ? null : Number(x.rating) || null,
       
       bgmScore: (x.bgmScore === null || x.bgmScore === undefined || x.bgmScore === "") ? null : Number(x.bgmScore) || null,
+      bgmScoreCount: (x.bgmScoreCount === null || x.bgmScoreCount === undefined || x.bgmScoreCount === "") ? null : Number(x.bgmScoreCount) || null,
+      bgmScoreDist: gbCleanDist(x.bgmScoreDist),
+      bgmMetaAt: Number(x.bgmMetaAt) || 0,
       
 
       summary: String(x.summary || "").trim().slice(0, 1200),
@@ -24716,9 +25796,9 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
   
 
   function fromApi(kind, d){
-    var meta = Array.isArray(d.meta_tags) ? d.meta_tags : [];
-    var usr = Array.isArray(d.tags) ? d.tags.map(function(t){ return t && t.name ? String(t.name) : ""; }) : [];
-    var tags = meta.concat(usr).filter(function(t){ return !!String(t || "").trim(); }).slice(0, 8);
+    var meta = gbCleanList(d.meta_tags, 12);
+    var usr = gbCleanList(d.tags, 12);
+    var rt = (d.rating && typeof d.rating === "object") ? d.rating : {};
     var im = d.images || {};
     return norm({
       bgmId: Number(d.id) || 0,
@@ -24726,10 +25806,14 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       jp: String(d.name || "").trim(),
       cover: String(im.large || im.common || im.medium || "").replace(/^http:\/\//, "https://"),
       year: Number(String(d.date || "").slice(0, 4)) || null,
-      platform: String(d.platform || "").trim(),
-      tags: tags,
+      
+      platform: platformOf(kind, meta.concat(usr)) || String(d.platform || "").trim(),
+      metaTags: meta,
+      tags: gbDropDup(usr, meta),
       rating: null,
-      bgmScore: (d.rating && d.rating.score) ? Number(d.rating.score) : null,
+      bgmScore: rt.score ? Number(rt.score) : null,
+      bgmScoreCount: rt.total ? Number(rt.total) : null,
+      bgmScoreDist: gbCleanDist(rt.count),
       summary: String(d.summary || "").trim().slice(0, 1200),
       info: packInfo(d.infobox),
       volumes: Number(d.volumes) || null,
@@ -24772,10 +25856,38 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     ".gb-idrow{display:flex;gap:8px;margin-top:8px}" +
     ".gb-idrow input{flex:1;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:6px 8px;font-size:12px;font-family:inherit;box-sizing:border-box}" +
     
-    ".gb-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}" +
-    ".gb-edit-grid .full{grid-column:1/-1}" +
-    ".gb-edit-grid label{margin:10px 0 5px}" +
-    ".gb-edit-grid .gb-info-wrap{margin-top:8px}" +
+    
+    ".gb-edit-hero{display:flex;gap:14px;align-items:flex-start}" +
+    ".gb-edit-cover{width:132px;flex:none;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:var(--panel2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}" +
+    ".gb-edit-cover img{width:100%;height:100%;object-fit:cover;display:block}" +
+    ".gb-edit-cover span{font-size:12px;color:var(--faint)}" +
+    ".gb-edit-fields{flex:1;min-width:0}" +
+    ".gb-edit-fields > .full > label{margin-top:0}" +
+    ".gb-edit-two{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}" +
+    ".gb-edit-ro{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12px}" +
+    ".gb-edit-ro .k{color:var(--muted);flex:none;min-width:28px;line-height:22px}" +
+    ".gb-edit-ro .v{min-width:0;flex:1;color:var(--text);line-height:22px}" +
+    ".gb-edit-ro input{flex:1;max-width:120px;height:26px;padding:2px 8px;font-size:12px;border-radius:6px}" +
+    ".gb-chips{display:flex;flex-wrap:wrap;gap:5px}" +
+    ".gb-chip{font-size:11px;line-height:1;padding:4px 7px;border-radius:5px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);white-space:nowrap}" +
+    ".gb-chip.meta{color:var(--accent2);border-color:var(--accent);background:var(--accent-soft)}" +
+    ".gb-edit-none{color:var(--faint);font-size:12px;line-height:22px}" +
+    ".gb-note-wrap{margin-top:14px}" +
+    ".gb-note-wrap label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}" +
+    ".gb-edit-rate{width:150px;flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:2px 0;min-height:120px}" +
+    ".gb-edit-rate[hidden]{display:none}" +
+    ".gb-rate-empty{font-size:11px;color:var(--faint);line-height:1.5}" +
+    ".gb-rate-head{display:flex;align-items:baseline;gap:5px;white-space:nowrap}" +
+    ".gb-rate-head b{font-size:1.18rem;color:var(--accent2);font-variant-numeric:tabular-nums}" +
+    ".gb-rate-head span{font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums}" +
+    ".gb-rate-bars{display:flex;align-items:flex-end;gap:2px;height:48px;padding:0 1px;border-bottom:1px solid var(--border)}" +
+    ".gb-rate-col{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}" +
+    ".gb-rate-col i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--accent2);opacity:.82;min-height:2px}" +
+    ".gb-rate-col:hover i{opacity:1}" +
+    ".gb-rate-col.zero i{opacity:.22}" +
+    ".gb-rate-axis{display:flex;gap:2px;padding:0 1px}" +
+    ".gb-rate-axis span{flex:1;text-align:center;font-size:.54rem;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}" +
+    ".gb-edit-modal .gb-info-wrap{margin-top:14px}" +
     
     "@media (min-width:561px){ .gb-edit-modal{max-height:min(94vh,900px)} }" +
     ".gb-info-wrap{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}" +
@@ -24823,7 +25935,10 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     "body:not(.rin-framed) .gb-sum .it{flex:1 1 calc(50% - 5px);padding:8px 10px} " +
     "body:not(.rin-framed) .gb-sum .it b{font-size:17px} " +
     
-    "body:not(.rin-framed) .gb-edit-grid{grid-template-columns:1fr} " +
+    "body:not(.rin-framed) .gb-edit-hero{flex-direction:column;align-items:stretch} " +
+    "body:not(.rin-framed) .gb-edit-cover{width:112px;align-self:center} " +
+    "body:not(.rin-framed) .gb-edit-two{grid-template-columns:1fr} " +
+    "body:not(.rin-framed) .gb-edit-rate{width:100%;min-height:0;align-self:stretch} " +
     
     "body:not(.rin-framed) .gb-info-kv{display:block} }";
   document.head.appendChild(st);
@@ -24892,7 +26007,10 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
 
 
     ov.addEventListener("click", function(ev){
-      if(ev.target === ov) ov.classList.remove("show");
+      if(ev.target === ov){
+        ov.classList.remove("show");
+        if(typeof ov.__rinAfterClose === "function"){ try{ ov.__rinAfterClose(); }catch(e){} }
+      }
     });
     
 
@@ -25216,89 +26334,219 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       sum.style.display = x.summary ? "" : "none";
     }
   }
-  function loadInfo(kind, x, ov, force){
+  
+  function gbDetailOk(d){
+    return !!(d && typeof d === "object" && (
+      d.id || d.name || d.name_cn || d.date || d.summary || d.infobox ||
+      d.rating || d.tags || d.meta_tags || d.images || d.volumes || d.eps
+    ));
+  }
+  
+  function gbApplyDetail(kind, x, d){
+    if(d.summary != null) x.summary = String(d.summary || "").trim().slice(0, 1200);
+    if(Array.isArray(d.infobox) || !Array.isArray(x.info) || !x.info.length) x.info = packInfo(d.infobox);
+    if(d.volumes !== undefined) x.volumes = Number(d.volumes) || null;
+    if(d.eps !== undefined) x.eps = Number(d.eps) || null;
+    var meta = gbCleanList(d.meta_tags, 12);
+    var usrRaw = gbCleanList(d.tags, 12);
+    if(meta.length || usrRaw.length){
+      var usr = gbDropDup(usrRaw, meta);
+      var plat = platformOf(kind, meta.concat(usrRaw));
+      x.metaTags = meta;
+      x.tags = usr;
+      if(plat) x.platform = plat;
+    }
+    if(d.date){
+      var yy = Number(String(d.date).slice(0, 4));
+      if(yy >= 1900 && yy <= 2100) x.year = yy;
+    }
+    var im = d.images || {};
+    var cv = coverUrl(im.large || im.common || im.medium || "");
+    if(cv) x.cover = cv;
+    if(d.rating && typeof d.rating === "object"){
+      var sc = Number(d.rating.score) || 0, tot = Number(d.rating.total) || 0;
+      if(sc > 0) x.bgmScore = sc;
+      if(tot > 0) x.bgmScoreCount = tot;
+      var dist = gbCleanDist(d.rating.count);
+      if(dist) x.bgmScoreDist = dist;
+    }
+    x.bgmMetaAt = Date.now();
+  }
+  function loadInfo(kind, x, ov, force, silent){
     if(!x.bgmId) return;
-    if(!force && Array.isArray(x.info) && x.info.length) return;
+    if(!force && !silent && Array.isArray(x.info) && x.info.length) return;
     var c = cap(kind);
     var box = ov.querySelector("#gbEInfo" + c);
     var rfr = ov.querySelector("#gbERefresh" + c);
-    if(box) box.innerHTML = "<div class='gb-info-none'>正在读取 Bangumi 资料…</div>";
+    if(!silent && box) box.innerHTML = "<div class='gb-info-none'>正在读取 Bangumi 资料…</div>";
     if(rfr) rfr.disabled = true;
     gbGet("/v0/subjects/" + Number(x.bgmId)).then(function(d){
       if(rfr) rfr.disabled = false;
-      if(!d){
-        if(box) box.innerHTML = "<div class='gb-info-none'>资料读取失败，检查网络后点「刷新」</div>";
+      if(!gbDetailOk(d)){
+        if(!silent && box) box.innerHTML = "<div class='gb-info-none'>资料读取失败，检查网络后点「刷新」</div>";
         return;
       }
-      x.summary = String(d.summary || "").trim().slice(0, 1200);
-      x.info = packInfo(d.infobox);
-      x.volumes = Number(d.volumes) || null;
-      x.eps = Number(d.eps) || null;
+      gbApplyDetail(kind, x, d);
       save();
       paintInfo(kind, x, ov);
+      try{ paintHero(kind, x, ov); }catch(e){}
     });
+  }
+  function paintChips(el, arr, cls){
+    if(!el) return;
+    if(!arr || !arr.length){ el.innerHTML = "<span class='gb-edit-none'>—</span>"; return; }
+    el.innerHTML = arr.map(function(s){
+      return "<span class='gb-chip" + (cls ? " " + cls : "") + "'>" + esc(s) + "</span>";
+    }).join("");
+  }
+  
+  function paintRateBox(kind, x, ov){
+    var c = cap(kind);
+    var box = ov.querySelector("#gbERateBox" + c);
+    if(!box) return;
+    if(!x.bgmId){ box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var score = Number(x.bgmScore) || 0, cnt = Number(x.bgmScoreCount) || 0;
+    if(!(score > 0)){
+      box.innerHTML = "<div class='gb-rate-empty'>Bangumi 暂无评分</div>";
+      return;
+    }
+    var head = "<div class='gb-rate-head'><b>" + score.toFixed(1) + "</b><span>" +
+      (cnt > 0 ? cnt + " 人评分" : "Bangumi 评分") + "</span></div>";
+    var dist = (Array.isArray(x.bgmScoreDist) && x.bgmScoreDist.length === 10) ? x.bgmScoreDist : null;
+    if(!dist){ box.innerHTML = head; return; }
+    var max = Math.max.apply(null, dist) || 1;
+    var bars = "", axis = "";
+    for(var s = 10; s >= 1; s--){
+      var n = Number(dist[s - 1]) || 0;
+      var pct = n > 0 ? Math.max(6, Math.round(n / max * 100)) : 2;
+      bars += "<span class='gb-rate-col" + (n ? "" : " zero") + "' title='" + s + " 分 · " + n + " 人'><i style='height:" + pct + "%'></i></span>";
+      axis += "<span>" + s + "</span>";
+    }
+    box.innerHTML = head + "<div class='gb-rate-bars'>" + bars + "</div><div class='gb-rate-axis'>" + axis + "</div>";
+  }
+  function paintHero(kind, x, ov){
+    var c = cap(kind);
+    var img = ov.querySelector("#gbECoverImg" + c), no = ov.querySelector("#gbENoCover" + c);
+    var src = coverUrl(x.cover);
+    if(img){
+      img.onerror = function(){ img.style.display = "none"; if(no) no.style.display = ""; };
+      if(src){ img.src = src; img.style.display = ""; if(no) no.style.display = "none"; }
+      else { img.removeAttribute("src"); img.style.display = "none"; if(no) no.style.display = ""; }
+    }
+    var metaShow = (x.metaTags && x.metaTags.length) ? x.metaTags : (x.platform ? [x.platform] : []);
+    paintChips(ov.querySelector("#gbEMetaTags" + c), metaShow, "meta");
+    paintChips(ov.querySelector("#gbETags" + c), x.tags || [], "");
+    var yTxt = ov.querySelector("#gbEYearText" + c), yInp = ov.querySelector("#gbEYear" + c);
+    if(yInp && yTxt){
+      if(x.bgmId){
+        yInp.style.display = "none"; yInp.dataset.auto = "1";
+        yTxt.style.display = "";
+        yTxt.textContent = x.year ? (x.year + " 年") : "—";
+      }else{
+        yTxt.style.display = "none";
+        yInp.style.display = ""; yInp.dataset.auto = "";
+        if(document.activeElement !== yInp) yInp.value = x.year || "";
+      }
+    }
+    paintRateBox(kind, x, ov);
   }
   function edit(kind, id){
     var cfg = CFG[kind];
+    var c = cap(kind);
     var x = find(kind, id);
     if(!x) return;
-    var ovId = "gbEditOverlay" + cap(kind);
+    var ovId = "gbEditOverlay" + c;
     var ov = ensure(ovId,
-      "<div class='modal gb-edit-modal' style='width:680px;max-width:100%'>" +
+      "<div class='modal gb-edit-modal' style='width:760px;max-width:100%'>" +
         "<div class='modal-head'><h2>编辑" + cfg.label + "</h2></div>" +
         "<div class='modal-body gb-form'>" +
-          "<div class='gb-edit-grid'>" +
-            "<div class='full'><label>名称</label><input id='gbEName" + cap(kind) + "' type='text'></div>" +
-            "<div><label>状态</label><select id='gbEStatus" + cap(kind) + "'></select></div>" +
-            "<div><label>评分（1–10，留空为未评分）</label><input id='gbERating" + cap(kind) + "' type='number' min='1' max='10' step='1'></div>" +
-            "<div><label>" + cfg.platformLabel + "</label><input id='gbEPlatform" + cap(kind) + "' type='text'></div>" +
-            "<div><label>年份</label><input id='gbEYear" + cap(kind) + "' type='number' min='1900' max='2100' step='1'></div>" +
-            "<div class='full'><div class='gb-info-wrap'>" +
-              "<div class='gb-info-h'><span id='gbEInfoH" + cap(kind) + "'>Bangumi 资料</span>" +
-                "<button type='button' id='gbERefresh" + cap(kind) + "'>刷新</button></div>" +
-              "<div class='gb-info-kv' id='gbEInfo" + cap(kind) + "'></div>" +
-              "<button type='button' class='gb-info-more' id='gbEMore" + cap(kind) + "' hidden>展开全部</button>" +
-              "<div class='gb-info-sum' id='gbESum" + cap(kind) + "'></div>" +
-            "</div></div>" +
-            "<div class='full'><label>备注</label><textarea id='gbENote" + cap(kind) + "'></textarea></div>" +
+          "<div class='gb-edit-hero'>" +
+            "<div class='gb-edit-cover' id='gbECoverBox" + c + "'>" +
+              "<img id='gbECoverImg" + c + "' alt='' decoding='async' referrerpolicy='no-referrer'>" +
+              "<span id='gbENoCover" + c + "'>无封面</span>" +
+            "</div>" +
+            "<div class='gb-edit-fields'>" +
+              "<div class='full'><label>名称</label><input id='gbEName" + c + "' type='text'></div>" +
+              "<div class='gb-edit-two'>" +
+                "<div><label>状态</label><select id='gbEStatus" + c + "'></select></div>" +
+                "<div><label>评分（1–10）</label><input id='gbERating" + c + "' type='number' min='1' max='10' step='1' placeholder='留空为未评分'></div>" +
+              "</div>" +
+              "<div class='gb-edit-ro'><span class='k'>类型</span><span class='v gb-chips' id='gbEMetaTags" + c + "'></span></div>" +
+              "<div class='gb-edit-ro'><span class='k'>标签</span><span class='v gb-chips' id='gbETags" + c + "'></span></div>" +
+              "<div class='gb-edit-ro'><span class='k'>年份</span><span class='v' id='gbEYearText" + c + "'></span><input id='gbEYear" + c + "' type='number' min='1900' max='2100' step='1' style='display:none'></div>" +
+            "</div>" +
+            "<div class='gb-edit-rate' id='gbERateBox" + c + "'></div>" +
           "</div>" +
+          "<div class='gb-info-wrap'>" +
+            "<div class='gb-info-h'><span id='gbEInfoH" + c + "'>Bangumi 资料</span>" +
+              "<button type='button' id='gbERefresh" + c + "'>刷新</button></div>" +
+            "<div class='gb-info-kv' id='gbEInfo" + c + "'></div>" +
+            "<button type='button' class='gb-info-more' id='gbEMore" + c + "' hidden>展开全部</button>" +
+            "<div class='gb-info-sum' id='gbESum" + c + "'></div>" +
+          "</div>" +
+          "<div class='gb-note-wrap'><label>备注</label><textarea id='gbENote" + c + "'></textarea></div>" +
         "</div>" +
         "<div class='modal-foot' style='justify-content:space-between'>" +
-          "<button class='btn' id='gbEDel" + cap(kind) + "' style='color:var(--red, #e24b4a)'>移出" + cfg.label + "库</button>" +
+          "<button class='btn' id='gbEDel" + c + "' style='color:var(--red, #e24b4a)'>移出" + cfg.label + "库</button>" +
           "<span><button class='btn' " + closeAttr(ovId) + ">取消</button> " +
-          "<button class='btn primary' id='gbESave" + cap(kind) + "'>保存</button></span>" +
+          "<button class='btn primary' id='gbESave" + c + "'>保存</button></span>" +
         "</div>" +
       "</div>");
-    ov.querySelectorAll("[data-close]").forEach(function(b){ b.onclick = function(){ close(ovId); }; });
-    var g = function(s){ return ov.querySelector("#gbE" + s + cap(kind)); };
+    
+
+    var notifySeries = function(){
+      if(typeof window.rinGbSeriesRefresh === "function"){
+        try{ window.rinGbSeriesRefresh(kind, id); }catch(e){}
+      }
+    };
+    ov.__rinAfterClose = notifySeries;
+    if(!ov.__rinCloseWatch){
+      ov.__rinCloseWatch = true;
+      new MutationObserver(function(){
+        if(!ov.classList.contains("show") && typeof ov.__rinAfterClose === "function"){
+          try{ ov.__rinAfterClose(); }catch(e){}
+        }
+      }).observe(ov, { attributes: true, attributeFilter: ["class"] });
+    }
+    ov.querySelectorAll("[data-close]").forEach(function(b){ b.onclick = function(){ close(ovId); notifySeries(); }; });
+    var g = function(s){ return ov.querySelector("#gbE" + s + c); };
     g("Name").value = x.name || "";
     g("Status").innerHTML = cfg.statuses.map(function(s){
       return "<option value='" + esc(s) + "'" + (s === x.status ? " selected" : "") + ">" + esc(s) + "</option>";
     }).join("");
     g("Rating").value = x.rating || "";
-    g("Platform").value = x.platform || "";
-    g("Year").value = x.year || "";
     g("Note").value = x.note || "";
     paintInfo(kind, x, ov);
-    var rfr = ov.querySelector("#gbERefresh" + cap(kind));
+    paintHero(kind, x, ov);
+    var rfr = ov.querySelector("#gbERefresh" + c);
     if(rfr) rfr.onclick = function(){ loadInfo(kind, x, ov, true); };
     
-    if(x.bgmId && (!Array.isArray(x.info) || !x.info.length)) loadInfo(kind, x, ov, false);
+    if(x.bgmId){
+      if(!Array.isArray(x.info) || !x.info.length){
+        loadInfo(kind, x, ov, false);
+      }else if(!x.bgmMetaAt && (Date.now() - (Number(x.bgmMetaTryAt) || 0) > 60000)){
+        x.bgmMetaTryAt = Date.now();
+        loadInfo(kind, x, ov, false, true);
+      }
+    }
     g("Save").onclick = function(){
       x.name = String(g("Name").value || "").trim() || x.name;
       x.status = g("Status").value;
       var r = Number(g("Rating").value);
       x.rating = (r >= 1 && r <= 10) ? r : null;
-      x.platform = String(g("Platform").value || "").trim();
-      var y = Number(g("Year").value);
-      x.year = (y >= 1900 && y <= 2100) ? y : null;
+      var yInp = g("Year");
+      if(yInp && yInp.dataset.auto !== "1"){
+        var y = Number(yInp.value);
+        x.year = (y >= 1900 && y <= 2100) ? y : null;
+      }
       x.note = String(g("Note").value || "").trim();
       x.updatedAt = Date.now();
-      save(); close(ovId); render(kind); toast("已保存");
+      save(); close(ovId); render(kind); notifySeries(); toast("已保存");
     };
     g("Del").onclick = function(){
       state[kind] = list(kind).filter(function(o){ return String(o.id) !== String(id); });
-      save(); close(ovId); render(kind); toast("已移出" + cfg.label + "库");
+      save(); close(ovId); render(kind); notifySeries(); toast("已移出" + cfg.label + "库");
     };
     ov.classList.add("show");
   }
@@ -25477,15 +26725,25 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       var s = d.subject || {};
       var sid = Number(d.subject_id) || Number(s.id) || 0;
       if(!sid) return;
-      var tags = (Array.isArray(s.tags) ? s.tags : [])
-        .map(function(t){ return t && t.name ? String(t.name).trim() : String(t || "").trim(); })
-        .filter(function(t){ return !!t; }).slice(0, 8);
+      var usrRaw = gbCleanList(s.tags, 12);
+      var meta = gbCleanList(s.meta_tags, 12);
+      var usr = gbDropDup(usrRaw, meta);
+      var plat = platformOf(kind, meta.concat(usrRaw));
       var im = s.images || {};
+      var rt = (s.rating && typeof s.rating === "object") ? s.rating : null;
+      var rtPatch = {};
+      if(rt){
+        if(rt.score) rtPatch.bgmScore = Number(rt.score) || null;
+        if(rt.total) rtPatch.bgmScoreCount = Number(rt.total) || null;
+        var rdist = gbCleanDist(rt.count);
+        if(rdist) rtPatch.bgmScoreDist = rdist;
+      }
       var patch = {
         cover: httpsUrl(im.large || im.common || im.medium || ""),
         year: Number(String(s.date || "").slice(0, 4)) || null,
-        platform: platformOf(kind, tags),
-        tags: tags,
+        platform: plat,
+        metaTags: meta,
+        tags: usr,
         
 
         summary: String(s.summary || "").trim().slice(0, 1200),
@@ -25494,6 +26752,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
         eps: Number(s.eps) || null,
         status: statusFromBgm(kind, d.type)
       };
+      Object.keys(rtPatch).forEach(function(k){ patch[k] = rtPatch[k]; });
       var old = byBgm(kind, sid);
       if(!old){
         var rate = Number(d.rate) || 0;
@@ -25514,7 +26773,13 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
       ["cover","year","platform","status"].forEach(function(k){
         if(patch[k] && old[k] !== patch[k]){ old[k] = patch[k]; changed = true; }
       });
-      if(JSON.stringify(old.tags || []) !== JSON.stringify(tags)){ old.tags = tags; changed = true; }
+      if(meta.length || usrRaw.length){
+        if(JSON.stringify(old.metaTags || []) !== JSON.stringify(meta)){ old.metaTags = meta; changed = true; }
+        if(JSON.stringify(old.tags || []) !== JSON.stringify(usr)){ old.tags = usr; changed = true; }
+      }
+      Object.keys(rtPatch).forEach(function(k){
+        if(patch[k] != null && JSON.stringify(old[k]) !== JSON.stringify(patch[k])){ old[k] = patch[k]; changed = true; }
+      });
       var rate2 = Number(d.rate) || 0;
       if(!old.rating && rate2 >= 1 && rate2 <= 10){ old.rating = rate2; changed = true; }
       if(changed){ old.updatedAt = Date.now(); updated++; }
