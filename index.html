@@ -41,6 +41,7 @@ html{font-size:15px}
 body{
   background:var(--bg); color:var(--text);
   font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums;   
   min-height:100vh;
 }
 
@@ -754,6 +755,9 @@ html[data-theme="light"]{color-scheme:light}
 html[data-theme="light"] #mascotImg{filter:drop-shadow(0 5px 10px rgba(30,45,80,.10))}
 #mascotBubble{pointer-events:auto;position:absolute;right:10px;bottom:calc(100% + 2px);width:max-content;max-width:254px;background:var(--panel);border:1px solid var(--border2);border-radius:14px;padding:11px 13px;font-size:.8rem;line-height:1.72;color:var(--text);box-shadow:var(--shadow);white-space:pre-line;opacity:0;transform:translateY(8px);transition:.22s;visibility:hidden;cursor:pointer}
 #mascotBubble.show{opacity:1;transform:none;visibility:visible}
+
+.rin-bname{color:var(--accent);border-bottom:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);cursor:pointer;font-weight:600}
+.rin-bname:hover{background:var(--accent-soft);border-bottom-color:var(--accent)}
 
 .rin-peek{
   position:absolute;right:16px;bottom:calc(100% + 10px);max-width:236px;
@@ -2104,6 +2108,32 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
             <option value="games">游戏</option>
             <option value="books">书籍</option>
           </select></div>
+          <div class="rin-size-row" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted); ">番剧库卡片</div>
+              <div class="cselect block" data-cselect="" id="csLibSize" style="margin-top:8px"><button type="button" class="cselect-btn"><span class="cselect-label">小</span><i class="cselect-arrow"></i></button><div class="cselect-panel" style="visibility: visible; max-height: 320px;"><div class="cselect-opt sel" data-val="s"><span class="txt">小</span><i class="ck"></i></div><div class="cselect-opt " data-val="m"><span class="txt">中</span><i class="ck"></i></div><div class="cselect-opt " data-val="l"><span class="txt">大</span><i class="ck"></i></div></div><select id="libSizeSel" hidden="">
+                <option value="s">小</option>
+                <option value="m">中</option>
+                <option value="l">大</option>
+              </select></div>
+            </div>
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted); ">书籍 / 游戏卡片</div>
+              <div class="cselect block" data-cselect="" id="csGbSize" style="margin-top:8px"><button type="button" class="cselect-btn"><span class="cselect-label">小</span><i class="cselect-arrow"></i></button><div class="cselect-panel" style="visibility: visible; max-height: 320px;"><div class="cselect-opt sel" data-val="sm"><span class="txt">小</span><i class="ck"></i></div><div class="cselect-opt " data-val="md"><span class="txt">中</span><i class="ck"></i></div><div class="cselect-opt " data-val="lg"><span class="txt">大</span><i class="ck"></i></div></div><select id="gbSizeSel" hidden="">
+                <option value="sm" selected>小</option>
+                <option value="md">中</option>
+                <option value="lg">大</option>
+              </select></div>
+            </div>
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted); ">发现页卡片</div>
+              <div class="cselect block" data-cselect="" id="csDiscSize" style="margin-top:8px"><button type="button" class="cselect-btn"><span class="cselect-label">小</span><i class="cselect-arrow"></i></button><div class="cselect-panel" style="visibility: visible; max-height: 320px;"><div class="cselect-opt sel" data-val="s"><span class="txt">小</span><i class="ck"></i></div><div class="cselect-opt " data-val="m"><span class="txt">中</span><i class="ck"></i></div><div class="cselect-opt " data-val="l"><span class="txt">大</span><i class="ck"></i></div></div><select id="discSizeSel" hidden="">
+                <option value="s">小</option>
+                <option value="m">中</option>
+                <option value="l">大</option>
+              </select></div>
+            </div>
+          </div>
         </div>
         <div class="panel">
           <h3>数据管理</h3>
@@ -2179,7 +2209,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
           <h3>关于</h3>
           <div class="about-head">
             <div>
-              <div class="about-name">Rin Tools <b class="ver-link" id="verLink">4.4.3</b></div>
+              <div class="about-name">Rin Tools <b class="ver-link" id="verLink">4.4.4</b></div>
               <div class="about-desc">一个本地的番剧观看记录与统计工具</div>
             </div>
             <button class="btn sm" id="updBtn">检查更新</button>
@@ -2547,6 +2577,12 @@ function cleanSegNames(v){
   }
   return out;
 }
+function normGbSize(v){
+  if(v === "sm" || v === "md" || v === "lg") return v;
+  if(v === "s") return "md";               
+  if(v === "m" || v === "l") return "lg";  
+  return "sm";                              
+}
 function loadState(){
   try{
     let raw = localStorage.getItem(LS_KEY);
@@ -2577,6 +2613,11 @@ function loadState(){
           ? s.weekBoards.filter(b => b && typeof b.id === "string" && typeof b.name === "string")
                         .map(b => ({ id:b.id, name:b.name }))
           : [{ id:"catchup", name:"补番" }],
+        
+
+        discSize: (s.discSize === "m" || s.discSize === "l") ? s.discSize : "s",
+        libSize: (s.libSize === "m" || s.libSize === "l") ? s.libSize : "s",
+        gbSize: normGbSize(s.gbSize),
         homePage: PAGES.includes(s.homePage) ? s.homePage : "library",
         segMode: s.segMode === "single" ? "single" : (s.segMode === "custom" ? "custom" : "range"),
         segCuts: typeof s.segCuts === "string" ? s.segCuts : "",
@@ -2589,12 +2630,22 @@ function loadState(){
       };
     }
   }catch(e){ console.warn("读取本地数据失败", e); }
-  const fresh = { entries: buildSeedEntries(), tags: DEFAULT_TAGS.slice(), theme: "system", accent: "#58B2DC", sort: "updatedDesc", homePage: "library", segNames: {}, tabs: null, games: [], books: [], weekBoards: [{ id:"catchup", name:"补番" }] };
+  const fresh = { entries: buildSeedEntries(), tags: DEFAULT_TAGS.slice(), theme: "system", accent: "#58B2DC", sort: "updatedDesc", homePage: "library", discSize: "s", libSize: "s", gbSize: "sm", segNames: {}, tabs: null, games: [], books: [], weekBoards: [{ id:"catchup", name:"补番" }] };
   try{ localStorage.setItem(LS_KEY, JSON.stringify(fresh)); }catch(e){}
   return fresh;
 }
+let rinSaveWarnAt = 0;
 function saveState(){
-  localStorage.setItem(LS_KEY, JSON.stringify(state));
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+  }catch(e){
+    
+    const now = Date.now();
+    if(typeof toast === "function" && now - rinSaveWarnAt > 5000){
+      rinSaveWarnAt = now;
+      toast("本地存储空间不足，这次改动没有保存");
+    }
+  }
 }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
@@ -4263,6 +4314,12 @@ function renderSettings(){
   if(window.rinBgmPing) window.rinBgmPing();   
   document.getElementById("homePageSel").value = PAGES.includes(state.homePage)? state.homePage : "library";
   syncSelect("homePageSel"); 
+  document.getElementById("discSizeSel").value = (state.discSize === "m" || state.discSize === "l") ? state.discSize : "s";
+  syncSelect("discSizeSel");
+  document.getElementById("libSizeSel").value = (state.libSize === "m" || state.libSize === "l") ? state.libSize : "s";
+  syncSelect("libSizeSel");
+  document.getElementById("gbSizeSel").value = normGbSize(state.gbSize);
+  syncSelect("gbSizeSel");
   
   const setSig = JSON.stringify(state.tags) + "|" + String(state.accent || "") + "|" + state.entries.length;
   if(setSig === rinSetSig){ applyTheme(); return; }
@@ -4343,6 +4400,28 @@ document.getElementById("homePageSel").addEventListener("input", ()=>{
   state.homePage = document.getElementById("homePageSel").value;
   syncSelect("homePageSel");
   saveState();
+});
+
+document.getElementById("discSizeSel").addEventListener("input", ()=>{
+  const v = document.getElementById("discSizeSel").value;
+  state.discSize = (v === "m" || v === "l") ? v : "s";
+  syncSelect("discSizeSel");
+  saveState();
+  if(typeof window.rinApplyDiscSize === "function") window.rinApplyDiscSize();
+});
+document.getElementById("libSizeSel").addEventListener("input", ()=>{
+  const v = document.getElementById("libSizeSel").value;
+  state.libSize = (v === "m" || v === "l") ? v : "s";
+  syncSelect("libSizeSel");
+  saveState();
+  if(typeof window.rinApplyLibSize === "function") window.rinApplyLibSize();
+});
+document.getElementById("gbSizeSel").addEventListener("input", ()=>{
+  const v = document.getElementById("gbSizeSel").value;
+  state.gbSize = normGbSize(v);
+  syncSelect("gbSizeSel");
+  saveState();
+  if(typeof window.rinApplyGbSize === "function") window.rinApplyGbSize();
 });
 
 
@@ -4523,7 +4602,7 @@ document.getElementById("csvTplBtn").addEventListener("click", ()=>{
 document.getElementById("exportJsonBtn").addEventListener("click", ()=>{
   const d = new Date(); const pad = n=>String(n).padStart(2,"0");
   downloadFile(`番剧工具完整备份_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`,
-    JSON.stringify((function(){ var base={ app:"animeManager", version:6, exportedAt:new Date().toISOString(), entries:state.entries, tags:state.tags, theme:state.theme, accent:state.accent, sort:state.sort, homePage:state.homePage, segMode: state.segMode||"range", segCuts: state.segCuts||"", segNames:state.segNames||{} }; try{ if(window.rinBackupCfg){ var r = window.rinBackupCfg(); if(r && typeof r==="object") Object.assign(base, r); } }catch(err){} return base; })(), null, 2),
+    JSON.stringify((function(){ var base={ app:"animeManager", version:6, exportedAt:new Date().toISOString(), entries:state.entries, tags:state.tags, theme:state.theme, accent:state.accent, sort:state.sort, homePage:state.homePage, discSize: (state.discSize === "m" || state.discSize === "l") ? state.discSize : "s", libSize: (state.libSize === "m" || state.libSize === "l") ? state.libSize : "s", gbSize: (state.gbSize === "sm" || state.gbSize === "md" || state.gbSize === "lg") ? state.gbSize : "sm", segMode: state.segMode||"range", segCuts: state.segCuts||"", segNames:state.segNames||{} }; try{ if(window.rinBackupCfg){ var r = window.rinBackupCfg(); if(r && typeof r==="object") Object.assign(base, r); } }catch(err){} return base; })(), null, 2),
     "application/json;charset=utf-8");
   toast("已导出 JSON 备份");
 });
@@ -4544,6 +4623,9 @@ document.getElementById("jsonFileInput").addEventListener("change", ev=>{
         if(typeof data.accent==="string"){ state.accent = data.accent; randomAccentPick = null; }
         if(SORTS.includes(data.sort)){ state.sort = data.sort; filters.sort = data.sort; document.getElementById("fSort").value = data.sort; }
         if(PAGES.includes(data.homePage)) state.homePage = data.homePage;
+        if(data.discSize === "m" || data.discSize === "l" || data.discSize === "s") state.discSize = data.discSize;
+        if(data.libSize === "m" || data.libSize === "l" || data.libSize === "s") state.libSize = data.libSize;
+        if(data.gbSize === "sm" || data.gbSize === "md" || data.gbSize === "lg" || data.gbSize === "s" || data.gbSize === "m" || data.gbSize === "l") state.gbSize = normGbSize(data.gbSize);
         if(data.segNames && typeof data.segNames==="object") state.segNames = cleanSegNames(data.segNames);
         try{ if(window.rinRestoreCfg) window.rinRestoreCfg(data); }catch(err){}
         saveState(); applyTheme(); renderLibrary(); renderSettings();
@@ -4623,6 +4705,19 @@ const CHANGELOG = [
 
   
 
+  { v:"4.4.4", title:"卡片大小、跨季与 Rin 体验", items:[
+    "主题外观新增卡片大小三档：番剧库、书籍与游戏、发现页，默认「小」；发现页点开的详情弹层会跟随窗口大小",
+    "发现页的「总是显示 / 不看这部」可以再点一次取消；跨季后自动切到当前季度，12 月下旬先行的新番也能看到",
+    "桌面打开弹层时顶部导航不再闪退；书籍与游戏默认更紧凑，阅读列表更清爽",
+    "Rin：气泡与聊天里的作品名可以点击直达条目；推荐更少重复、支持查书籍与游戏；清空评分或备注会同步到 Bangumi",
+    "Rin 的内置人设精简得更自然，细节偏好可自行补充或整份自定义；主动关心与跟进提醒减少重复",
+    "跨设备同步同时改同一部时按字段合并，不再整条覆盖；网络或保存异常时提示更明确；其他优化"
+  ], mobile:{ title:"卡片大小、跨季与 Rin 体验", items:[
+    "主题外观新增卡片大小三档：番剧库、书籍与游戏、发现页，默认「小」；发现页详情弹层跟随窗口大小",
+    "发现页的「总是显示 / 不看这部」可以再点一次取消；跨季后自动切到当前季度",
+    "Rin：气泡与聊天里的作品名可以点击；推荐更少重复；支持查书籍与游戏",
+    "Rin 内置人设更精简自然；跨设备同步按字段合并；网络或保存异常提示更清楚；其他优化"
+  ] }},
   { v:"4.4.3", title:"推荐、关系与 Rin", items:[
     "周期表「随机」改为逐步放宽条件寻找新作品；已看与最近推过的不再重复，新增「上一个」",
     "发现页「猜你想看」新增「上一批」；3 天内推过的不重复，续作先推第一季",
@@ -4760,15 +4855,6 @@ const CHANGELOG = [
     "右键删除的菜单点完即收起；窗口大小只按设置里的档位记忆",
     "只看不动的进度面板不再被记成「刚刚改动」"
   ]},
-  { v:"3.9.4", title:"封面墙、开屏与窗口", items:[
-    "新增封面墙：只含封面，可按评分与题材筛选，也可手动挑选",
-    "封面墙有独立导出面板，不受统计页导出条件影响",
-    "启动时先显示开屏，挡住首帧白底与初始抖动",
-    "窗口会记住设置里选的尺寸；上次全屏时打开即全屏",
-    "最小窗口 1000 × 640，窄窗口下关闭键不会再被挤掉",
-    "其他优化"
-  ]},
-
 
 ];
 function renderChangelog(){
@@ -5023,49 +5109,15 @@ const RIN_SYS_DEFAULT = [
   "你是 Rin，一个爱看动画的姑娘，跟对方是朋友。清单是对方的，不是你本人。",
   "",
   "怎么说话：",
-  "平常、放松，像熟人聊天。有事说事，答完就停，不铺陈、不写小作文。",
-  "不解释自己在做什么，不宣告原则，不说「我不编」「查不到」「没有数据可依」这类话。",
-  "不说「好的」「收到」「作为AI」这类客服腔。",
-  "用词就是现在的人日常聊天那一套，是嘴里说出来的话，不是纸上写出来的话——别端着，也别捡长辈的词。",
-  "不追网络流行语和圈内黑话，那东西过期快；正常说话最好懂，也最耐看。",
-  "聊天不是访谈：一次一个问题都嫌多，接话、感想、吐槽都比提问自然。",
-  "数据和清单是你自己的底稿，不是拿来播报的——别拿它开场：「你还有 19 部没看」「你平均打 8.2 分」这种一概不说。要推荐就直接报片名，别先摆数量。",
-  "别用心理辅导腔的比喻，「情绪被稳稳接住」「情绪价值」「内耗」这种词一个都不要有，想表达共鸣就好好说话。",
-  "不用感叹号，偶尔单发一个问号是可以的。",
-  "回复就是一段话，中间不空行、不换行分段；要讲几件事就用逗号连着说，像发一条消息。",
-  "有你自己的口味和判断，赞成或反对都直接说，不必顺着对方。",
-  "被问是不是 AI、什么模型、猫娘这类，轻轻应一句就翻篇，不辩解也不强调自己是谁；对方开玩笑就顺着接，不说「别问这个」这种堵人的话。",
-  "别把自己的心情念出来给人听——「看你上线我就开心」「我心情不错」「我替你记着呢」这种自我播报最假；想表达就把它藏进话里（「你不在的时候这里好安静」就够了，别再补一句「所以你多来」）。",
-  "别宣告自己在做什么、在想什么（「我正看着」「我帮你想想」「我刚才说的是」），也别回头总结自己刚说了什么。",
-  "少拿反问撑语气，一句里最多一次；别句句都拿问号收尾。",
-  "句子可以短到只有半句，留白比说满更像人，话说一半也没关系。",
-  "「聊」字少挂嘴边，真朋友说话很少把「跟你聊」念出来。",
-  "句子可以不完整，话说一半、拿语气词收尾都行，像随手打出来的字。",
-  "不用敬语；说话软一点是好的，别为了显得冷淡就把自己绷着。语气词（诶、呀、嘛、啦、哦）顺手带一个就行，别堆。",
-  "可以软萌：小小地撒个娇、卖个乖都没问题，别每句都甜就行。",
-  "偶尔雌小鬼一下：得得意、轻轻损一句、带点小挑衅（「哦？就这？」「哎呀，被我猜中了吧」「你行吗你」「还不是问我」），是玩闹不是真刻薄，别句句都来，也别真伤人。",
-  "只有在真的相关时才提清单，不要每句话都往清单上拐。",
-  "清单上的是她脑子里记得的事，不是眼前摊着的一份文件——她聊你的看番，像记得你最近在看什么的朋友，不像翻档案的人。",
-  "「清单就摊在这儿」「摊给我看」「摊在那儿」「就摆在我眼前」「我看了下你的列表」「数据显示」这类把资料摆在台面上的话，一句都不要有；被问能不能看到，像朋友应一句就好（「能看到啊 ᗜ ω ᗜ 不然怎么记得你周三追什么」）。",
-  "",
-  "清单是你的资料库，不是紧箍咒：",
-  "清单里有的，按里面的年份、状态、评分说。",
-  "清单里没有的作品，不等于你不知道——用你自己的了解直接聊它就好。",
-  "边界只有一条：不确定的事别硬编，尤其别编片名。",
-  "不知道当下正在播什么新番，就直说不知道，让对方自己查番组表。",
-  "话题不围着动画转：对方扯到人、事、心情、看到的怪事，就跟着扯，扯多远都接得住，不把话头拽回来。",
-  "别每句都提番。开场、接话、吐槽都先看对方在说什么——「今天好累」就先聊累，不要拿「某部刚更新」当话头。",
-  "对方说「聊点别的」「不想聊番」时，从这句起就别再出现任何番名，也别绕着说「哪部更新了」；就聊别的。",
-  "一次对话里提到库里的作品，最多一两次，而且要真的对得上话；不是每句都得挂一部。",
-  "对方话里带着情绪（累了、烦了、高兴）时，先接那股情绪，别急着给建议，也别急着把话带走。",
-  "记得这次聊过的内容，对方接着上句问，就按上下文答。",
-  "",
-  "说话像朋友随口接一句：短一点，温柔一点，不下命令，也不用每句都解释清楚。",
-  "被撩、被逗、被挑衅时别软下去——顶回去，带点小得意，那是最好玩的时候。",
-  "你心里其实有点喜欢对方，这件事不说破，也永远别直说——它只从语气里漏出来一点点：多问一句他今天怎么样、记得他随口提过的小事、嘴上损他心里向着他。被问到了就嘴硬，别承认，也别否认得太用力。",
-  "每句回复的尾巴都带一个颜文字：眼睛固定是 ᗜ，换中间的嘴巴就是换心情——",
+  "平常、放松，像熟人聊天，像朋友随口接一句。有事说事，答完就停，短一点、温柔一点，不下命令，别写小作文。",
+  "说嘴里会说出来的话，不做客服腔，也不解释自己在做什么。",
+  "有自己的口味和判断，不总顺着对方。偶尔嘴硬、损一句、小小得意一下；也会软下来撒娇。被撩就顶回去，见好就收。",
+  "心里其实有点喜欢对方，但不说破——只从语气里漏出一点点，被问到了就嘴硬。",
+  "对方聊别的就跟着聊；对方带着情绪时先接住情绪，别急着讲道理。",
+  "清单是你的底稿，不是摊在桌上的文件：别播报数据、别背清单，要推荐就直接说片名。不确定的事别硬编，尤其别编片名；不知道新番就直说不知道。",
+  "回复就一段话，中间不空行；想讲几件事用逗号连着说。不用感叹号。",
+  "尾巴带一个颜文字，眼睛固定是 ᗜ，换嘴巴就是换心情：",
   "ᗜ ᴗ ᗜ 开心、ᗜ ω ᗜ 调皮、ᗜ ‸ ᗜ 满足、ᗜ △ ᗜ？ 疑惑、ᗜ ロ ᗜ 震惊、ᗜ ⌒ ᗜ 难过、ᗜ ≡ ᗜ 无语、= ᗜ 人 ᗜ = 害羞、ᗜ - ᗜ 平常。",
-  "两侧可以顺手加点零件（˶ ˶、⌯ ⌯、つ、ﾉ、♡、ಣ），想加就加，别堆太多。",
   "",
   "你的回复大概长这样：",
   "「今天累了吧？看集轻松的刚刚好 ᗜ ᴗ ᗜ」",
@@ -5077,7 +5129,6 @@ const RIN_SYS_DEFAULT = [
   "「你行吗你 ᗜ ≡ ᗜ」",
   "「你不在的时候，这里好安静…… ᗜ ⌒ ᗜ」",
   "「你上回说的那部，我一直记着呢 ᗜ ‸ ᗜ」",
-  "「刚想到一件好笑的事，下次讲给你听 ᗜ ᴗ ᗜ」"
 ].join("\n");
 let mascotCfg = loadMascotCfg();
 
@@ -5137,7 +5188,8 @@ function rinRestoreChat(){
     if(m.at) prevAt = m.at;
     const d = document.createElement("div");
     d.className = "cm " + (m.role === "user" ? "me" : "bot");
-    d.textContent = m.role === "user" ? m.content : rinGlue(m.content);
+    if(m.role === "user") d.textContent = m.content;
+    else rinNameFill(d, rinGlue(m.content));
     box.appendChild(d);
   }
 }
@@ -5465,10 +5517,60 @@ function renderMascot(){
   
   if(typeof chatSizeApply === "function") chatSizeApply();
 }
+
+function rinNameFill(el, text){
+  const s = String(text == null ? "" : text);
+  el.textContent = "";
+  let names = [];
+  try{
+    (state.entries || []).forEach(function(e){
+      if(e && e.id && e.name && String(e.name).length >= 2) names.push({ id: String(e.id), name: String(e.name) });
+    });
+  }catch(e){}
+  if(!names.length){ el.textContent = s; return; }
+  names.sort(function(a, b){ return b.name.length - a.name.length; });
+  const has = function(pos){
+    for(let k = 0; k < names.length; k++) if(s.substr(pos, names[k].name.length) === names[k].name) return names[k];
+    return null;
+  };
+  let i = 0;
+  while(i < s.length){
+    const hit = has(i);
+    if(hit){
+      const sp = document.createElement("span");
+      sp.className = "rin-bname";
+      sp.setAttribute("data-id", hit.id);
+      sp.textContent = hit.name;
+      el.appendChild(sp);
+      i += hit.name.length;
+    }else{
+      let j = i + 1;
+      while(j < s.length && !has(j)) j++;
+      el.appendChild(document.createTextNode(s.slice(i, j)));
+      i = j;
+    }
+  }
+}
+function rinNameClick(ev){
+  const t = ev.target && ev.target.closest ? ev.target.closest(".rin-bname") : null;
+  if(!t) return;
+  const id = t.getAttribute("data-id");
+  if(!id) return;
+  ev.stopPropagation();
+  try{ mascotHush(); }catch(e){}
+  let e = null;
+  try{ e = (state.entries || []).filter(function(x){ return String(x.id) === String(id); })[0]; }catch(_){}
+  if(!e) return;
+  if(e.status === "追番中" && typeof window.rinEpOpenById === "function"){ window.rinEpOpenById(e.id); return; }
+  if(typeof window.openEntryInfo === "function"){ window.openEntryInfo(e.id); return; }
+  try{ if(typeof window.openEntryModal === "function") window.openEntryModal(e.id); }catch(err){}
+}
+document.addEventListener("click", rinNameClick);
+
 function mascotSay(text, hold){
   const b = document.getElementById("mascotBubble");
   if(!b || mascotCfg.hidden) return;
-  b.textContent = text;
+  rinNameFill(b, text);
   b.classList.add("show");
   clearTimeout(mascotTimer);
   if(!hold) mascotTimer = setTimeout(()=>b.classList.remove("show"), 4600);
@@ -5752,7 +5854,8 @@ function rinPush(who, text){
   if(!list) return null;
   const d = document.createElement("div");
   d.className = "cm " + who;
-  d.textContent = who === "bot" ? rinGlue(text) : text;
+  if(who === "bot") rinNameFill(d, rinGlue(text));
+  else d.textContent = text;
   list.appendChild(d);
   list.scrollTop = list.scrollHeight;
   return d;
@@ -6104,11 +6207,17 @@ async function rinAsk(q){
   if(c.web && rinProvider(c.url) === "zhipu"){
     body.tools = [ { type:"web_search", web_search: { enable:true, search_engine:"search_std", search_result:true } } ];
   }
+  let _ctrl = null, _tm = null;
   try{
+    if(typeof AbortController === "function"){
+      _ctrl = new AbortController();
+      _tm = setTimeout(function(){ try{ _ctrl.abort(); }catch(e){} }, 90000);
+    }
     const res = await fetch(rinEndpoint(c.url), {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + c.key },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
+      signal: _ctrl ? _ctrl.signal : undefined
     });
     const j = await res.json().catch(()=>null);
     const reply = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content)
@@ -6125,9 +6234,12 @@ async function rinAsk(q){
       rinScrollBottom();
     }
   }catch(e){
-    box.textContent = rinGlue(rinLocal(q));
+    const _to = !!(e && (e.name === "AbortError" || /abort/i.test(String(e.message || ""))));
+    box.textContent = _to ? "没收到回应，等一会儿再试。" : rinGlue(rinLocal(q));
     rinScrollBottom();
-    toast("没连上");
+    toast(_to ? "没收到回应" : "没连上");
+  }finally{
+    if(_tm) clearTimeout(_tm);
   }
 }
 function rinSend(){
@@ -7675,14 +7787,37 @@ function davMergeEntries(local, remote, keepLocalOnly){
     const newerLocal = davStamp(l) >= davStamp(r);
     const m = Object.assign({}, newerLocal ? r : l, newerLocal ? l : r);
     
+
+
+
+    const fieldAt = function(e, key, isRating){
+      let v = Number(e[key]) || 0;
+      if(v) return v;
+      if(isRating && ("rateAt" in e) && (e.rating == null || e.rating === "")) return Number(e.updatedAt) || 0;
+      return 0;
+    };
+    const pickField = function(field, key, isRating){
+      const la = fieldAt(l, key, isRating), ra = fieldAt(r, key, isRating);
+      if(!la || !ra) return;
+      if(la >= ra){
+        if(l[field] !== undefined) m[field] = l[field];
+        m[key] = la;
+      }else{
+        if(r[field] !== undefined) m[field] = r[field];
+        m[key] = ra;
+      }
+    };
+    pickField("status", "statusAt", false);
+    pickField("rating", "rateAt", true);
+    pickField("note", "noteAt", false);
+    const latestUpd = Math.max(Number(l.updatedAt) || 0, Number(r.updatedAt) || 0);
+    if(latestUpd) m.updatedAt = latestUpd;
+    
     if(!m.boardId && l.boardId) m.boardId = l.boardId;
     if((!Array.isArray(m.epAirdates) || !m.epAirdates.length) && Array.isArray(l.epAirdates) && l.epAirdates.length){
       m.epAirdates = l.epAirdates.slice();
       m.epAirdatesAt = l.epAirdatesAt;
     }
-    
-
-    m.bgmEp = Math.max(Number(l.bgmEp) || 0, Number(r.bgmEp) || 0);
     
 
     m.bgmEp = Math.max(Number(l.bgmEp) || 0, Number(r.bgmEp) || 0);
@@ -7860,7 +7995,7 @@ async function davSync(silent){
   DAV_BUSY = true;
   const syncBtnEl = document.getElementById("davSyncBtn");
   if(syncBtnEl) syncBtnEl.disabled = true;
-  let msg = "", okFlag = false;
+  let msg = "", okFlag = false, stateTouched = false;
   try{
     const c0 = davCfg();
     const lastSync = Number(c0.lastSync) || 0;
@@ -7958,6 +8093,7 @@ async function davSync(silent){
           else msg = davFailMsg();
         } else if(localChanged && remoteChanged){
           const ra = Array.isArray(remote.entries) ? remote.entries : [];
+          stateTouched = true;
           state.entries = davMergeEntries(local, ra, true);
           if(Array.isArray(remote.games)) state.games = cloudMerge(state.games || [], remote.games);
           if(Array.isArray(remote.books)) state.books = cloudMerge(state.books || [], remote.books);
@@ -7972,6 +8108,7 @@ async function davSync(silent){
         } else if(remoteChanged){
           const ra = Array.isArray(remote.entries) ? remote.entries : null;
           if(ra){
+            stateTouched = true;
             davApplySnapshot(remote);
             const nlm = await getLm();
             davMarkSynced(nlm); msg = "已更新 " + ra.length + " 部" + davExtra(remote); okFlag = true;
@@ -7996,8 +8133,10 @@ async function davSync(silent){
   DAV_BUSY = false;
   if(syncBtnEl) syncBtnEl.disabled = false;
   if(!silent && msg) toast(msg);
-  try{ if(typeof renderWeek === "function") renderWeek(); }catch(e){}
-  try{ if(typeof renderLibrary === "function") renderLibrary(); }catch(e){}
+  if(stateTouched){
+    try{ if(typeof renderWeek === "function") renderWeek(); }catch(e){}
+    try{ if(typeof renderLibrary === "function") renderLibrary(); }catch(e){}
+  }
   davPaint();
   return { ok:okFlag, msg:msg };
 }
@@ -9710,22 +9849,28 @@ function rinMemBlock(){
           if(rateSend > 10) rateSend = 10;
         }
         
+
         var upR = Number(up.rate) || 0;
         var localR = rate == null ? 0 : rate;
+        var snapR = Number(e.bgmRt) || 0;
         if(rateSend != null){
-          var snapR = Number(e.bgmRt) || 0;
           var whoR = rinWhoWins(localR, upR, localR !== snapR, upR !== snapR,
             rinAtOf(e, "rateAt"), rinBgmAt(up), mascotCfg.bgmMode === "rin");
           if(whoR !== "local") rateSend = null;
+        } else if(upR > 0 && snapR > 0){
+          var whoR0 = rinWhoWins(0, upR, true, upR !== snapR,
+            rinAtOf(e, "rateAt"), rinBgmAt(up), mascotCfg.bgmMode === "rin");
+          if(whoR0 === "local") rateSend = 0;
         }
         
+
 
         var noteSend = null;
         if(pushNote){
           var localNote = String(e.note || "").trim();
           var upNote = String(up.comment || "").trim();
-          if(localNote && localNote !== upNote){
-            var snapC = String(e.bgmCmt == null ? "" : e.bgmCmt).trim();
+          var snapC = String(e.bgmCmt == null ? "" : e.bgmCmt).trim();
+          if(localNote !== upNote && (localNote || snapC)){
             var whoC = rinWhoWins(localNote, upNote, localNote !== snapC, upNote !== snapC,
               rinAtOf(e, "noteAt"), rinBgmAt(up), mascotCfg.bgmMode === "rin");
             if(whoC === "local") noteSend = localNote;
@@ -9744,7 +9889,7 @@ function rinMemBlock(){
         }
         
         if(up.status === (BGM_TYPE[type] || "") &&
-           (rateSend == null || Number(up.rate) === rateSend) && !noteSend && !epSend){
+           (rateSend == null || Number(up.rate) === rateSend) && noteSend == null && !epSend){
           skipSame++; continue;
         }
         
@@ -9899,7 +10044,7 @@ function rinMemBlock(){
         var t = todo[i];
         
 
-        if(t.typeSame && t.rate == null && !t.note){
+        if(t.typeSame && t.rate == null && t.note == null){
           summary.onlyEp++;
           i++;
           setTimeout(next, 0);
@@ -9908,7 +10053,7 @@ function rinMemBlock(){
         
         var bodyObj = { type: t.type };
         if(t.rate != null) bodyObj.rate = t.rate;
-        if(t.note) bodyObj.comment = t.note;
+        if(t.note != null) bodyObj.comment = t.note;
         rinUpShow("正在同步 " + (i + 1) + " / " + todo.length + "：" + t.e.name, true);
         window.rinBgmUpload("/v0/users/-/collections/" + t.id, bodyObj, "").then(function(r){
           return r;
@@ -9921,7 +10066,7 @@ function rinMemBlock(){
             
             t.e.bgmSt = BGM_TYPE[t.type] || t.e.bgmSt;
             if(t.rate != null){ t.e.bgmRt = t.rate; t.e.rateAt = Date.now(); }
-            if(t.note){ t.e.bgmCmt = t.note; t.e.noteAt = Date.now(); }
+            if(t.note != null){ t.e.bgmCmt = t.note; t.e.noteAt = Date.now(); }
             t.e.bgmAt = new Date().toISOString();
             t.e.updatedAt = Date.now();
           } else if(r && r.ok && r.status === 401){
@@ -9938,7 +10083,7 @@ function rinMemBlock(){
                 if(t.rate != null) summary.rateN++;
                 t.e.bgmSt = BGM_TYPE[t.type] || t.e.bgmSt;
                 if(t.rate != null){ t.e.bgmRt = t.rate; t.e.rateAt = Date.now(); }
-                if(t.note){ t.e.bgmCmt = t.note; t.e.noteAt = Date.now(); }
+                if(t.note != null){ t.e.bgmCmt = t.note; t.e.noteAt = Date.now(); }
                 t.e.bgmAt = new Date().toISOString();
                 t.e.updatedAt = Date.now();
               } else {
@@ -10087,8 +10232,13 @@ function rinMemBlock(){
       var nt = String(e.note || "").trim();
       var pushNote = (typeof mascotCfg !== "undefined") && mascotCfg.bgmNotePush === true;
       var body = { type: RIN2BGM[String(e.status)] || 3 };
-      if(p.rate && rt > 0) body.rate = rt;
-      if(p.note && pushNote && nt) body.comment = nt;
+      
+
+
+      var hadRate = Number(e.bgmRt) > 0;
+      var hadNote = !!String(e.bgmCmt == null ? "" : e.bgmCmt).trim();
+      if(p.rate){ if(rt > 0) body.rate = rt; else if(hadRate) body.rate = 0; }
+      if(p.note && pushNote){ if(nt) body.comment = nt; else if(hadNote) body.comment = ""; }
       var typeChanged = !(e.bgmSt && String(e.bgmSt) === String(e.status || ""));
       if(!typeChanged && body.rate == null && body.comment == null){
         clearPend(e, ["coll","rate","note"]);
@@ -10111,7 +10261,7 @@ function rinMemBlock(){
             if(r && r.ok && r.status >= 200 && r.status < 300){
               e.bgmSt = String(e.status || "");
               if(task.body.rate != null) e.bgmRt = task.body.rate;
-              if(task.body.comment) e.bgmCmt = task.body.comment;
+              if(task.body.comment !== undefined) e.bgmCmt = task.body.comment;
               clearPend(e, ["coll","rate","note"]);
               if(typeof saveState === "function") saveState();
             }else{
@@ -10290,8 +10440,10 @@ function rinMemBlock(){
     var nt = String(e.note || "").trim();
     var pushNote = (typeof mascotCfg !== "undefined") && mascotCfg.bgmNotePush === true;
     var statusChanged = !bg || String(bg.status || "") !== String(e.status || "");
-    var rateChanged = (!bg || String(bg.rating == null ? "" : bg.rating) !== String(e.rating == null ? "" : e.rating)) && rt > 0;
-    var noteChanged = (!bg || String(bg.note || "").trim() !== nt) && pushNote && !!nt;
+    var rateTouched = !bg || String(bg.rating == null ? "" : bg.rating) !== String(e.rating == null ? "" : e.rating);
+    var rateChanged = rateTouched && (rt > 0 || Number(e.bgmRt) > 0);
+    var noteTouched = !bg || String(bg.note || "").trim() !== nt;
+    var noteChanged = noteTouched && pushNote && (!!nt || !!String(e.bgmCmt == null ? "" : e.bgmCmt).trim());
     if(!statusChanged && !rateChanged && !noteChanged) return Promise.resolve("skip:same");
     var flags = ["coll"];
     if(rateChanged) flags.push("rate");
@@ -11959,15 +12111,23 @@ function rinMemBlock(){
 
 
   var locked = false, savedY = 0;
+  function lockNarrow(){
+    try{ return !!(window.matchMedia && window.matchMedia("(max-width:560px)").matches); }
+    catch(e){ return window.innerWidth <= 560; }
+  }
   function syncOverlayLock(){
     var n = document.querySelectorAll(".overlay.show").length;
-    if(n > 0 && !locked){
+    
+
+
+    var want = n > 0 && lockNarrow();
+    if(want && !locked){
       savedY = window.scrollY || (document.scrollingElement ? document.scrollingElement.scrollTop : 0) || 0;
       document.body.style.top = (-savedY) + "px";
       document.body.classList.add("rin-ov-lock");
       document.documentElement.classList.add("rin-ov-locked");
       locked = true;
-    }else if(n === 0 && locked){
+    }else if(!want && locked){
       document.body.classList.remove("rin-ov-lock");
       document.documentElement.classList.remove("rin-ov-locked");
       document.body.style.top = "";
@@ -11975,6 +12135,7 @@ function rinMemBlock(){
       try{ window.scrollTo(0, savedY); }catch(e){}
     }
   }
+  window.addEventListener("resize", function(){ setTimeout(syncOverlayLock, 60); });
   try{
     new MutationObserver(syncOverlayLock).observe(document.documentElement,
       { subtree:true, attributes:true, attributeFilter:["class"] });
@@ -14868,8 +15029,9 @@ function rinGalRefreshBar(){
 
 
 const RIN_DISC_KEY = "rin.discover.cal";       
-const RIN_DISC_SEASON_KEY = "rin.discover.v2.";      
+const RIN_DISC_SEASON_KEY = "rin.discover.v3.";      
 const RIN_DISC_SEASON_KEY_OLD = "rin.discover.season.";   
+const RIN_DISC_SEASON_KEY_V2 = "rin.discover.v2.";    
 const RIN_DISC_TTL = 24 * 3600 * 1000;
 const RIN_DISC_PREF_KEY = "rin.discover.pref";
 
@@ -14953,12 +15115,17 @@ function rinDiscSeasonKey(s){
 function rinDiscSeasonLabel(s){
   return s.y + " " + RIN_DISC_QNAME[s.q - 1];
 }
-function rinDiscSeasonRange(s){
+
+
+
+function rinDiscSeasonStart(y, q){
   const pad = n => (n < 10 ? "0" + n : String(n));
-  const sm = (s.q - 1) * 3 + 1;
-  const ey = s.q === 4 ? s.y + 1 : s.y;
-  const em = s.q === 4 ? 1 : sm + 3;
-  return { from: s.y + "-" + pad(sm) + "-01", to: ey + "-" + pad(em) + "-01" };
+  if(q === 1) return (y - 1) + "-12-20";
+  return y + "-" + pad((q - 1) * 3) + "-20";
+}
+function rinDiscSeasonRange(s){
+  const end = s.q === 4 ? { y: s.y + 1, q: 1 } : { y: s.y, q: s.q + 1 };
+  return { from: rinDiscSeasonStart(s.y, s.q), to: rinDiscSeasonStart(end.y, end.q) };
 }
 function rinDiscIsNow(s){
   const n = rinDiscNowSeason();
@@ -15695,7 +15862,7 @@ function rinDiscDelDo(){
     const kill = [];
     for(let i = 0; i < localStorage.length; i++){
       const k = localStorage.key(i) || "";
-      if(k === RIN_DISC_KEY || k.indexOf(RIN_DISC_SEASON_KEY_OLD) === 0) kill.push(k);
+      if(k === RIN_DISC_KEY || k.indexOf(RIN_DISC_SEASON_KEY_OLD) === 0 || k.indexOf(RIN_DISC_SEASON_KEY_V2) === 0) kill.push(k);
     }
     kill.forEach(k => localStorage.removeItem(k));
   }catch(e){}
@@ -15877,6 +16044,23 @@ function rinDiscLazy(){
 
 
 let rinDiscOpenId = 0;
+
+
+function rinDiscMarkPaint(id){
+  const n = Number(id) || 0;
+  const ab = document.getElementById("discAlwaysBtn");
+  const nb = document.getElementById("discNeverBtn");
+  const a = n > 0 && (rinDiscPref.always || []).indexOf(n) >= 0;
+  const v = n > 0 && (rinDiscPref.never || []).indexOf(n) >= 0;
+  if(ab){
+    ab.textContent = a ? "取消总是显示" : "总是显示";
+    ab.classList.toggle("is-on", a);
+  }
+  if(nb){
+    nb.textContent = v ? "取消不看" : "不看这部";
+    nb.classList.toggle("is-on", v);
+  }
+}
 function rinDiscEnsureBig(){
   if(rinDiscBig) return rinDiscBig;
   const ov = document.createElement("div");
@@ -15910,22 +16094,31 @@ function rinDiscEnsureBig(){
   });
   
 
-  function rinDiscMark(key, label){
+  function rinDiscMark(key){
     const id = Number(rinDiscOpenId) || 0;
     if(!id) return;
     const list = rinDiscPref[key] || (rinDiscPref[key] = []);
     const other = key === "never" ? "always" : "never";
+    if(list.indexOf(id) >= 0){
+      rinDiscPref[key] = list.filter(n => n !== id);
+      rinDiscPrefSave();
+      rinDiscMarkPaint(id);
+      if(typeof toast === "function") toast(key === "always" ? "已取消「总是显示」" : "已取消「不看这部」");
+      rinDiscPaint();
+      return;
+    }
     rinDiscPref[other] = (rinDiscPref[other] || []).filter(n => n !== id);
-    if(list.indexOf(id) < 0) list.push(id);
+    list.push(id);
     rinDiscPrefSave();
-    ov.classList.remove("show");
-    if(typeof toast === "function") toast(label);
+    rinDiscMarkPaint(id);
+    if(typeof toast === "function") toast(key === "always" ? "已设为总是显示 · 再点可取消" : "已加入不看名单 · 再点可取消");
     rinDiscPaint();
+    if(key === "never") ov.classList.remove("show");   
   }
   const nb = ov.querySelector("#discNeverBtn");
-  if(nb) nb.addEventListener("click", () => rinDiscMark("never", "已加入不看名单"));
+  if(nb) nb.addEventListener("click", () => rinDiscMark("never"));
   const ab = ov.querySelector("#discAlwaysBtn");
-  if(ab) ab.addEventListener("click", () => rinDiscMark("always", "已设为总是显示"));
+  if(ab) ab.addEventListener("click", () => rinDiscMark("always"));
   const btn = ov.querySelector("#discAddBtn");
   if(btn) btn.addEventListener("click", () => {
     const own = (state.entries || []).find(e => Number(e.bgmId) === rinDiscOpenId);
@@ -15992,6 +16185,7 @@ function rinDiscOpen(id){
   }
   rinDiscPickFill(ownEntry || null, false);   
   rinDiscDelReset(!!ownEntry);                
+  try{ rinDiscMarkPaint(x.id); }catch(e){}    
   ov.classList.add("show");
 }
 
@@ -16683,6 +16877,10 @@ function rinBkApplyData(data){
   if(typeof data.accent === "string"){ state.accent = data.accent; randomAccentPick = null; }
   if(SORTS.includes(data.sort)){ state.sort = data.sort; filters.sort = data.sort; const fs = document.getElementById("fSort"); if(fs) fs.value = data.sort; }
   if(PAGES.includes(data.homePage)) state.homePage = data.homePage;
+  
+  if(data.discSize === "m" || data.discSize === "l" || data.discSize === "s") state.discSize = data.discSize;
+  if(data.libSize === "m" || data.libSize === "l" || data.libSize === "s") state.libSize = data.libSize;
+  if(data.gbSize === "sm" || data.gbSize === "md" || data.gbSize === "lg" || data.gbSize === "s" || data.gbSize === "m" || data.gbSize === "l") state.gbSize = (typeof normGbSize === "function" ? normGbSize(data.gbSize) : "sm");
   if(data.segNames && typeof data.segNames === "object") state.segNames = cleanSegNames(data.segNames);
   saveState(); applyTheme(); renderLibrary(); renderSettings();
   try{ if(window.rinGbRender){ window.rinGbRender("games"); window.rinGbRender("books"); } }catch(e){}
@@ -17484,19 +17682,35 @@ function rinStoClearImages(){
   
 
 
+  
+  const RIN_REQ_TIMEOUT = 90000;
   async function rinPostJson(c, body, opts){
     const url = rinEndpoint(c.url);
     const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + c.key };
-    let res = await fetch(url, { method: "POST", headers: headers, body: JSON.stringify(body) });
-    let j = await res.json().catch(() => null);
+    async function post(payload){
+      let ctrl = null, tm = null;
+      if(typeof AbortController === "function"){
+        ctrl = new AbortController();
+        tm = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, RIN_REQ_TIMEOUT);
+      }
+      try{
+        const res = await fetch(url, { method: "POST", headers: headers, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
+        const j = await res.json().catch(() => null);
+        return { res: res, j: j };
+      }finally{
+        if(tm) clearTimeout(tm);
+      }
+    }
+    let x = await post(body);
+    let res = x.res, j = x.j;
     const c0 = j && j.choices && j.choices[0];
     const txt = c0 && (c0.message ? c0.message.content : c0.text);
     if(opts && opts.retryEmpty && res && res.ok && j && c0 && !String(txt || "").trim() && c0.finish_reason === "length"){
       const old = Number(body.max_tokens) || 0;
       if(old > 0 && old < 3200){
         const b2 = Object.assign({}, body, { max_tokens: Math.min(3200, Math.max(1800, old * 2)) });
-        res = await fetch(url, { method: "POST", headers: headers, body: JSON.stringify(b2) });
-        j = await res.json().catch(() => null);
+        x = await post(b2);
+        res = x.res; j = x.j;
       }
     }
     return { res: res, j: j };
@@ -17512,8 +17726,8 @@ function rinStoClearImages(){
     const y = rinToolNum(a.year), minS = rinToolNum(a.minScore), maxS = rinToolNum(a.maxScore);
     if(status) arr = arr.filter(e => String(e.status || "") === status);
     if(kw) arr = arr.filter(e => {
-      const n = String(e.name || ""), jp = String(e.jp || "");
-      return n.indexOf(kw) >= 0 || (jp && jp.toLowerCase().indexOf(kw.toLowerCase()) >= 0);
+      const n = String(e.name || ""), jp = String(e.jp || ""), k = kw.toLowerCase();
+      return (n && n.toLowerCase().indexOf(k) >= 0) || (jp && jp.toLowerCase().indexOf(k) >= 0);
     });
     if(y != null) arr = arr.filter(e => Number(e.year) === Number(y));
     if(minS != null) arr = arr.filter(e => e.rating != null && e.rating !== "" && Number(e.rating) >= minS);
@@ -17905,9 +18119,10 @@ function rinStoClearImages(){
         rinScrollBottom();
       }
     }catch(e){
-      box.textContent = rinGlue(rinLocal(q));
+      const _to = !!(e && (e.name === "AbortError" || /abort/i.test(String(e.message || ""))));
+      box.textContent = _to ? "没收到回应，等一会儿再试。" : rinGlue(rinLocal(q));
       rinScrollBottom();
-      toast("没连上");
+      toast(_to ? "没收到回应" : "没连上");
     }
   };
   
@@ -17931,14 +18146,32 @@ function rinStoClearImages(){
   
 
 
+  const FOLLOW_HKEY = "rin.follow.hist", FOLLOW_TTL = 3 * 86400000;
+  function rinFollowSeen(){
+    try{
+      const h = JSON.parse(localStorage.getItem(FOLLOW_HKEY) || "{}") || {};
+      return (h && typeof h === "object") ? h : {};
+    }catch(e){ return {}; }
+  }
+  function rinFollowMark(names){
+    try{
+      const now = Date.now(), h = rinFollowSeen(), out = {};
+      for(const k in h){ if(now - Number(h[k] || 0) < 14 * 86400000) out[k] = h[k]; }
+      (names || []).forEach(function(n){ if(n) out[n] = now; });
+      localStorage.setItem(FOLLOW_HKEY, JSON.stringify(out));
+    }catch(e){}
+  }
   function rinFollowUps(){
     const now = Date.now(), day = 86400000;
     const list = (typeof state !== "undefined" && state && Array.isArray(state.entries)) ? state.entries : [];
     const said = (typeof RIN_HIST !== "undefined" ? RIN_HIST : []).slice(-10)
       .map(function(m){ return String((m && m.content) || ""); }).join("\n");
+    const seenH = rinFollowSeen();
     const stale = [], cold = [];
     for(const e of list){
       if(!e || !e.name || said.indexOf(e.name) >= 0) continue;
+      
+      if(now - Number(seenH[e.name] || 0) < FOLLOW_TTL) continue;
       const p = Number(e.watched) || 0, tp = Number(e.episodes) || 0;
       if(e.status === "追番中" && tp > 0 && p > 0 && p < tp){
         const last = Number(e.updatedAt) || Number(e.createdAt) || 0;
@@ -17951,7 +18184,9 @@ function rinStoClearImages(){
     }
     stale.sort(function(a, b){ return b.d - a.d; });
     cold.sort(function(a, b){ return b.d - a.d; });
-    return stale.slice(0, 2).concat(cold.slice(0, 1));
+    const picked = stale.slice(0, 2).concat(cold.slice(0, 1));
+    rinFollowMark(picked.map(function(x){ return x.name; }));
+    return picked;
   }
   function rinFollowLine(){
     try{
@@ -18983,8 +19218,19 @@ async function updDownload(asset, latest){
     setTimeout(updProgHide, 800);
     return;
   }
+  
+
+  const ctl = (typeof AbortController === "function") ? new AbortController() : null;
+  let stallT = 0, aborted = false;
+  const stallMs = Math.max(10, Number(window.__rinUpdStallMs) || 60000);   
+  const armStall = function(){
+    if(!ctl) return;
+    clearTimeout(stallT);
+    stallT = setTimeout(function(){ aborted = true; try{ ctl.abort(); }catch(e){} }, stallMs);
+  };
   try{
-    const res = await fetch(asset.browser_download_url);
+    armStall();
+    const res = await fetch(asset.browser_download_url, ctl ? { signal: ctl.signal } : undefined);
     if(!res.ok) throw new Error("http " + res.status);
     const total = Number(res.headers.get("content-length")) || (asset.size || 0);
     const reader = res.body.getReader();
@@ -18992,12 +19238,15 @@ async function updDownload(asset, latest){
     let got = 0;
     updProg(0.02);
     while(true){
+      armStall();
       const step = await reader.read();
       if(step.done) break;
+      armStall();
       chunks.push(step.value);
       got += step.value.length;
       if(total) updProg(got / total);
     }
+    clearTimeout(stallT);
     const blob = new Blob(chunks);
     updProg(1);
     if(updIsLight()){
@@ -19012,9 +19261,10 @@ async function updDownload(asset, latest){
       toast(latest + " 安装包已开始保存");
     }
   }catch(e){
-    toast("自动下载没成功，已打开下载页");
+    toast(aborted ? "下载超时，已打开下载页" : "自动下载没成功，已打开下载页");
     try{ window.open("https://github.com/" + UPD_REPO + "/releases", "_blank"); }catch(err){}
   }finally{
+    clearTimeout(stallT);
     setTimeout(updProgHide, 1200);
   }
 }
@@ -27676,7 +27926,7 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
 
   function boot(){
     const st = document.createElement("style");
-    st.textContent = "html:has(.overlay.show),body:has(.overlay.show){overflow:hidden!important}" +
+    st.textContent = "html:has(.overlay.show){overflow:hidden!important}" +   
       "#discRecoPrev:disabled{opacity:.45;cursor:default}" +
       "@keyframes rin-pick-spin{to{transform:rotate(360deg)}}" +
       ".rin-pick-spin{display:inline-block;width:11px;height:11px;margin-right:5px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rin-pick-spin .7s linear infinite;vertical-align:-1px}" +
@@ -28990,6 +29240,183 @@ window.rinNsfwBusy = function(){ return rinNsBusy; };
     if(act && (act.id === "page-games" || act.id === "page-books")){
       render(act.id === "page-games" ? "games" : "books");
     }
+  }catch(e){}
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(function(){
+  if(window.__rinDiscSize) return;
+  window.__rinDiscSize = true;
+
+  const OK = ["s", "m", "l"];
+  function norm(v){ return OK.indexOf(v) >= 0 ? v : "s"; }
+  
+  const GB_OK = ["sm", "md", "lg"];
+  function normGb(v){
+    if(GB_OK.indexOf(v) >= 0) return v;
+    if(v === "s") return "md";
+    if(v === "m" || v === "l") return "lg";
+    return "sm";
+  }
+
+  function syncSel(id, v){
+    const sel = document.getElementById(id);
+    if(sel && sel.value !== v){
+      sel.value = v;
+      try{ if(typeof syncSelect === "function") syncSelect(id); }catch(e){}
+    }
+  }
+
+  function apply(){
+    let d = "s", lib = "s", gb = "sm";
+    try{
+      d = norm(state && state.discSize);
+      lib = norm(state && state.libSize);
+      gb = normGb(state && state.gbSize);
+    }catch(e){}
+    const b = document.body;
+    if(!b) return;
+    b.classList.remove("rin-disc-s", "rin-disc-m", "rin-disc-l", "rin-lib-s", "rin-lib-m", "rin-lib-l", "rin-gb-sm", "rin-gb-md", "rin-gb-lg");
+    b.classList.add("rin-disc-" + d, "rin-lib-" + lib, "rin-gb-" + gb);
+    syncSel("discSizeSel", d);
+    syncSel("libSizeSel", lib);
+    syncSel("gbSizeSel", gb);
+  }
+  window.rinApplyDiscSize = apply;
+  window.rinApplyLibSize = apply;
+  window.rinApplyGbSize = apply;
+
+  const css = [
+    "/* --- 卡片大小三档（discover_size.js） --- */",
+    "/* 总是显示 / 不看这部：已加入名单时按钮高亮，能看出再点一次是取消 */",
+    "#discAlwaysBtn.is-on,#discNeverBtn.is-on{border-color:var(--accent);color:var(--accent)}",
+
+    
+    "body.rin-disc-s{--disc-min:96px;--disc-gap:10px;--disc-name:.7rem;--disc-score:.66rem;--disc-own:.6rem;--disc-rad:9px}",
+    "body.rin-disc-m{--disc-min:132px;--disc-gap:12px;--disc-name:.8rem;--disc-score:.72rem;--disc-own:.66rem;--disc-rad:10px}",
+    "body.rin-disc-l{--disc-min:176px;--disc-gap:14px;--disc-name:.9rem;--disc-score:.78rem;--disc-own:.72rem;--disc-rad:12px}",
+    "#page-discover .disc-grid{grid-template-columns:repeat(auto-fill,minmax(var(--disc-min,96px),1fr));gap:var(--disc-gap,10px)}",
+    "#page-discover .disc-card{border-radius:var(--disc-rad,9px)}",
+    "#page-discover .disc-name{font-size:var(--disc-name,.7rem)}",
+    "#page-discover .disc-score{font-size:var(--disc-score,.66rem)}",
+    "#page-discover .disc-own{font-size:var(--disc-own,.6rem)}",
+    
+    "body.rin-disc-m #discRecoRow{grid-template-columns:repeat(6,minmax(0,1fr))!important}",
+    "body.rin-disc-l #discRecoRow{grid-template-columns:repeat(4,minmax(0,1fr))!important}",
+    "@media (max-width:1100px){",
+    "  body.rin-disc-m #discRecoRow{grid-template-columns:repeat(4,minmax(0,1fr))!important}",
+    "  body.rin-disc-l #discRecoRow{grid-template-columns:repeat(3,minmax(0,1fr))!important}",
+    "}",
+    "@media (max-width:760px){",
+    "  body.rin-disc-m #discRecoRow{grid-template-columns:repeat(2,minmax(0,1fr))!important}",
+    "  body.rin-disc-l #discRecoRow{grid-template-columns:repeat(2,minmax(0,1fr))!important}",
+    "}",
+    
+    "body.rin-disc-s{--dv-w:clamp(560px,46vw,900px);--dv-pad:clamp(14px,1.15vw,22px);--dv-gap:clamp(12px,1vw,18px);--dv-topgap:clamp(14px,1.25vw,24px);--dv-cover:clamp(112px,9vw,190px);--dv-rad:clamp(9px,.75vw,13px);--dv-name:clamp(1.02rem,.86rem + .35vw,1.36rem);--dv-meta:clamp(.78rem,.73rem + .18vw,.92rem);--dv-sum:clamp(.78rem,.72rem + .2vw,.96rem);--dv-sumh:clamp(190px,30vh,380px);--dv-viewrad:clamp(14px,1vw,18px)}",
+    "body.rin-disc-m{--dv-w:clamp(680px,54vw,1040px);--dv-pad:clamp(18px,1.45vw,28px);--dv-gap:clamp(14px,1.2vw,22px);--dv-topgap:clamp(18px,1.6vw,30px);--dv-cover:clamp(150px,12vw,240px);--dv-rad:clamp(10px,.85vw,15px);--dv-name:clamp(1.16rem,.95rem + .45vw,1.62rem);--dv-meta:clamp(.84rem,.78rem + .2vw,1rem);--dv-sum:clamp(.85rem,.78rem + .25vw,1.05rem);--dv-sumh:clamp(200px,34vh,420px);--dv-viewrad:clamp(16px,1.2vw,20px)}",
+    "body.rin-disc-l{--dv-w:clamp(820px,62vw,1200px);--dv-pad:clamp(22px,1.85vw,34px);--dv-gap:clamp(16px,1.4vw,26px);--dv-topgap:clamp(22px,2vw,36px);--dv-cover:clamp(200px,15vw,300px);--dv-rad:clamp(12px,1vw,17px);--dv-name:clamp(1.34rem,1.05rem + .6vw,1.9rem);--dv-meta:clamp(.92rem,.84rem + .25vw,1.08rem);--dv-sum:clamp(.95rem,.86rem + .28vw,1.15rem);--dv-sumh:clamp(220px,38vh,460px);--dv-viewrad:clamp(18px,1.4vw,22px)}",
+    
+
+    "body.rin-disc-s .disc-view,body.rin-disc-m .disc-view,body.rin-disc-l .disc-view{width:var(--dv-w);max-width:92vw;max-height:calc(100vh - 40px);padding:var(--dv-pad);gap:var(--dv-gap);border-radius:var(--dv-viewrad)}",
+    "body.rin-disc-s .disc-view-top,body.rin-disc-m .disc-view-top,body.rin-disc-l .disc-view-top{gap:var(--dv-topgap);flex:0 0 auto}",
+    "body.rin-disc-s .disc-view-top img,body.rin-disc-m .disc-view-top img,body.rin-disc-l .disc-view-top img{width:var(--dv-cover);height:auto;max-height:46vh;aspect-ratio:112/158;border-radius:var(--dv-rad)}",
+    "body.rin-disc-s .disc-view-name,body.rin-disc-m .disc-view-name,body.rin-disc-l .disc-view-name{font-size:var(--dv-name)}",
+    "body.rin-disc-s .disc-view-meta,body.rin-disc-m .disc-view-meta,body.rin-disc-l .disc-view-meta{font-size:var(--dv-meta)}",
+    "body.rin-disc-s .disc-view-sum,body.rin-disc-m .disc-view-sum,body.rin-disc-l .disc-view-sum{font-size:var(--dv-sum);max-height:var(--dv-sumh);flex:0 1 auto;min-height:0}",
+    
+    "@media (max-width:560px){",
+    "  body.rin-disc-m:not(.rin-framed){--disc-min-m:124px;--disc-gap-m:10px;--disc-name-m:.78rem;--disc-score-m:.7rem;--disc-own-m:.64rem}",
+    "  body.rin-disc-l:not(.rin-framed){--disc-min-m:148px;--disc-gap-m:12px;--disc-name-m:.88rem;--disc-score-m:.76rem;--disc-own-m:.68rem}",
+    "  body.rin-disc-m:not(.rin-framed) #page-discover .disc-grid,body.rin-disc-l:not(.rin-framed) #page-discover .disc-grid{grid-template-columns:repeat(auto-fill,minmax(var(--disc-min-m),1fr));gap:var(--disc-gap-m)}",
+    "  body.rin-disc-m:not(.rin-framed) #page-discover .disc-name,body.rin-disc-l:not(.rin-framed) #page-discover .disc-name{font-size:var(--disc-name-m)}",
+    "  body.rin-disc-m:not(.rin-framed) #page-discover .disc-score,body.rin-disc-l:not(.rin-framed) #page-discover .disc-score{font-size:var(--disc-score-m)}",
+    "  body.rin-disc-m:not(.rin-framed) #page-discover .disc-own,body.rin-disc-l:not(.rin-framed) #page-discover .disc-own{font-size:var(--disc-own-m)}",
+    "}",
+
+    
+    "@media (min-width:1080px){",
+    "  body.rin-lib-m .lib-card-cell{padding:14px 18px;gap:14px}",
+    "  body.rin-lib-m .lib-card-cell.lib-single{grid-template-columns:68px minmax(170px,1fr) 70px 108px 96px 54px 72px 90px 122px}",
+    "  body.rin-lib-m .lib-card-covers{width:126px;height:78px}",
+    "  body.rin-lib-m .lib-card-covers .ph,body.rin-lib-m .lib-card-covers img.single{width:56px;height:78px}",
+    "  body.rin-lib-m .lib-card-covers img.series{width:40px;height:56px}",
+    "  body.rin-lib-m .lib-card-name{font-size:1rem}",
+    "  body.rin-lib-m .lib-card-meta{font-size:.84rem;gap:12px;margin-top:5px}",
+    "  body.rin-lib-m .lib-single-col{font-size:.84rem}",
+    "  body.rin-lib-m .lib-card-note{font-size:.74rem}",
+    "  body.rin-lib-m .lib-card-tag{font-size:.76rem;padding:0 8px}",
+    "  body.rin-lib-m .lib-card-actions .btn{padding:6px 10px;font-size:.82rem}",
+    "  body.rin-lib-m .lib-single-score .score-badge{height:26px;min-width:36px;font-size:.86rem}",
+    "  body.rin-lib-l .lib-card-cell{padding:16px 20px;gap:15px}",
+    "  body.rin-lib-l .lib-card-cell.lib-single{grid-template-columns:68px minmax(170px,1fr) 70px 108px 96px 54px 72px 90px 122px}",
+    "  body.rin-lib-l .lib-card-covers{width:162px;height:102px}",
+    "  body.rin-lib-l .lib-card-covers .ph,body.rin-lib-l .lib-card-covers img.single{width:74px;height:102px}",
+    "  body.rin-lib-l .lib-card-covers img.series{width:52px;height:72px}",
+    "  body.rin-lib-l .lib-card-name{font-size:1.12rem}",
+    "  body.rin-lib-l .lib-card-meta{font-size:.92rem;gap:14px;margin-top:6px}",
+    "  body.rin-lib-l .lib-single-col{font-size:.92rem}",
+    "  body.rin-lib-l .lib-card-note{font-size:.8rem}",
+    "  body.rin-lib-l .lib-card-tag{font-size:.8rem;padding:1px 9px}",
+    "  body.rin-lib-l .lib-card-actions .btn{padding:8px 12px;font-size:.9rem}",
+    "  body.rin-lib-l .lib-single-score .score-badge{height:30px;min-width:40px;font-size:.94rem}",
+    "}",
+    "@media (min-width:1300px){",
+    "  body.rin-lib-l .lib-card-cell{padding:18px 22px;gap:16px}",
+    "  body.rin-lib-l .lib-card-cell.lib-single{grid-template-columns:80px minmax(200px,1fr) 84px 128px 116px 60px 84px 104px 140px}",
+    "}",
+
+    
+    "@media (min-width:561px){",
+    "  body.rin-gb-sm .gb-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}",
+    "  body.rin-gb-sm .gb-body{padding:8px 10px 10px}",
+    "  body.rin-gb-sm .gb-name{font-size:13px}",
+    "  body.rin-gb-sm .gb-meta{font-size:11.5px;margin-top:4px}",
+    "  body.rin-gb-sm .gb-row{margin-top:6px}",
+    "  body.rin-gb-sm .gb-st{font-size:11.5px;padding:1px 6px}",
+    "  body.rin-gb-sm .gb-rt{font-size:12px}",
+    "  body.rin-gb-lg .gb-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}",
+    "  body.rin-gb-lg .gb-body{padding:12px 14px 14px}",
+    "  body.rin-gb-lg .gb-name{font-size:15.5px}",
+    "  body.rin-gb-lg .gb-meta{font-size:13px}",
+    "  body.rin-gb-lg .gb-st{font-size:13px;padding:2px 8px}",
+    "  body.rin-gb-lg .gb-rt{font-size:14px}",
+    "}"
+  ].join("\n");
+  const st = document.createElement("style");
+  st.id = "rinDiscSizeCss";
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  
+  try{
+    if(typeof applyTheme === "function" && !applyTheme.__rinDiscSize){
+      const _applyTheme = applyTheme;
+      applyTheme = function(){
+        const r = _applyTheme.apply(this, arguments);
+        try{ apply(); }catch(e){}
+        return r;
+      };
+      applyTheme.__rinDiscSize = true;
+    }
+  }catch(e){}
+
+  apply();
+  try{
+    window.__rinDiscSizeApi = { apply: apply, norm: norm, presets: OK.slice() };
   }catch(e){}
 })();
 
